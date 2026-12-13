@@ -350,20 +350,6 @@
           <span>Masuk ke Aplikasi</span>
           <i data-lucide="arrow-right" class="w-4 h-4"></i>
         </button>
-
-        <div id="preview-quick-login-box" class="hidden pt-3 border-t border-slate-100">
-          <p class="text-[11px] text-center text-slate-400 mb-2">Akses Cepat Mode Preview:</p>
-          <div class="grid grid-cols-2 gap-2 text-xs">
-            <button type="button" onclick="quickFillLogin('admin', 'edudigital')"
-              class="py-2 px-3 rounded-xl bg-brand-tealSoft hover:bg-brand-teal/20 text-brand-tealDark font-bold transition">
-              Masuk Admin
-            </button>
-            <button type="button" onclick="quickFillLogin('peserta', 'edudigital')"
-              class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition">
-              Masuk Pengguna
-            </button>
-          </div>
-        </div>
       </form>
     </div>
   </div>
@@ -844,7 +830,7 @@
           </div>
           <div>
             <h1 class="text-lg font-extrabold tracking-tight leading-none">Bank Data PMI</h1>
-            <span id="sync-status-text" class="text-[10px] text-white/80 font-medium">Mode Preview Aktif</span>
+            <span id="sync-status-text" class="text-[10px] text-white/80 font-medium">Sistem Aktif</span>
           </div>
         </div>
 
@@ -2795,8 +2781,10 @@
   <!-- JAVASCRIPT LOGIC: STATE, DUMMY DATA, GAS BRIDGE, CHARTS & PWA         -->
   <!-- ===================================================================== -->
   <script>
-    // Deteksi otomatis: Preview Mode jika dibuka lokal/preview, Google Apps Script jika di-deploy
-    const IS_PREVIEW = (typeof google === 'undefined' || !google.script || !google.script.run);
+    // Deteksi lingkungan: Google Apps Script vs Hosting Web (Vercel / Netlify / Lokal)
+    const IS_GAS = (typeof google !== 'undefined' && Boolean(google.script) && Boolean(google.script.run));
+    const IS_PREVIEW = !IS_GAS;
+    const LOCAL_DB_STORAGE_KEY = 'bank_data_pmi_local_db_v1';
 
     let currentUser = null;
     let currentChartRange = 'year';
@@ -2865,6 +2853,29 @@
         { date: todayStr, activity: 'Menjadwalkan piket Shift Pagi', user: 'Dita Pratama' }
       ]
     };
+
+    function saveLocalDbState() {
+      if (!IS_PREVIEW) return;
+      try {
+        localStorage.setItem(LOCAL_DB_STORAGE_KEY, JSON.stringify(appData));
+      } catch (e) {}
+    }
+
+    function loadLocalDbState() {
+      if (!IS_PREVIEW) return;
+      try {
+        const raw = localStorage.getItem(LOCAL_DB_STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          if (Array.isArray(parsed.users) && parsed.users.length > 0) appData.users = parsed.users;
+          if (Array.isArray(parsed.donors)) appData.donors = parsed.donors;
+          if (Array.isArray(parsed.schedules)) appData.schedules = parsed.schedules;
+          if (parsed.rekapGender && typeof parsed.rekapGender === 'object') appData.rekapGender = parsed.rekapGender;
+          if (Array.isArray(parsed.logs)) appData.logs = parsed.logs;
+        }
+      } catch (e) {}
+    }
 
     const MONTH_NAMES_ID = [
       'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
@@ -8959,6 +8970,7 @@
     }
 
     function refreshAllViews() {
+      saveLocalDbState();
       renderDonorCategoryOptions();
       syncPiketWorkersUI();
       renderHolidaysSettingsList();
@@ -9974,9 +9986,7 @@
     });
 
     function initApp() {
-      if (IS_PREVIEW) {
-        document.getElementById('preview-quick-login-box')?.classList.remove('hidden');
-      }
+      loadLocalDbState();
       updateDashboardLiveClock();
       setInterval(updateDashboardLiveClock, 1000);
       enhanceAllMinimalDateInputs();
@@ -9984,8 +9994,9 @@
       enhanceAgendaMinimalTimeInput();
       lucide.createIcons();
 
-      if (!IS_PREVIEW && typeof google !== 'undefined' && google.script && google.script.run) {
-        const syncText = document.getElementById('sync-status-text');
+      const syncText = document.getElementById('sync-status-text');
+
+      if (IS_GAS) {
         if (syncText) syncText.textContent = 'Menyinkronkan Google Sheets...';
         google.script.run
           .withSuccessHandler((res) => {
@@ -10019,6 +10030,8 @@
             if (syncText) syncText.textContent = 'Mode Offline Lokal';
           })
           .getAllInitialData();
+      } else {
+        if (syncText) syncText.textContent = 'Web App Aktif (Vercel)';
       }
 
       try {
