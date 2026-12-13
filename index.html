@@ -2116,6 +2116,35 @@
               </button>
             </div>
           </form>
+
+          <!-- JEMBATAN KONEKSI GOOGLE SPREADSHEET UNTUK VERCEL -->
+          <div class="pt-4 border-t border-slate-100 space-y-3 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center shrink-0">
+                  <i data-lucide="database" class="w-4 h-4"></i>
+                </span>
+                <div>
+                  <h4 class="font-extrabold text-slate-800">Koneksi Database Google Spreadsheet (Vercel)</h4>
+                  <p class="text-[11px] text-slate-400">Tempelkan URL Web App Google Apps Script (<code class="text-slate-600">.../exec</code>) agar data Vercel tersimpan terpusat di Google Sheets</p>
+                </div>
+              </div>
+              <span id="gas-bridge-status-badge" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-[10px] font-extrabold">
+                Belum Terhubung
+              </span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="url" id="settings-gas-url-input"
+                placeholder="https://script.google.com/macros/s/AKfycb.../exec"
+                class="flex-1 px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-medium text-slate-800 focus:outline-none focus:border-brand-teal focus:bg-white transition" />
+              <button type="button" onclick="saveAndSyncGasWebAppUrl()"
+                class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-2xs transition inline-flex items-center justify-center gap-1.5 shrink-0">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                <span>Hubungkan & Sinkronkan</span>
+              </button>
+            </div>
+          </div>
         </div>
 
         <!-- PANEL 2: KATEGORI PENDONOR GAGAL -->
@@ -2781,10 +2810,162 @@
   <!-- JAVASCRIPT LOGIC: STATE, DUMMY DATA, GAS BRIDGE, CHARTS & PWA         -->
   <!-- ===================================================================== -->
   <script>
+    // Tempelkan URL Web App Google Apps Script (.../exec) di bawah ini agar permanen di semua perangkat saat deploy Vercel
+    const DEFAULT_GAS_WEB_APP_URL = '';
+    const GAS_URL_STORAGE_KEY = 'bank_data_pmi_gas_webapp_url_v1';
+
     // Deteksi lingkungan: Google Apps Script vs Hosting Web (Vercel / Netlify / Lokal)
     const IS_GAS = (typeof google !== 'undefined' && Boolean(google.script) && Boolean(google.script.run));
     const IS_PREVIEW = !IS_GAS;
     const LOCAL_DB_STORAGE_KEY = 'bank_data_pmi_local_db_v1';
+
+    function getGasWebAppUrl() {
+      if (DEFAULT_GAS_WEB_APP_URL && DEFAULT_GAS_WEB_APP_URL.trim()) {
+        return DEFAULT_GAS_WEB_APP_URL.trim();
+      }
+      try {
+        return (localStorage.getItem(GAS_URL_STORAGE_KEY) || '').trim();
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function updateGasBridgeStatusBadge() {
+      const badgeEl = document.getElementById('gas-bridge-status-badge');
+      const inpEl = document.getElementById('settings-gas-url-input');
+      const url = getGasWebAppUrl();
+      if (inpEl && !inpEl.value && url) inpEl.value = url;
+      if (!badgeEl) return;
+
+      if (IS_GAS || url) {
+        badgeEl.className = 'px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-extrabold';
+        badgeEl.textContent = 'Terhubung Google Sheets';
+      } else {
+        badgeEl.className = 'px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-extrabold';
+        badgeEl.textContent = 'Penyimpanan Lokal Browser';
+      }
+    }
+
+    function callBackendApi(methodName, args = [], onSuccess = null, onError = null) {
+      if (IS_GAS) {
+        let runner = google.script.run;
+        if (typeof onSuccess === 'function') runner = runner.withSuccessHandler(onSuccess);
+        if (typeof onError === 'function') runner = runner.withFailureHandler(onError);
+        if (typeof runner[methodName] === 'function') {
+          runner[methodName](...args);
+        }
+        return;
+      }
+
+      const webAppUrl = getGasWebAppUrl();
+      if (!webAppUrl) {
+        if (typeof onError === 'function') onError(new Error('URL Google Apps Script belum diatur'));
+        return;
+      }
+
+      const syncText = document.getElementById('sync-status-text');
+      if (syncText) syncText.textContent = 'Menyinkronkan Sheets...';
+
+      if (methodName === 'getAllInitialData') {
+        const sep = webAppUrl.includes('?') ? '&' : '?';
+        fetch(`${webAppUrl}${sep}action=getAllInitialData&t=${Date.now()}`, {
+          method: 'GET',
+          redirect: 'follow'
+        })
+          .then(r => r.json())
+          .then(json => {
+            if (json && json.success) {
+              if (syncText) syncText.textContent = 'Terhubung Google Sheets';
+              if (typeof onSuccess === 'function') onSuccess(json.data);
+            } else {
+              throw new Error((json && json.error) || 'Gagal membaca Google Sheets');
+            }
+          })
+          .catch(err => {
+            if (syncText) syncText.textContent = 'Gagal Koneksi Sheets';
+            if (typeof onError === 'function') onError(err);
+          });
+        return;
+      }
+
+      fetch(webAppUrl, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: methodName, args })
+      })
+        .then(r => r.json())
+        .then(json => {
+          if (json && json.success) {
+            if (syncText) syncText.textContent = 'Terhubung Google Sheets';
+            if (typeof onSuccess === 'function') onSuccess(json.result);
+          } else {
+            throw new Error((json && json.error) || 'Gagal menyimpan ke Google Sheets');
+          }
+        })
+        .catch(err => {
+          if (syncText) syncText.textContent = 'Gagal Simpan ke Sheets';
+          showToast('Gagal menyinkronkan ke Google Sheets: ' + err.message, 'error');
+          if (typeof onError === 'function') onError(err);
+        });
+    }
+
+    function applyInitialSheetData(res) {
+      if (!res) return;
+      if (Array.isArray(res.users) && res.users.length > 0) appData.users = res.users;
+      if (Array.isArray(res.donors)) appData.donors = res.donors;
+      if (Array.isArray(res.schedules)) appData.schedules = res.schedules;
+      if (res.rekapGender) appData.rekapGender = res.rekapGender;
+      if (Array.isArray(res.piketWorkers) && res.piketWorkers.length > 0) {
+        piketWorkers = res.piketWorkers;
+        savePiketWorkers();
+      }
+      if (Array.isArray(res.holidays) && res.holidays.length > 0) {
+        customHolidays = res.holidays;
+        saveHolidays();
+      }
+      if (Array.isArray(res.donorCategories) && res.donorCategories.length > 0) {
+        donorCategories = res.donorCategories;
+        saveDonorCategories();
+        if (res.donorCategoryColors) {
+          donorCategoryColors = { ...donorCategoryColors, ...res.donorCategoryColors };
+          saveDonorCategoryColors();
+        }
+      }
+      if (Array.isArray(res.logs) && res.logs.length > 0) appData.logs = res.logs;
+      saveLocalDbState();
+      if (currentUser) refreshAllViews();
+    }
+
+    function saveAndSyncGasWebAppUrl() {
+      const inp = document.getElementById('settings-gas-url-input');
+      const val = (inp?.value || '').trim();
+      try {
+        if (val) localStorage.setItem(GAS_URL_STORAGE_KEY, val);
+        else localStorage.removeItem(GAS_URL_STORAGE_KEY);
+      } catch (e) {}
+
+      updateGasBridgeStatusBadge();
+      if (!val) {
+        const syncText = document.getElementById('sync-status-text');
+        if (syncText) syncText.textContent = 'Web App Aktif (Vercel)';
+        showToast('URL Google Sheets dihapus, kembali ke penyimpanan lokal browser', 'info');
+        return;
+      }
+
+      showToast('Menghubungkan & memuat data dari Google Spreadsheet...', 'info');
+      callBackendApi(
+        'getAllInitialData',
+        [],
+        (res) => {
+          applyInitialSheetData(res);
+          showToast('Berhasil terhubung & tersinkronisasi dengan Google Spreadsheet!');
+        },
+        (err) => {
+          showToast('Koneksi gagal. Pastikan Web App Apps Script sudah di-deploy dengan akses "Siapa saja (Anyone)".', 'error');
+        }
+      );
+    }
 
     let currentUser = null;
     let currentChartRange = 'year';
@@ -3091,9 +3272,7 @@
         piketWorkers.push(val);
         savePiketWorkers();
         syncPiketWorkersUI();
-        if (!IS_PREVIEW && typeof google !== 'undefined') {
-          google.script.run.saveMasterSettingToSheet('PIKET_WORKER', val, 'Aktif', '');
-        }
+        callBackendApi('saveMasterSettingToSheet', ['PIKET_WORKER', val, 'Aktif', '']);
         showToast(`Pekerja piket "${val}" ditambahkan`);
       } else {
         showToast('Nama pekerja sudah terdaftar', 'info');
@@ -3106,9 +3285,7 @@
       piketWorkers.splice(idx, 1);
       savePiketWorkers();
       syncPiketWorkersUI();
-      if (!IS_PREVIEW && typeof google !== 'undefined') {
-        google.script.run.deleteMasterSettingFromSheet('PIKET_WORKER', removed);
-      }
+      callBackendApi('deleteMasterSettingFromSheet', ['PIKET_WORKER', removed]);
       showToast(`Pekerja piket "${removed}" dihapus`, 'info');
     }
 
@@ -3143,9 +3320,7 @@
         activity: activityText,
         user: userName
       });
-      if (!IS_PREVIEW && typeof google !== 'undefined' && google.script && google.script.run) {
-        google.script.run.addActivityLog(todayStr, activityText, userName);
-      }
+      callBackendApi('addActivityLog', [todayStr, activityText, userName]);
     }
 
     function openConfirmModal(title, message, onYes) {
@@ -3377,9 +3552,7 @@
         donorCategoryColors[val] = chosenColor;
         saveDonorCategories();
         saveDonorCategoryColors();
-        if (!IS_PREVIEW && typeof google !== 'undefined') {
-          google.script.run.saveMasterSettingToSheet('DONOR_CATEGORY', val, chosenColor, 'Aktif');
-        }
+        callBackendApi('saveMasterSettingToSheet', ['DONOR_CATEGORY', val, chosenColor, 'Aktif']);
         refreshAllViews();
         showToast('Kategori pendonor gagal ditambahkan');
       } else {
@@ -3393,9 +3566,7 @@
       if (!removed) return;
       donorCategories.splice(idx, 1);
       saveDonorCategories();
-      if (!IS_PREVIEW && typeof google !== 'undefined') {
-        google.script.run.deleteMasterSettingFromSheet('DONOR_CATEGORY', removed);
-      }
+      callBackendApi('deleteMasterSettingFromSheet', ['DONOR_CATEGORY', removed]);
       refreshAllViews();
       showToast(`Kategori "${removed}" dihapus`, 'info');
     }
@@ -3409,10 +3580,8 @@
       });
       saveDonorCategories();
       saveDonorCategoryColors();
-      if (!IS_PREVIEW && typeof google !== 'undefined') {
-        prevCats.forEach(c => google.script.run.deleteMasterSettingFromSheet('DONOR_CATEGORY', c));
-        donorCategories.forEach(c => google.script.run.saveMasterSettingToSheet('DONOR_CATEGORY', c, donorCategoryColors[c] || '#e11d48', 'Aktif'));
-      }
+      prevCats.forEach(c => callBackendApi('deleteMasterSettingFromSheet', ['DONOR_CATEGORY', c]));
+      donorCategories.forEach(c => callBackendApi('saveMasterSettingToSheet', ['DONOR_CATEGORY', c, donorCategoryColors[c] || '#e11d48', 'Aktif']));
       refreshAllViews();
       showToast('Kategori dikembalikan ke daftar bawaan');
     }
@@ -3534,9 +3703,7 @@
         const idx = appData.donors.findIndex(d => d.id === id);
         if (idx !== -1) {
           appData.donors[idx] = { ...appData.donors[idx], ...payload };
-          if (!IS_PREVIEW && typeof google !== 'undefined') {
-            google.script.run.saveDonorToSheet(appData.donors[idx]);
-          }
+          callBackendApi('saveDonorToSheet', [appData.donors[idx]]);
         }
         showToast('Data pendonor berhasil diperbarui');
       } else {
@@ -3546,9 +3713,7 @@
         };
         appData.donors.unshift(newDonor);
         recordActivityLog(`Mencatat pendonor gagal (${sourceVal}): ${payload.name} (Gol. ${payload.blood})`);
-        if (!IS_PREVIEW && typeof google !== 'undefined') {
-          google.script.run.saveDonorToSheet(newDonor);
-        }
+        callBackendApi('saveDonorToSheet', [newDonor]);
         showToast(`Data pendonor gagal (${sourceVal}) berhasil disimpan`);
       }
 
@@ -3559,9 +3724,7 @@
     function confirmDeleteDonor(donorId, name) {
       openConfirmModal('Hapus Data Pendonor', `Apakah Anda yakin ingin menghapus data "${name}"?`, () => {
         appData.donors = appData.donors.filter(d => d.id !== donorId);
-        if (!IS_PREVIEW && typeof google !== 'undefined') {
-          google.script.run.deleteDonorFromSheet(donorId);
-        }
+        callBackendApi('deleteDonorFromSheet', [donorId]);
         refreshAllViews();
         showToast('Data pendonor berhasil dihapus', 'info');
       });
@@ -3780,9 +3943,7 @@
       }
 
       saveHolidays();
-      if (!IS_PREVIEW && typeof google !== 'undefined') {
-        google.script.run.saveMasterSettingToSheet('HOLIDAY', dateVal, typeVal, nameVal);
-      }
+      callBackendApi('saveMasterSettingToSheet', ['HOLIDAY', dateVal, typeVal, nameVal]);
 
       if (dateInp) {
         dateInp.value = '';
@@ -3798,9 +3959,7 @@
       if (!removed) return;
       customHolidays.splice(idx, 1);
       saveHolidays();
-      if (!IS_PREVIEW && typeof google !== 'undefined') {
-        google.script.run.deleteMasterSettingFromSheet('HOLIDAY', removed.date);
-      }
+      callBackendApi('deleteMasterSettingFromSheet', ['HOLIDAY', removed.date]);
       refreshAllViews();
       showToast(`Tanggal libur "${removed.name}" dihapus`, 'info');
     }
@@ -3950,9 +4109,7 @@
       if (id) {
         const idx = appData.schedules.findIndex(s => s.id === id);
         if (idx !== -1) appData.schedules[idx] = { ...appData.schedules[idx], ...payload };
-        if (!IS_PREVIEW && typeof google !== 'undefined') {
-          google.script.run.saveScheduleToSheet(appData.schedules[idx]);
-        }
+        callBackendApi('saveScheduleToSheet', [appData.schedules[idx]]);
         showToast('Jadwal Mobile Unit diperbarui');
       } else {
         const newSched = {
@@ -3961,9 +4118,7 @@
         };
         appData.schedules.unshift(newSched);
         recordActivityLog(`Menambahkan jadwal ${payload.title}`);
-        if (!IS_PREVIEW && typeof google !== 'undefined') {
-          google.script.run.saveScheduleToSheet(newSched);
-        }
+        callBackendApi('saveScheduleToSheet', [newSched]);
         showToast('Jadwal Mobile Unit berhasil disimpan');
       }
 
@@ -4406,13 +4561,9 @@
         MU: { male: muManualMale, female: muManualFemale }
       };
 
-      if (!IS_PREVIEW && typeof google !== 'undefined') {
-        google.script.run
-          .withSuccessHandler(() => {
-            google.script.run.saveRekapGenderToSheet(dateVal, muManualMale, muManualFemale, 'MU');
-          })
-          .saveRekapGenderToSheet(dateVal, dgManualMale, dgManualFemale, 'DG');
-      }
+      callBackendApi('saveRekapGenderToSheet', [dateVal, dgManualMale, dgManualFemale, 'DG'], () => {
+        callBackendApi('saveRekapGenderToSheet', [dateVal, muManualMale, muManualFemale, 'MU']);
+      });
 
       recordActivityLog(`Memperbarui rekap jenis kelamin (${formatDateID(dateVal)} • DG: L=${dgManualMale}, P=${dgManualFemale} | MU: L=${muManualMale}, P=${muManualFemale})`);
 
@@ -4787,9 +4938,7 @@
             count: totalVal,
             isRekapBatch: true
           };
-          if (!IS_PREVIEW && typeof google !== 'undefined') {
-            google.script.run.saveDonorToSheet(appData.donors[idx]);
-          }
+          callBackendApi('saveDonorToSheet', [appData.donors[idx]]);
         }
         recordActivityLog(`Memperbarui rekap pendonor gagal [${sourceVal}] (${categoryVal}: ${totalVal})`);
         showToast(`Data rekap pendonor gagal (${sourceVal}) diperbarui`);
@@ -4856,9 +5005,7 @@
           appData.donors.unshift(item);
         });
 
-        if (!IS_PREVIEW && typeof google !== 'undefined') {
-          google.script.run.saveBatchRekapDonorsToSheet(dateVal, orderedEntries);
-        }
+        callBackendApi('saveBatchRekapDonorsToSheet', [dateVal, orderedEntries]);
 
         const totalDgFinal = Array.from(document.querySelectorAll('.rekap-batch-qty-input[data-batch-source="DG"]'))
           .reduce((sum, inp) => sum + (Math.max(0, parseInt(inp.value, 10) || 0)), 0);
@@ -5864,9 +6011,7 @@
             title,
             date: primaryDate
           };
-          if (!IS_PREVIEW && typeof google !== 'undefined') {
-            google.script.run.saveScheduleToSheet(appData.schedules[idx]);
-          }
+          callBackendApi('saveScheduleToSheet', [appData.schedules[idx]]);
 
           let extraCount = 0;
           const extraSchedules = [];
@@ -5890,8 +6035,8 @@
               extraSchedules.push(extraSched);
             });
           });
-          if (extraSchedules.length > 0 && !IS_PREVIEW && typeof google !== 'undefined') {
-            google.script.run.saveSchedulesBatchToSheet(extraSchedules);
+          if (extraSchedules.length > 0) {
+            callBackendApi('saveSchedulesBatchToSheet', [extraSchedules]);
           }
         }
         showToast(totalSlots > 1 ? `Jadwal piket (${totalSlots} shift) berhasil disimpan` : 'Jadwal piket berhasil diperbarui');
@@ -5920,8 +6065,8 @@
           });
         });
 
-        if (createdSchedules.length > 0 && !IS_PREVIEW && typeof google !== 'undefined') {
-          google.script.run.saveSchedulesBatchToSheet(createdSchedules);
+        if (createdSchedules.length > 0) {
+          callBackendApi('saveSchedulesBatchToSheet', [createdSchedules]);
         }
 
         const summaryParts = [];
@@ -5939,9 +6084,7 @@
     function confirmDeleteSchedule(scheduleId, title) {
       openConfirmModal('Hapus Jadwal', `Apakah Anda yakin ingin menghapus "${title}"?`, () => {
         appData.schedules = appData.schedules.filter(s => s.id !== scheduleId);
-        if (!IS_PREVIEW && typeof google !== 'undefined') {
-          google.script.run.deleteScheduleFromSheet(scheduleId);
-        }
+        callBackendApi('deleteScheduleFromSheet', [scheduleId]);
         refreshAllViews();
         showToast('Jadwal berhasil dihapus', 'info');
       });
@@ -5977,9 +6120,7 @@
         `Hapus semua (${targetSchedules.length}) jadwal piket ${scopeLabel} sekaligus? Tindakan ini tidak dapat dibatalkan.`,
         () => {
           const targetIds = new Set(targetSchedules.map(s => s.id));
-          if (!IS_PREVIEW && typeof google !== 'undefined') {
-            google.script.run.deleteSchedulesBatchFromSheet(Array.from(targetIds));
-          }
+          callBackendApi('deleteSchedulesBatchFromSheet', [Array.from(targetIds)]);
           appData.schedules = appData.schedules.filter(s => !targetIds.has(s.id));
           recordActivityLog(`Mereset ${targetSchedules.length} jadwal piket (${scopeLabel})`);
           refreshAllViews();
@@ -8431,15 +8572,11 @@
 
       const newUserObj = { id, password, name, title, role, status: 'Aktif' };
       appData.users.push(newUserObj);
-      if (!IS_PREVIEW && typeof google !== 'undefined') {
-        google.script.run.saveUserToSheet(newUserObj);
-      }
+      callBackendApi('saveUserToSheet', [newUserObj]);
       if (!piketWorkers.includes(name)) {
         piketWorkers.push(name);
         savePiketWorkers();
-        if (!IS_PREVIEW && typeof google !== 'undefined') {
-          google.script.run.saveMasterSettingToSheet('PIKET_WORKER', name, 'Aktif', '');
-        }
+        callBackendApi('saveMasterSettingToSheet', ['PIKET_WORKER', name, 'Aktif', '']);
       }
       closeModal('modal-add-user');
       refreshAllViews();
@@ -8451,9 +8588,7 @@
       if (!target) return;
       openConfirmModal('Hapus Akun Pengguna', `Apakah Anda yakin ingin menghapus akun "${target.name}" (${target.id})?`, () => {
         appData.users.splice(idx, 1);
-        if (!IS_PREVIEW && typeof google !== 'undefined') {
-          google.script.run.deleteUserFromSheet(target.id);
-        }
+        callBackendApi('deleteUserFromSheet', [target.id]);
         refreshAllViews();
         showToast(`Akun "${target.name}" berhasil dihapus`, 'info');
       });
@@ -8472,9 +8607,7 @@
         appData.users[idx].title = newTitle || appData.users[idx].title;
         if (newPass) appData.users[idx].password = newPass;
         currentUser = { ...appData.users[idx] };
-        if (!IS_PREVIEW && typeof google !== 'undefined') {
-          google.script.run.saveUserToSheet(currentUser);
-        }
+        callBackendApi('saveUserToSheet', [currentUser]);
         try { sessionStorage.setItem('catatan_dita_user', JSON.stringify(currentUser)); } catch (err) {}
       }
       document.getElementById('set-profile-pass').value = '';
@@ -9992,44 +10125,24 @@
       enhanceAllMinimalDateInputs();
       enhanceDonorMinimalSelects();
       enhanceAgendaMinimalTimeInput();
+      updateGasBridgeStatusBadge();
       lucide.createIcons();
 
       const syncText = document.getElementById('sync-status-text');
 
-      if (IS_GAS) {
+      if (IS_GAS || getGasWebAppUrl()) {
         if (syncText) syncText.textContent = 'Menyinkronkan Google Sheets...';
-        google.script.run
-          .withSuccessHandler((res) => {
-            if (res) {
-              if (Array.isArray(res.users) && res.users.length > 0) appData.users = res.users;
-              if (Array.isArray(res.donors)) appData.donors = res.donors;
-              if (Array.isArray(res.schedules)) appData.schedules = res.schedules;
-              if (res.rekapGender) appData.rekapGender = res.rekapGender;
-              if (Array.isArray(res.piketWorkers) && res.piketWorkers.length > 0) {
-                piketWorkers = res.piketWorkers;
-                savePiketWorkers();
-              }
-              if (Array.isArray(res.holidays) && res.holidays.length > 0) {
-                customHolidays = res.holidays;
-                saveHolidays();
-              }
-              if (Array.isArray(res.donorCategories) && res.donorCategories.length > 0) {
-                donorCategories = res.donorCategories;
-                saveDonorCategories();
-                if (res.donorCategoryColors) {
-                  donorCategoryColors = { ...donorCategoryColors, ...res.donorCategoryColors };
-                  saveDonorCategoryColors();
-                }
-              }
-              if (Array.isArray(res.logs) && res.logs.length > 0) appData.logs = res.logs;
-            }
+        callBackendApi(
+          'getAllInitialData',
+          [],
+          (res) => {
+            applyInitialSheetData(res);
             if (syncText) syncText.textContent = 'Terhubung Google Sheets';
-            if (currentUser) refreshAllViews();
-          })
-          .withFailureHandler(() => {
+          },
+          () => {
             if (syncText) syncText.textContent = 'Mode Offline Lokal';
-          })
-          .getAllInitialData();
+          }
+        );
       } else {
         if (syncText) syncText.textContent = 'Web App Aktif (Vercel)';
       }
