@@ -522,22 +522,10 @@
         <input type="hidden" id="rekap-donor-source" value="DG" />
 
         <div class="p-5 sm:p-6 space-y-4 overflow-y-auto flex-1">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-            <div class="flex-1">
-              <label for="rekap-donor-date" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Tanggal Input *</label>
-              <input type="date" id="rekap-donor-date" required onchange="onRekapDonorBatchFilterChange()"
-                class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-medium text-slate-800 focus:outline-none focus:border-rose-400 focus:bg-white transition" />
-            </div>
-            <div id="rekap-batch-summary-box" class="grid grid-cols-2 gap-2 shrink-0">
-              <div class="px-3.5 py-2 rounded-xl bg-sky-50/90 border border-sky-200 text-center min-w-[104px]">
-                <p class="text-[10px] font-bold text-sky-700">Total Kategori DG</p>
-                <p id="rekap-batch-dg-total" class="text-sm font-extrabold text-sky-900">0</p>
-              </div>
-              <div class="px-3.5 py-2 rounded-xl bg-emerald-50/90 border border-emerald-200 text-center min-w-[104px]">
-                <p class="text-[10px] font-bold text-emerald-700">Total Kategori MU</p>
-                <p id="rekap-batch-mu-total" class="text-sm font-extrabold text-emerald-900">0</p>
-              </div>
-            </div>
+          <div>
+            <label for="rekap-donor-date" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Tanggal Input *</label>
+            <input type="date" id="rekap-donor-date" required onchange="onRekapDonorBatchFilterChange()"
+              class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-medium text-slate-800 focus:outline-none focus:border-rose-400 focus:bg-white transition" />
           </div>
 
           <div id="rekap-batch-sync-notice" class="hidden px-3.5 py-2.5 rounded-xl bg-amber-50 border border-amber-200/90 text-[11px] font-semibold text-amber-800 flex items-center gap-2">
@@ -558,7 +546,6 @@
                     <p class="text-[10px] font-bold text-brand-tealDark">Kode: DG</p>
                   </div>
                 </div>
-                <span id="rekap-donor-batch-dg-badge" class="px-2.5 py-0.5 rounded-full bg-white border border-sky-200 text-[10px] font-extrabold text-sky-800 shrink-0">0</span>
               </div>
 
               <div id="rekap-donor-batch-list-dg" class="space-y-2 max-h-[42vh] overflow-y-auto pr-1"></div>
@@ -576,7 +563,6 @@
                     <p class="text-[10px] font-bold text-emerald-700">Kode: MU</p>
                   </div>
                 </div>
-                <span id="rekap-donor-batch-mu-badge" class="px-2.5 py-0.5 rounded-full bg-white border border-emerald-200 text-[10px] font-extrabold text-emerald-800 shrink-0">0</span>
               </div>
 
               <div id="rekap-donor-batch-list-mu" class="space-y-2 max-h-[42vh] overflow-y-auto pr-1"></div>
@@ -655,22 +641,10 @@
 
       <form onsubmit="handleSaveRekapGender(event)" class="flex-1 flex flex-col overflow-hidden text-xs">
         <div class="p-5 sm:p-6 space-y-4 overflow-y-auto flex-1">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-            <div class="flex-1">
-              <label for="rekap-gender-date" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Tanggal Input *</label>
-              <input type="date" id="rekap-gender-date" required onchange="loadRekapGenderModalValues(this.value)"
-                class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-medium text-slate-800 focus:outline-none focus:border-brand-teal focus:bg-white transition" />
-            </div>
-            <div class="grid grid-cols-2 gap-2 shrink-0">
-              <div class="px-3.5 py-2 rounded-xl bg-sky-50/90 border border-sky-200 text-center min-w-[104px]">
-                <p class="text-[10px] font-bold text-sky-700">Total L/P DG</p>
-                <p id="rekap-gender-summary-dg" class="text-sm font-extrabold text-sky-900">0</p>
-              </div>
-              <div class="px-3.5 py-2 rounded-xl bg-emerald-50/90 border border-emerald-200 text-center min-w-[104px]">
-                <p class="text-[10px] font-bold text-emerald-700">Total L/P MU</p>
-                <p id="rekap-gender-summary-mu" class="text-sm font-extrabold text-emerald-900">0</p>
-              </div>
-            </div>
+          <div>
+            <label for="rekap-gender-date" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Tanggal Input *</label>
+            <input type="date" id="rekap-gender-date" required onchange="loadRekapGenderModalValues(this.value)"
+              class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-medium text-slate-800 focus:outline-none focus:border-brand-teal focus:bg-white transition" />
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -686,7 +660,6 @@
                     <p class="text-[10px] font-bold text-brand-tealDark">Kode: DG</p>
                   </div>
                 </div>
-                <span id="rekap-gender-dg-badge" class="px-2 py-0.5 rounded-full bg-white border border-sky-200 text-[10px] font-extrabold text-sky-800 shrink-0">0</span>
               </div>
 
               <div class="p-3 rounded-xl bg-white border border-sky-200/80 flex items-center justify-between gap-2">
@@ -750,7 +723,6 @@
                     <p class="text-[10px] font-bold text-emerald-700">Kode: MU</p>
                   </div>
                 </div>
-                <span id="rekap-gender-mu-badge" class="px-2 py-0.5 rounded-full bg-white border border-emerald-200 text-[10px] font-extrabold text-emerald-800 shrink-0">0</span>
               </div>
 
               <div class="p-3 rounded-xl bg-white border border-sky-200/80 flex items-center justify-between gap-2">
@@ -1744,129 +1716,129 @@
         </div>
 
         <!-- AREA PRATINJAU DOKUMEN A4 LANDSCAPE -->
-        <div id="file-print-area" class="space-y-6 overflow-x-auto pb-4">
-          <div class="a4-sheet-page w-[297mm] min-h-[210mm] mx-auto bg-white rounded-2xl shadow-md border border-slate-200 p-[12mm] flex flex-col justify-between">
-            <div class="space-y-4">
-              <div class="text-center border-b-2 border-slate-800 pb-3">
-                <h3 id="file-doc-title" class="text-base font-extrabold uppercase tracking-wide text-slate-900 leading-normal">LAPORAN DATA PENDONOR GAGAL</h3>
-                <p id="file-doc-filter-subtitle" class="hidden text-[11px] font-bold text-slate-600 mt-1 leading-snug"></p>
-              </div>
-
-              <div id="file-block-donor" class="rounded-2xl overflow-hidden border border-slate-300 bg-white">
-                <table class="w-full table-fixed border-separate border-spacing-0 text-[11px] leading-normal">
-                  <thead>
-                    <tr class="bg-slate-100 text-slate-800 font-extrabold text-center">
-                      <th class="py-2 px-1.5 w-[5%] border-b border-r border-slate-300">No</th>
-                      <th class="py-2 px-2 w-[11%] border-b border-r border-slate-300">Tgl Donor</th>
-                      <th class="py-2 px-1.5 w-[7%] border-b border-r border-slate-300">Status</th>
-                      <th class="py-2 px-2.5 w-[18%] border-b border-r border-slate-300">Pendonor</th>
-                      <th class="py-2 px-1.5 w-[7%] border-b border-r border-slate-300">Goldar</th>
-                      <th class="py-2 px-2 w-[13%] border-b border-r border-slate-300">No. WA</th>
-                      <th class="py-2 px-2 w-[17%] border-b border-r border-slate-300">Alamat</th>
-                      <th class="py-2 px-2.5 w-[22%] border-b border-slate-300">Kategori & Keterangan</th>
-                    </tr>
-                  </thead>
-                  <tbody id="file-table-donor"></tbody>
-                </table>
-              </div>
-
-              <div id="file-block-rekap-summary" class="hidden space-y-3">
-                <div class="text-center">
-                  <span class="rekap-page-pill inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-slate-700 text-[10px] font-extrabold uppercase tracking-wider leading-normal">
-                    HALAMAN 1 • TOTAL KESELURUHAN (DALAM GEDUNG + MOBILE UNIT)
-                  </span>
-                </div>
-                <div class="grid grid-cols-12 gap-4 items-start">
-                  <div class="col-span-7 rounded-2xl overflow-hidden border border-slate-300 bg-white">
-                    <table class="w-full border-separate border-spacing-0 text-[10px] leading-normal text-center">
-                      <thead>
-                        <tr class="bg-slate-100 text-slate-800 font-extrabold text-center">
-                          <th class="py-2 px-2 text-center align-middle w-10 border-b border-r border-slate-300">No</th>
-                          <th class="py-2 px-3 text-center align-middle border-b border-r border-slate-300">Kategori Pendonor Gagal</th>
-                          <th class="py-2 px-3 text-center align-middle w-20 border-b border-slate-300 bg-rose-50 text-rose-700">Jumlah</th>
-                        </tr>
-                      </thead>
-                      <tbody id="file-rekap-sum-cat-body"></tbody>
-                      <tfoot id="file-rekap-sum-cat-foot"></tfoot>
-                    </table>
-                  </div>
-                  <div class="col-span-5 rounded-2xl overflow-hidden border border-slate-300 bg-white">
-                    <table class="w-full border-separate border-spacing-0 text-[10px] leading-normal text-center">
-                      <thead>
-                        <tr class="bg-slate-100 text-slate-800 font-extrabold text-center">
-                          <th class="py-2 px-2 text-center align-middle w-10 border-b border-r border-slate-300">No</th>
-                          <th class="py-2 px-3 text-center align-middle border-b border-r border-slate-300">Jenis Kelamin</th>
-                          <th class="py-2 px-3 text-center align-middle w-20 border-b border-slate-300 bg-brand-tealSoft text-brand-tealDark">Jumlah</th>
-                        </tr>
-                      </thead>
-                      <tbody id="file-rekap-sum-gender-body"></tbody>
-                      <tfoot id="file-rekap-sum-gender-foot"></tfoot>
-                    </table>
-                  </div>
-                </div>
-              </div>
-
-              <div id="file-block-piket" class="hidden">
-                <div id="file-piket-calendar-preview"></div>
-              </div>
-
-              <div id="file-block-mu" class="hidden space-y-2.5">
-                <div class="mu-summary-banner flex items-center justify-between px-3.5 py-2 rounded-2xl bg-gradient-to-r from-emerald-50 via-teal-50/70 to-sky-50/60 border border-emerald-200/80">
-                  <div class="flex items-center gap-2.5">
-                    <span class="mu-icon-badge w-7 h-7 rounded-xl bg-emerald-500 text-white inline-flex items-center justify-center font-extrabold text-[9.5px] leading-none shadow-2xs shrink-0">MU</span>
-                    <div class="leading-tight">
-                      <p class="text-[9.5px] font-extrabold text-emerald-950 leading-tight">Jadwal Pelayanan Mobile Unit</p>
-                      <p id="file-mu-period-subtitle" class="text-[9.5px] font-semibold text-emerald-700 leading-tight mt-0.5">Seluruh Periode Terjadwal</p>
-                    </div>
-                  </div>
-                  <span id="file-mu-total-badge" class="mu-pill-badge inline-flex items-center justify-center px-3 py-1 rounded-full bg-white border border-emerald-200 text-emerald-800 text-[9.5px] font-extrabold leading-none shadow-2xs shrink-0">
-                    0 Kegiatan
-                  </span>
-                </div>
-
-                <div class="rounded-2xl overflow-hidden border border-emerald-200/90 bg-white shadow-2xs">
-                  <table class="w-full table-fixed border-separate border-spacing-0 text-[9.5px] leading-normal">
-                    <thead>
-                      <tr class="bg-gradient-to-r from-emerald-600 to-brand-teal text-white font-extrabold text-center text-[9.5px]">
-                        <th class="py-2 px-2 text-center align-middle w-[6%] border-b border-r border-white/20 text-[9.5px]">No</th>
-                        <th class="py-2 px-2 text-center align-middle w-[17%] border-b border-r border-white/20 text-[9.5px]">Tanggal</th>
-                        <th class="py-2 px-2 text-center align-middle w-[12%] border-b border-r border-white/20 text-[9.5px]">Jam</th>
-                        <th class="py-2 px-3 text-center align-middle w-[29%] border-b border-r border-white/20 text-[9.5px]">Kegiatan</th>
-                        <th class="py-2 px-3 text-center align-middle w-[36%] border-b border-white/20 text-[9.5px]">Lokasi</th>
-                      </tr>
-                    </thead>
-                    <tbody id="file-table-mu" class="text-[9.5px]"></tbody>
-                  </table>
-                </div>
-              </div>
+        <div id="file-preview-wrapper" class="space-y-2.5">
+          <!-- Kontrol Zoom Pratinjau (Otomatis Pas 1 Layar HP & Bisa Zoom In / Out) -->
+          <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-white border border-slate-200/80 shadow-2xs text-xs">
+            <span class="text-[11px] font-bold text-slate-500 flex items-center gap-1.5 truncate">
+              <i data-lucide="zoom-in" class="w-3.5 h-3.5 text-brand-tealDark shrink-0"></i>
+              <span class="truncate">Pratinjau Dokumen</span>
+            </span>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="adjustFilePreviewZoom(-0.12)" title="Perkecil (Zoom Out)"
+                class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold flex items-center justify-center transition">
+                <i data-lucide="minus" class="w-3.5 h-3.5"></i>
+              </button>
+              <button type="button" onclick="fitFilePreviewToScreen()" title="Pas 1 Layar"
+                class="px-2.5 h-7 rounded-lg bg-brand-tealSoft hover:bg-brand-teal/20 text-brand-tealDark font-extrabold text-[11px] transition tabular-nums">
+                <span id="file-preview-zoom-label">100%</span>
+              </button>
+              <button type="button" onclick="adjustFilePreviewZoom(0.12)" title="Perbesar (Zoom In)"
+                class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold flex items-center justify-center transition">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              </button>
             </div>
           </div>
 
-          <div id="file-block-rekap-sum-dg" class="hidden a4-sheet-page print-page-break w-[297mm] min-h-[210mm] mx-auto bg-white rounded-2xl shadow-md border border-slate-200 p-[12mm] flex flex-col justify-between">
-            <div class="space-y-4">
-              <div class="text-center border-b-2 border-slate-800 pb-3">
-                <h3 id="file-doc-title-p2" class="text-base font-extrabold uppercase tracking-wide text-slate-900 leading-normal">TOTAL KESELURUHAN DALAM GEDUNG (DG)</h3>
-              </div>
-              <div class="text-center">
-                <span class="rekap-page-pill inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-sky-800 text-[10px] font-extrabold uppercase tracking-wider leading-normal">
-                  HALAMAN 2 • TOTAL KESELURUHAN DALAM GEDUNG (DG)
-                </span>
-              </div>
-              <div class="grid grid-cols-12 gap-4 items-start">
-                <div class="col-span-7 rounded-2xl overflow-hidden border border-slate-300 bg-white">
-                  <table class="w-full border-separate border-spacing-0 text-[10px] leading-normal text-center">
-                    <thead>
-                      <tr class="bg-slate-100 text-slate-800 font-extrabold text-center">
-                        <th class="py-2 px-2 text-center align-middle w-10 border-b border-r border-slate-300">No</th>
-                        <th class="py-2 px-3 text-center align-middle border-b border-r border-slate-300">Kategori Pendonor Gagal</th>
-                        <th class="py-2 px-3 text-center align-middle w-20 border-b border-slate-300 bg-rose-50 text-rose-700">Jumlah</th>
-                      </tr>
-                    </thead>
-                    <tbody id="file-rekap-sum-dg-cat-body"></tbody>
-                    <tfoot id="file-rekap-sum-dg-cat-foot"></tfoot>
-                  </table>
+          <div id="file-preview-viewport" class="w-full overflow-x-auto overflow-y-hidden rounded-2xl pb-3 touch-pan-x touch-pan-y">
+            <div id="file-print-area" class="space-y-6 origin-top-left transition-transform duration-150">
+              <div class="a4-sheet-page w-[297mm] min-h-[210mm] mx-auto bg-white rounded-2xl shadow-md border border-slate-200 p-[12mm] flex flex-col justify-between">
+                <div class="space-y-3">
+                  <div class="text-center border-b-2 border-slate-800 pb-2.5">
+                    <h3 id="file-doc-title" class="text-base font-extrabold uppercase tracking-wide text-slate-900 leading-normal">LAPORAN DATA PENDONOR GAGAL</h3>
+                    <p id="file-doc-subtitle" class="text-[11px] font-bold text-slate-500 mt-0.5"></p>
+                  </div>
+
+                  <div id="file-block-donor" class="rounded-2xl overflow-hidden border border-slate-300 bg-white">
+                    <table class="w-full table-fixed border-separate border-spacing-0 text-[9.5px] leading-normal">
+                      <thead>
+                        <tr class="bg-slate-100 text-slate-800 font-extrabold text-center uppercase tracking-wider text-[8.5px]">
+                          <th class="py-2 px-1.5 w-[5%] text-center border-b border-r border-slate-300">No</th>
+                          <th class="py-2 px-2 w-[11%] text-center border-b border-r border-slate-300">Tgl Donor</th>
+                          <th class="py-2 px-1.5 w-[7%] text-center border-b border-r border-slate-300">Status</th>
+                          <th class="py-2 px-3 w-[18%] text-center border-b border-r border-slate-300">Pendonor</th>
+                          <th class="py-2 px-2 w-[7%] text-center border-b border-r border-slate-300">Goldar</th>
+                          <th class="py-2 px-2.5 w-[13%] text-center border-b border-r border-slate-300">No. WA</th>
+                          <th class="py-2 px-2.5 w-[17%] text-center border-b border-r border-slate-300">Alamat</th>
+                          <th class="py-2 px-2.5 w-[22%] text-center border-b border-slate-300">Kategori & Keterangan</th>
+                        </tr>
+                      </thead>
+                      <tbody id="file-table-donor"></tbody>
+                    </table>
+                  </div>
+
+                  <div id="file-block-rekap-summary" class="hidden space-y-3">
+                    <div class="text-center">
+                      <span class="rekap-page-pill inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-slate-700 text-[10px] font-extrabold uppercase tracking-wider leading-normal">
+                        HALAMAN 1 • TOTAL KESELURUHAN (DALAM GEDUNG + MOBILE UNIT)
+                      </span>
+                    </div>
+                    <div class="grid grid-cols-12 gap-4 items-start">
+                      <div class="col-span-7 rounded-2xl overflow-hidden border border-slate-300 bg-white">
+                        <table class="w-full border-separate border-spacing-0 text-[10px] leading-normal text-center">
+                          <thead>
+                            <tr class="bg-slate-100 text-slate-800 font-extrabold text-center">
+                              <th class="py-2 px-2 text-center align-middle w-10 border-b border-r border-slate-300">No</th>
+                              <th class="py-2 px-3 text-center align-middle border-b border-r border-slate-300">Kategori Pendonor Gagal</th>
+                              <th class="py-2 px-3 text-center align-middle w-20 border-b border-slate-300 bg-rose-50 text-rose-700">Jumlah</th>
+                            </tr>
+                          </thead>
+                          <tbody id="file-rekap-sum-cat-body"></tbody>
+                          <tfoot id="file-rekap-sum-cat-foot"></tfoot>
+                        </table>
+                      </div>
+                      <div class="col-span-5 rounded-2xl overflow-hidden border border-slate-300 bg-white">
+                        <table class="w-full border-separate border-spacing-0 text-[10px] leading-normal text-center">
+                          <thead>
+                            <tr class="bg-slate-100 text-slate-800 font-extrabold text-center">
+                              <th class="py-2 px-2 text-center align-middle w-10 border-b border-r border-slate-300">No</th>
+                              <th class="py-2 px-3 text-center align-middle border-b border-r border-slate-300">Jenis Kelamin</th>
+                              <th class="py-2 px-3 text-center align-middle w-20 border-b border-slate-300 bg-brand-tealSoft text-brand-tealDark">Jumlah</th>
+                            </tr>
+                          </thead>
+                          <tbody id="file-rekap-sum-gender-body"></tbody>
+                          <tfoot id="file-rekap-sum-gender-foot"></tfoot>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div id="file-block-piket" class="hidden">
+                    <div id="file-piket-calendar-preview"></div>
+                  </div>
+
+                  <div id="file-block-mu" class="hidden space-y-2.5">
+                    <div class="mu-summary-banner flex items-center justify-between px-3.5 py-2 rounded-2xl bg-gradient-to-r from-emerald-50 via-teal-50/70 to-sky-50/60 border border-emerald-200/80">
+                      <div class="flex items-center gap-2.5">
+                        <span class="mu-icon-badge w-7 h-7 rounded-xl bg-emerald-500 text-white inline-flex items-center justify-center font-extrabold text-[9.5px] leading-none shadow-2xs shrink-0">MU</span>
+                        <div class="leading-tight">
+                          <p class="text-[9.5px] font-extrabold text-emerald-950 leading-tight">Jadwal Pelayanan Mobile Unit</p>
+                          <p id="file-mu-period-subtitle" class="text-[9.5px] font-semibold text-emerald-700 leading-tight mt-0.5">Seluruh Periode Terjadwal</p>
+                        </div>
+                      </div>
+                      <span id="file-mu-total-badge" class="mu-pill-badge inline-flex items-center justify-center px-3 py-1 rounded-full bg-white border border-emerald-200 text-emerald-800 text-[9.5px] font-extrabold leading-none shadow-2xs shrink-0">
+                        0 Kegiatan
+                      </span>
+                    </div>
+
+                    <div class="rounded-2xl overflow-hidden border border-emerald-200/90 bg-white shadow-2xs">
+                      <table class="w-full table-fixed border-separate border-spacing-0 text-[9.5px] leading-normal">
+                        <thead>
+                          <tr class="bg-gradient-to-r from-emerald-600 to-brand-teal text-white font-extrabold text-center text-[9.5px]">
+                            <th class="py-2 px-2 text-center align-middle w-[6%] border-b border-r border-white/20 text-[9.5px]">No</th>
+                            <th class="py-2 px-2 text-center align-middle w-[17%] border-b border-r border-white/20 text-[9.5px]">Tanggal</th>
+                            <th class="py-2 px-2 text-center align-middle w-[12%] border-b border-r border-white/20 text-[9.5px]">Jam</th>
+                            <th class="py-2 px-3 text-center align-middle w-[29%] border-b border-r border-white/20 text-[9.5px]">Kegiatan</th>
+                            <th class="py-2 px-3 text-center align-middle w-[36%] border-b border-white/20 text-[9.5px]">Lokasi</th>
+                          </tr>
+                        </thead>
+                        <tbody id="file-table-mu" class="text-[9.5px]"></tbody>
+                      </table>
+                    </div>
+                  </div>
                 </div>
-                <div class="col-span-5 rounded-2xl overflow-hidden border border-slate-300 bg-white">
+              </div>
+
+              <div id="file-block-rekap-sum-dg" class="hidden a4-sheet-page print-page-break w-[297mm] min-h-[210mm] mx-auto bg-white rounded-2xl shadow-md border border-slate-200 p-[12mm] flex flex-col justify-between">
                   <table class="w-full border-separate border-spacing-0 text-[10px] leading-normal text-center">
                     <thead>
                       <tr class="bg-slate-100 text-slate-800 font-extrabold text-center">
@@ -4492,6 +4464,28 @@
       const muMaleInp = getRekapGenderInputElement('MU', 'male');
       const muFemaleInp = getRekapGenderInputElement('MU', 'female');
 
+      const countIndivGender = (srcCode, genderLabel) => appData.donors.filter(d =>
+        !d.isRekapBatch &&
+        (d.status || 'Gagal') === 'Gagal' &&
+        d.donorDate === targetDate &&
+        normalizeDonorSource(d.source) === srcCode &&
+        d.gender === genderLabel
+      ).length;
+
+      const dgIndivM = countIndivGender('DG', 'Laki-laki');
+      const dgIndivF = countIndivGender('DG', 'Perempuan');
+      const muIndivM = countIndivGender('MU', 'Laki-laki');
+      const muIndivF = countIndivGender('MU', 'Perempuan');
+
+      const setSub = (id, text) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+      };
+      setSub('rekap-gender-dg-male-sub', dgIndivM > 0 ? `+${dgIndivM} otomatis dari Data Gagal` : 'Pendonor pria DG');
+      setSub('rekap-gender-dg-female-sub', dgIndivF > 0 ? `+${dgIndivF} otomatis dari Data Gagal` : 'Pendonor wanita DG');
+      setSub('rekap-gender-mu-male-sub', muIndivM > 0 ? `+${muIndivM} otomatis dari Data Gagal` : 'Pendonor pria MU');
+      setSub('rekap-gender-mu-female-sub', muIndivF > 0 ? `+${muIndivF} otomatis dari Data Gagal` : 'Pendonor wanita MU');
+
       if (dgMaleInp) {
         dgMaleInp.min = '0';
         dgMaleInp.dataset.indivMin = '0';
@@ -4680,7 +4674,6 @@
     function openRekapDonorModal(donorId = '') {
       const batchWrapper = document.getElementById('rekap-donor-batch-wrapper');
       const singleWrapper = document.getElementById('rekap-donor-single-wrapper');
-      const summaryBox = document.getElementById('rekap-batch-summary-box');
       const subtitleEl = document.getElementById('modal-rekap-donor-subtitle');
       const submitBtn = document.getElementById('rekap-donor-submit-btn');
       const dateInp = document.getElementById('rekap-donor-date');
@@ -4695,7 +4688,6 @@
         if (subtitleEl) subtitleEl.textContent = 'Perbarui kategori gagal dan angka total pendonor';
         if (submitBtn) submitBtn.textContent = 'Simpan Perubahan';
         batchWrapper?.classList.add('hidden');
-        summaryBox?.classList.add('hidden');
         singleWrapper?.classList.remove('hidden');
 
         document.getElementById('rekap-donor-id').value = item.id;
@@ -4712,7 +4704,6 @@
         if (subtitleEl) subtitleEl.textContent = 'Isi total kategori pendonor gagal untuk Dalam Gedung (DG) dan Mobile Unit (MU)';
         if (submitBtn) submitBtn.textContent = 'Simpan Data DG & MU';
         batchWrapper?.classList.remove('hidden');
-        summaryBox?.classList.remove('hidden');
         singleWrapper?.classList.add('hidden');
 
         document.getElementById('rekap-donor-id').value = '';
@@ -4776,14 +4767,18 @@
 
         return allCats.map((cat, idx) => {
           const initialVal = existingObj.batchCountsByCat[cat] || 0;
+          const indivVal = existingObj.indivCountsByCat[cat] || 0;
+          const subLabel = indivVal > 0
+            ? `+${indivVal} otomatis dari Data Gagal`
+            : `Kategori gagal ${sourceCode}`;
           return `
             <div class="p-2.5 rounded-xl bg-white border ${cardBorderCls} flex items-center justify-between gap-2 transition">
               <div class="min-w-0 flex-1 flex items-start gap-2">
                 <span class="w-6 h-6 rounded-lg ${numBadgeCls} font-extrabold text-[10px] flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
                 <div class="min-w-0 flex-1">
                   <p class="font-extrabold text-slate-800 text-[11px] leading-snug break-words">${cat}</p>
-                  <p class="text-[10px] text-slate-500 truncate mt-0.5">
-                    Kategori gagal ${sourceCode}
+                  <p class="text-[10px] ${indivVal > 0 ? 'font-bold text-rose-600' : 'text-slate-500'} truncate mt-0.5">
+                    ${subLabel}
                   </p>
                 </div>
               </div>
@@ -4859,13 +4854,9 @@
         }
       });
 
-      const dgEl = document.getElementById('rekap-batch-dg-total');
-      const muEl = document.getElementById('rekap-batch-mu-total');
       const badgeDgEl = document.getElementById('rekap-donor-batch-dg-badge');
       const badgeMuEl = document.getElementById('rekap-donor-batch-mu-badge');
 
-      if (dgEl) dgEl.textContent = String(dgTotal);
-      if (muEl) muEl.textContent = String(muTotal);
       if (badgeDgEl) badgeDgEl.textContent = String(dgTotal);
       if (badgeMuEl) badgeMuEl.textContent = String(muTotal);
     }
@@ -5041,13 +5032,13 @@
           const isRed = isRedCalendarDate(dateStr);
           const isSelected = Boolean(selectedRekapDonorDate) && dateStr === selectedRekapDonorDate;
 
-          const fromIndividualDonors = monthDonors
-            .filter(dn => !dn.isRekapBatch && dn.donorDate === dateStr && (dn.status || 'Berhasil') === 'Gagal' && dn.gender === gRow.key)
-            .reduce((sum, dn) => sum + (Number(dn.count) || 1), 0);
-
           const manualEntry = getRekapGenderCountsForDate(dateStr, rekapDonorSourceFilter);
-          const fromManual = gRow.key === 'Laki-laki' ? (Number(manualEntry.male) || 0) : (Number(manualEntry.female) || 0);
-          const cellCount = fromIndividualDonors + fromManual;
+          const indivEntryCount = monthDonors.filter(dn =>
+            !dn.isRekapBatch &&
+            dn.donorDate === dateStr &&
+            dn.gender === gRow.key
+          ).length;
+          const cellCount = (gRow.key === 'Laki-laki' ? (Number(manualEntry.male) || 0) : (Number(manualEntry.female) || 0)) + indivEntryCount;
 
           rowSum += cellCount;
           dailyTotals[d - 1] += cellCount;
@@ -5154,7 +5145,7 @@
         return rekapDonorSourceFilter === 'ALL' || dSrc === rekapDonorSourceFilter;
       });
 
-      // 1. Total Kategori Terpisah (DG vs MU) khusus tanggal yang dipilih
+      // 1. Total Kategori Terpisah (DG vs MU) gabungan Data Gagal & input rekap pada tanggal yang dipilih
       const catTotalDg = allDayFailedDonors
         .filter(d => normalizeDonorSource(d.source) === 'DG')
         .reduce((acc, d) => acc + (Number(d.count) || 1), 0);
@@ -5164,21 +5155,25 @@
       const dayCategoryTotal = dayScopedFailedDonors
         .reduce((acc, d) => acc + (Number(d.count) || 1), 0);
 
-      // 2. Total Jenis Kelamin Terpisah (DG vs MU) khusus tanggal yang dipilih
+      // 2. Total Jenis Kelamin Terpisah (DG vs MU) gabungan Data Gagal & input rekap L/P pada tanggal yang dipilih
       const calcGenderBySourceForDay = (srcCode) => {
-        const indivM = allDayFailedDonors
-          .filter(d => !d.isRekapBatch && normalizeDonorSource(d.source) === srcCode && d.gender === 'Laki-laki')
-          .reduce((acc, d) => acc + (Number(d.count) || 1), 0);
-        const indivF = allDayFailedDonors
-          .filter(d => !d.isRekapBatch && normalizeDonorSource(d.source) === srcCode && d.gender === 'Perempuan')
-          .reduce((acc, d) => acc + (Number(d.count) || 1), 0);
         const counts = getRekapGenderCountsForDate(activeDayDate, srcCode);
         const manualM = Number(counts.male) || 0;
         const manualF = Number(counts.female) || 0;
+        const indivM = allDayFailedDonors.filter(d =>
+          !d.isRekapBatch &&
+          normalizeDonorSource(d.source) === srcCode &&
+          d.gender === 'Laki-laki'
+        ).length;
+        const indivF = allDayFailedDonors.filter(d =>
+          !d.isRekapBatch &&
+          normalizeDonorSource(d.source) === srcCode &&
+          d.gender === 'Perempuan'
+        ).length;
         return {
-          male: indivM + manualM,
-          female: indivF + manualF,
-          total: indivM + manualM + indivF + manualF
+          male: manualM + indivM,
+          female: manualF + indivF,
+          total: manualM + indivM + manualF + indivF
         };
       };
 
@@ -7106,570 +7101,175 @@
 
       updateActiveFileFilterBadge();
       renderFileSection();
+      requestAnimationFrame(() => fitFilePreviewToScreen());
       lucide.createIcons();
     }
 
-    function getFileRekapMatrixData() {
-      const mode = fileRekapFilterMode || 'MONTH';
-      const categoryRows = [...donorCategories];
-      appData.donors.forEach(dn => {
-        if ((dn.status || 'Berhasil') === 'Gagal') {
-          const catName = (dn.category || 'ALASAN LAIN (GAGAL PENGAMBILAN DARAH)').trim();
-          if (catName && !categoryRows.includes(catName)) {
-            categoryRows.push(catName);
-          }
-        }
-      });
+    let filePreviewZoomScale = 1;
+    let filePreviewPinchStartDist = 0;
+    let filePreviewPinchStartScale = 1;
 
-      let periodLabel = '';
-      let fileTag = '';
-      let colHeaders = [];
-      let colKeys = [];
-      let footerColumnLabel = 'Total Gagal per Tanggal';
+    function applyFilePreviewZoom(scaleVal) {
+      const viewport = document.getElementById('file-preview-viewport');
+      const printArea = document.getElementById('file-print-area');
+      const labelEl = document.getElementById('file-preview-zoom-label');
+      if (!viewport || !printArea) return;
 
-      if (mode === 'YEAR') {
-        populateFileRekapYearOptions();
-        const yearSel = document.getElementById('file-rekap-year');
-        const yearVal = (yearSel && yearSel.value) ? yearSel.value : String(new Date().getFullYear());
-        periodLabel = `Tahun ${yearVal}`;
-        fileTag = `Rekap_Pendonor_Gagal_Tahun_${yearVal}`;
-        footerColumnLabel = 'Total Gagal per Bulan';
-        const shortMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-        colHeaders = [...shortMonths];
-        colKeys = Array.from({ length: 12 }, (_, idx) => `${yearVal}-${String(idx + 1).padStart(2, '0')}`);
-      } else if (mode === 'RANGE') {
-        let startStr = document.getElementById('file-rekap-start-date')?.value || `${todayStr.slice(0, 7)}-01`;
-        let endStr = document.getElementById('file-rekap-end-date')?.value || todayStr;
-        if (startStr > endStr) {
-          const tmp = startStr;
-          startStr = endStr;
-          endStr = tmp;
-        }
-        periodLabel = `${formatDateID(startStr)} s/d ${formatDateID(endStr)}`;
-        fileTag = `Rekap_Pendonor_Gagal_${startStr}_sd_${endStr}`;
-        footerColumnLabel = 'Total Gagal per Tanggal';
+      const clamped = Math.max(0.25, Math.min(2.2, Number(scaleVal) || 1));
+      filePreviewZoomScale = clamped;
 
-        const startDt = new Date(startStr + 'T00:00:00');
-        const endDt = new Date(endStr + 'T00:00:00');
-        const sameMonth = startStr.slice(0, 7) === endStr.slice(0, 7);
-        const cur = new Date(startDt);
-        let guard = 0;
-        while (cur <= endDt && guard < 366) {
-          const y = cur.getFullYear();
-          const m = String(cur.getMonth() + 1).padStart(2, '0');
-          const d = String(cur.getDate()).padStart(2, '0');
-          colKeys.push(`${y}-${m}-${d}`);
-          colHeaders.push(sameMonth ? String(cur.getDate()) : `${d}/${m}`);
-          cur.setDate(cur.getDate() + 1);
-          guard++;
-        }
+      const firstPage = printArea.querySelector('.a4-sheet-page');
+      const baseWidth = firstPage ? firstPage.offsetWidth : 1122;
+      const baseHeight = printArea.scrollHeight || (firstPage ? firstPage.offsetHeight : 794);
+
+      if (Math.abs(clamped - 1) < 0.01) {
+        printArea.style.transform = '';
+        printArea.style.width = '';
+        printArea.style.marginBottom = '';
       } else {
-        const monthInput = document.getElementById('file-rekap-month');
-        const monthPrefix = (monthInput && monthInput.value) ? monthInput.value : todayStr.slice(0, 7);
-        if (monthInput && !monthInput.value) monthInput.value = monthPrefix;
-
-        const [yearStr, monthStr] = monthPrefix.split('-');
-        const year = parseInt(yearStr, 10) || new Date().getFullYear();
-        const month = (parseInt(monthStr, 10) || 1) - 1;
-        const daysInMonth = new Date(year, month + 1, 0).getDate();
-        periodLabel = `${MONTH_NAMES_ID[month]} ${year}`;
-        fileTag = `Rekap_Pendonor_Gagal_${monthPrefix}`;
-        footerColumnLabel = 'Total Gagal per Tanggal';
-        colHeaders = Array.from({ length: daysInMonth }, (_, i) => String(i + 1));
-        colKeys = Array.from({ length: daysInMonth }, (_, i) => `${monthPrefix}-${String(i + 1).padStart(2, '0')}`);
+        printArea.style.transform = `scale(${clamped})`;
+        printArea.style.width = `${baseWidth}px`;
+        const scaledHeight = baseHeight * clamped;
+        printArea.style.marginBottom = `${Math.round(scaledHeight - baseHeight)}px`;
       }
 
-      const numCols = colKeys.length;
-      const allFailedDonors = appData.donors.filter(d => d.donorDate && (d.status || 'Berhasil') === 'Gagal');
-      const manualDateKeys = Object.keys(appData.rekapGender || {});
+      if (labelEl) {
+        labelEl.textContent = `${Math.round(clamped * 100)}%`;
+      }
+    }
 
-      const buildMatrixForSource = (sourceScope) => {
-        const scopedDonors = allFailedDonors.filter(d => {
-          if (sourceScope === 'ALL') return true;
-          return normalizeDonorSource(d.source) === sourceScope;
-        });
+    function adjustFilePreviewZoom(delta) {
+      applyFilePreviewZoom(filePreviewZoomScale + delta);
+    }
 
-        const catDailyTotals = new Array(numCols).fill(0);
-        let catGrandTotal = 0;
+    function fitFilePreviewToScreen() {
+      const viewport = document.getElementById('file-preview-viewport');
+      const printArea = document.getElementById('file-print-area');
+      if (!viewport || !printArea) return;
 
-        const catMatrix = categoryRows.map((catName, idx) => {
-          const days = [];
-          let rowSum = 0;
-          for (let c = 0; c < numCols; c++) {
-            const key = colKeys[c];
-            const count = scopedDonors
-              .filter(dn => (dn.category || 'ALASAN LAIN (GAGAL PENGAMBILAN DARAH)').trim() === catName && dn.donorDate.startsWith(key))
-              .reduce((sum, dn) => sum + (Number(dn.count) || 1), 0);
-            days.push(count);
-            rowSum += count;
-            catDailyTotals[c] += count;
-            catGrandTotal += count;
-          }
-          return { no: idx + 1, name: catName, days, total: rowSum };
-        });
+      const firstPage = printArea.querySelector('.a4-sheet-page');
+      const a4WidthPx = firstPage ? firstPage.offsetWidth : 1122;
+      const availWidth = viewport.clientWidth || (window.innerWidth - 32);
 
-        const genderDailyTotals = new Array(numCols).fill(0);
-        let genderGrandTotal = 0;
+      if (availWidth > 0 && availWidth < a4WidthPx) {
+        const fitScale = Math.max(0.25, Math.min(1, availWidth / a4WidthPx));
+        applyFilePreviewZoom(fitScale);
+      } else {
+        applyFilePreviewZoom(1);
+      }
+      viewport.scrollLeft = 0;
+    }
 
-        const genderMatrix = [
-          { no: 1, key: 'Laki-laki', label: 'Laki-laki (L)' },
-          { no: 2, key: 'Perempuan', label: 'Perempuan (P)' }
-        ].map(gRow => {
-          const days = [];
-          let rowSum = 0;
-          for (let c = 0; c < numCols; c++) {
-            const key = colKeys[c];
-            const fromIndividual = scopedDonors
-              .filter(dn => !dn.isRekapBatch && dn.gender === gRow.key && dn.donorDate.startsWith(key))
-              .reduce((sum, dn) => sum + (Number(dn.count) || 1), 0);
-            const fromManual = manualDateKeys
-              .filter(dtStr => dtStr.startsWith(key))
-              .reduce((sum, dtStr) => {
-                const counts = getRekapGenderCountsForDate(dtStr, sourceScope);
-                return sum + (gRow.key === 'Laki-laki' ? counts.male : counts.female);
-              }, 0);
-            const count = fromIndividual + fromManual;
-            days.push(count);
-            rowSum += count;
-            genderDailyTotals[c] += count;
-            genderGrandTotal += count;
-          }
-          return { no: gRow.no, label: gRow.label, days, total: rowSum };
-        });
+    function bindFilePreviewPinchZoom() {
+      const viewport = document.getElementById('file-preview-viewport');
+      if (!viewport || viewport.dataset.pinchBound === '1') return;
+      viewport.dataset.pinchBound = '1';
 
-        return {
-          catMatrix,
-          catDailyTotals,
-          catGrandTotal,
-          genderMatrix,
-          genderDailyTotals,
-          genderGrandTotal
-        };
-      };
+      viewport.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches.length === 2) {
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          filePreviewPinchStartDist = Math.hypot(dx, dy);
+          filePreviewPinchStartScale = filePreviewZoomScale;
+        }
+      }, { passive: true });
 
-      const totalScopeData = buildMatrixForSource('ALL');
-      const dgScopeData = buildMatrixForSource('DG');
-      const muScopeData = buildMatrixForSource('MU');
+      viewport.addEventListener('touchmove', (e) => {
+        if (e.touches && e.touches.length === 2 && filePreviewPinchStartDist > 0) {
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          const dist = Math.hypot(dx, dy);
+          const ratio = dist / filePreviewPinchStartDist;
+          applyFilePreviewZoom(filePreviewPinchStartScale * ratio);
+        }
+      }, { passive: true });
 
-      return {
-        monthLabel: periodLabel,
-        fileTag,
-        colHeaders,
-        colIsRed: colKeys.map(key => (key.length === 10 ? isRedCalendarDate(key) : false)),
-        daysInMonth: numCols,
-        footerColumnLabel,
-        totalScopeData,
-        dgScopeData,
-        muScopeData
-      };
+      viewport.addEventListener('touchend', () => {
+        filePreviewPinchStartDist = 0;
+      }, { passive: true });
     }
 
     function getFilteredFileData() {
       const dataset = currentFileTab || 'DONOR';
-      const periodSpec = getUnifiedFilePeriodSpec();
+      const spec = getUnifiedFilePeriodSpec();
 
-      const { source, gender, blood, category, dateFrom, dateTo } = fileDonorFilterState;
-
-      const donors = appData.donors.filter(d => {
+      const filteredDonors = appData.donors.filter(d => {
         if (d.isRekapBatch) return false;
         if ((d.status || 'Gagal') !== 'Gagal') return false;
-
-        if (dataset === 'DONOR') {
-          const dSource = normalizeDonorSource(d.source);
-          if (source && dSource !== source) return false;
-          if (gender && d.gender !== gender) return false;
-          if (blood && d.blood !== blood) return false;
-          if (category && (d.category || '') !== category) return false;
-          if (dateFrom && (!d.donorDate || d.donorDate < dateFrom)) return false;
-          if (dateTo && (!d.donorDate || d.donorDate > dateTo)) return false;
-          return true;
-        }
-
-        const matchStart = !periodSpec.startDate || (d.donorDate && d.donorDate >= periodSpec.startDate);
-        const matchEnd = !periodSpec.endDate || (d.donorDate && d.donorDate <= periodSpec.endDate);
-        return matchStart && matchEnd;
+        const dSrc = normalizeDonorSource(d.source);
+        if (fileDonorFilterState.source && dSrc !== fileDonorFilterState.source) return false;
+        if (fileDonorFilterState.gender && d.gender !== fileDonorFilterState.gender) return false;
+        if (fileDonorFilterState.blood && d.blood !== fileDonorFilterState.blood) return false;
+        if (fileDonorFilterState.category && (d.category || '') !== fileDonorFilterState.category) return false;
+        if (fileDonorFilterState.dateFrom && (!d.donorDate || d.donorDate < fileDonorFilterState.dateFrom)) return false;
+        if (fileDonorFilterState.dateTo && (!d.donorDate || d.donorDate > fileDonorFilterState.dateTo)) return false;
+        return true;
       });
-
-      const muList = appData.schedules
-        .filter(s => s.category === 'MU')
-        .filter(s => s.date && s.date >= periodSpec.startDate && s.date <= periodSpec.endDate)
-        .sort((a, b) => `${a.date} ${a.start}`.localeCompare(`${b.date} ${b.start}`));
-
-      const piketMonthPrefix = periodSpec.monthPrefix || todayStr.slice(0, 7);
-      const [pYearStr, pMonthStr] = piketMonthPrefix.split('-');
-      const pYear = parseInt(pYearStr, 10) || new Date().getFullYear();
-      const pMonth = (parseInt(pMonthStr, 10) || 1) - 1;
-      const piketMonthLabel = periodSpec.mode === 'MONTH'
-        ? `${MONTH_NAMES_ID[pMonth]} ${pYear}`
-        : periodSpec.periodLabel;
-
-      const piketList = appData.schedules
-        .filter(s => (s.category === 'Pagi' || s.category === 'Siang') && s.date && s.date >= periodSpec.startDate && s.date <= periodSpec.endDate)
-        .sort((a, b) => `${a.date} ${a.start}`.localeCompare(`${b.date} ${b.start}`));
-
-      const firstDayOfWeek = new Date(pYear, pMonth, 1).getDay();
-      const totalDaysInMonth = new Date(pYear, pMonth + 1, 0).getDate();
-      const piketCalendarWeeks = [];
-      let currentWeek = [];
-
-      for (let i = 0; i < firstDayOfWeek; i++) {
-        currentWeek.push(null);
-      }
-      for (let d = 1; d <= totalDaysInMonth; d++) {
-        const dateStr = `${piketMonthPrefix}-${String(d).padStart(2, '0')}`;
-        const items = piketList.filter(p => p.date === dateStr);
-        const holiday = getHolidayInfo(dateStr);
-        const isRed = isRedCalendarDate(dateStr);
-        currentWeek.push({ day: d, dateStr, items, holiday, isRed });
-        if (currentWeek.length === 7) {
-          piketCalendarWeeks.push(currentWeek);
-          currentWeek = [];
-        }
-      }
-      if (currentWeek.length > 0) {
-        while (currentWeek.length < 7) currentWeek.push(null);
-        piketCalendarWeeks.push(currentWeek);
-      }
-
-      const rekapData = getFileRekapMatrixData();
 
       const titleMap = {
         DONOR: 'LAPORAN DATA PENDONOR GAGAL',
-        REKAP: `LAPORAN REKAP PENDONOR GAGAL — ${rekapData.monthLabel.toUpperCase()}`,
-        PIKET: `KALENDER JADWAL PIKET PELAYANAN — ${piketMonthLabel.toUpperCase()}`,
-        MU: `LAPORAN DATA KEGIATAN MOBILE UNIT (MU) — ${periodSpec.periodLabel.toUpperCase()}`
+        REKAP: `REKAP PENDONOR GAGAL — ${spec.periodLabel.toUpperCase()}`,
+        PIKET: `KALENDER JADWAL PIKET PELAYANAN — ${spec.periodLabel.toUpperCase()}`,
+        MU: `JADWAL KEGIATAN MOBILE UNIT (MU) — ${spec.periodLabel.toUpperCase()}`
       };
 
       const fileTagMap = {
-        DONOR: 'Data_Pendonor_Gagal',
-        REKAP: rekapData.fileTag,
-        PIKET: `Kalender_Piket_${periodSpec.fileTagSuffix}`,
-        MU: `Data_Mobile_Unit_${periodSpec.fileTagSuffix}`
+        DONOR: `Laporan_Data_Pendonor_Gagal_${todayStr}`,
+        REKAP: `Rekap_Pendonor_Gagal_${spec.fileTagSuffix}`,
+        PIKET: `Kalender_Jadwal_Piket_${spec.fileTagSuffix}`,
+        MU: `Jadwal_Mobile_Unit_${spec.fileTagSuffix}`
       };
 
       return {
         dataset,
-        periodSpec,
-        fileTag: fileTagMap[dataset] || 'Data_Pendonor_Gagal',
-        donors,
-        rekapData,
-        muList,
-        piketList,
-        piketMonthLabel,
-        piketCalendarWeeks,
-        docTitle: titleMap[dataset] || titleMap.DONOR
+        spec,
+        donors: filteredDonors,
+        docTitle: titleMap[dataset] || 'LAPORAN BANK DATA PMI',
+        fileTag: fileTagMap[dataset] || `Laporan_PMI_${todayStr}`
       };
     }
 
     function renderFileSection() {
-      const { dataset, periodSpec, donors, rekapData, muList, piketCalendarWeeks, docTitle } = getFilteredFileData();
+      const { dataset, spec, donors, docTitle } = getFilteredFileData();
 
       const titleEl = document.getElementById('file-doc-title');
+      const subtitleEl = document.getElementById('file-doc-subtitle');
       if (titleEl) titleEl.textContent = docTitle;
-
-      const filterSubEl = document.getElementById('file-doc-filter-subtitle');
-      if (filterSubEl) {
-        const donorFilterParts = dataset === 'DONOR' ? getDonorFilterSummaryParts(fileDonorFilterState) : [];
-        if (donorFilterParts.length > 0) {
-          filterSubEl.textContent = `Filter: ${donorFilterParts.join(' • ')}`;
-          filterSubEl.classList.remove('hidden');
+      if (subtitleEl) {
+        if (dataset === 'DONOR') {
+          const filterParts = getDonorFilterSummaryParts(fileDonorFilterState);
+          subtitleEl.textContent = filterParts.length > 0
+            ? `Filter: ${filterParts.join(' • ')}`
+            : `Total: ${donors.length} Pendonor Gagal`;
         } else {
-          filterSubEl.textContent = '';
-          filterSubEl.classList.add('hidden');
+          subtitleEl.textContent = `Periode: ${spec.periodLabel}`;
         }
       }
 
       const blockDonor = document.getElementById('file-block-donor');
-      const blockRekapSummary = document.getElementById('file-block-rekap-summary');
+      const blockRekapSum = document.getElementById('file-block-rekap-summary');
       const blockRekapSumDg = document.getElementById('file-block-rekap-sum-dg');
       const blockRekapSumMu = document.getElementById('file-block-rekap-sum-mu');
-      const blockRekap = document.getElementById('file-block-rekap');
+      const blockRekapDg = document.getElementById('file-block-rekap');
       const blockRekapMu = document.getElementById('file-block-rekap-mu');
       const blockPiket = document.getElementById('file-block-piket');
       const blockMu = document.getElementById('file-block-mu');
-      const exportMenuWrapper = document.getElementById('file-export-menu-wrapper');
-      if (exportMenuWrapper) exportMenuWrapper.classList.remove('hidden');
-      if (blockDonor) blockDonor.classList.toggle('hidden', dataset !== 'DONOR');
-      if (blockRekapSummary) blockRekapSummary.classList.toggle('hidden', dataset !== 'REKAP');
-      if (blockRekapSumDg) blockRekapSumDg.classList.toggle('hidden', dataset !== 'REKAP');
-      if (blockRekapSumMu) blockRekapSumMu.classList.toggle('hidden', dataset !== 'REKAP');
-      if (blockRekap) blockRekap.classList.toggle('hidden', dataset !== 'REKAP');
-      if (blockRekapMu) blockRekapMu.classList.toggle('hidden', dataset !== 'REKAP');
-      if (blockPiket) blockPiket.classList.toggle('hidden', dataset !== 'PIKET');
-      if (blockMu) blockMu.classList.toggle('hidden', dataset !== 'MU');
+
+      blockDonor?.classList.toggle('hidden', dataset !== 'DONOR');
+      blockRekapSum?.classList.toggle('hidden', dataset !== 'REKAP');
+      blockRekapSumDg?.classList.toggle('hidden', dataset !== 'REKAP');
+      blockRekapSumMu?.classList.toggle('hidden', dataset !== 'REKAP');
+      blockRekapDg?.classList.toggle('hidden', dataset !== 'REKAP');
+      blockRekapMu?.classList.toggle('hidden', dataset !== 'REKAP');
+      blockPiket?.classList.toggle('hidden', dataset !== 'PIKET');
+      blockMu?.classList.toggle('hidden', dataset !== 'MU');
 
       if (dataset === 'REKAP') {
-        const { colHeaders, colIsRed, footerColumnLabel, totalScopeData, dgScopeData, muScopeData } = rekapData;
-
-        const renderSummaryTables = (catBodyId, catFootId, catFootLabel, genderBodyId, genderFootId, genderFootLabel, scopeData) => {
-          const sumCatBody = document.getElementById(catBodyId);
-          const sumCatFoot = document.getElementById(catFootId);
-          if (sumCatBody && sumCatFoot) {
-            sumCatBody.innerHTML = scopeData.catMatrix.map(row => `
-              <tr class="bg-white">
-                <td class="py-1.5 px-2 text-center border-b border-r border-slate-300 font-semibold align-middle">${row.no}</td>
-                <td class="py-1.5 px-3 text-left border-b border-r border-slate-300 font-bold text-slate-700 align-middle">${row.name}</td>
-                <td class="py-1.5 px-3 text-center border-b border-slate-300 font-extrabold align-middle ${row.total > 0 ? 'text-rose-700 bg-rose-50/70' : 'text-slate-400'}">${row.total}</td>
-              </tr>
-            `).join('');
-            sumCatFoot.innerHTML = `
-              <tr class="bg-slate-100 font-extrabold">
-                <td colspan="2" class="py-2 px-3 text-center border-r border-slate-300 text-slate-700 align-middle">${catFootLabel}</td>
-                <td class="py-2 px-3 text-center bg-rose-600 text-white align-middle">${scopeData.catGrandTotal}</td>
-              </tr>
-            `;
-          }
-
-          const sumGenderBody = document.getElementById(genderBodyId);
-          const sumGenderFoot = document.getElementById(genderFootId);
-          if (sumGenderBody && sumGenderFoot) {
-            sumGenderBody.innerHTML = scopeData.genderMatrix.map(row => `
-              <tr class="bg-white">
-                <td class="py-2 px-2 text-center border-b border-r border-slate-300 font-semibold align-middle">${row.no}</td>
-                <td class="py-2 px-3 text-left border-b border-r border-slate-300 font-bold text-slate-700 align-middle">${row.label}</td>
-                <td class="py-2 px-3 text-center border-b border-slate-300 font-extrabold align-middle ${row.total > 0 ? 'text-brand-tealDark bg-brand-tealSoft/70' : 'text-slate-400'}">${row.total}</td>
-              </tr>
-            `).join('');
-            sumGenderFoot.innerHTML = `
-              <tr class="bg-slate-100 font-extrabold">
-                <td colspan="2" class="py-2 px-3 text-center border-r border-slate-300 text-slate-700 align-middle">${genderFootLabel}</td>
-                <td class="py-2 px-3 text-center bg-brand-teal text-white align-middle">${scopeData.genderGrandTotal}</td>
-              </tr>
-            `;
-          }
-        };
-
-        renderSummaryTables(
-          'file-rekap-sum-cat-body',
-          'file-rekap-sum-cat-foot',
-          'Total Keseluruhan Kategori',
-          'file-rekap-sum-gender-body',
-          'file-rekap-sum-gender-foot',
-          'Total Jenis Kelamin',
-          totalScopeData
-        );
-
-        const titleP2El = document.getElementById('file-doc-title-p2');
-        if (titleP2El) titleP2El.textContent = `TOTAL KESELURUHAN DALAM GEDUNG (DG) — ${docTitle}`;
-        renderSummaryTables(
-          'file-rekap-sum-dg-cat-body',
-          'file-rekap-sum-dg-cat-foot',
-          'Total Keseluruhan Kategori',
-          'file-rekap-sum-dg-gender-body',
-          'file-rekap-sum-dg-gender-foot',
-          'Total Jenis Kelamin',
-          dgScopeData
-        );
-
-        const titleP3El = document.getElementById('file-doc-title-p3');
-        if (titleP3El) titleP3El.textContent = `TOTAL KESELURUHAN MOBILE UNIT (MU) — ${docTitle}`;
-        renderSummaryTables(
-          'file-rekap-sum-mu-cat-body',
-          'file-rekap-sum-mu-cat-foot',
-          'Total Keseluruhan Kategori',
-          'file-rekap-sum-mu-gender-body',
-          'file-rekap-sum-mu-gender-foot',
-          'Total Jenis Kelamin',
-          muScopeData
-        );
-
-        const dayHeaders = colHeaders.map((lbl, idx) =>
-          `<th class="py-1.5 px-0 text-center border-b border-r border-slate-300 align-middle ${colIsRed[idx] ? 'bg-rose-100/80 text-rose-600' : ''}">${lbl}</th>`
-        ).join('');
-
-        const renderDetailMatrixPage = (prefixId, scopeData) => {
-          const catHeadEl = document.getElementById(`${prefixId}-cat-head`);
-          const catBodyEl = document.getElementById(`${prefixId}-cat-body`);
-          const catFootEl = document.getElementById(`${prefixId}-cat-foot`);
-          if (catHeadEl && catBodyEl && catFootEl) {
-            catHeadEl.innerHTML = `
-              <tr class="bg-slate-100 text-slate-800 font-extrabold text-center">
-                <th class="py-1.5 px-1 text-center w-[26px] border-b border-r border-slate-300 align-middle">No</th>
-                <th class="py-1.5 px-2 text-center border-b border-r border-slate-300 w-[185px] align-middle">Kategori Pendonor Gagal</th>
-                ${dayHeaders}
-                <th class="py-1.5 px-1 text-center w-[36px] border-b border-slate-300 bg-rose-50 text-rose-700 align-middle">Total</th>
-              </tr>
-            `;
-            catBodyEl.innerHTML = scopeData.catMatrix.map(row => `
-              <tr class="bg-white">
-                <td class="py-1 px-1 text-center align-middle border-b border-r border-slate-300 font-semibold">${row.no}</td>
-                <td class="py-1 px-2 text-left align-middle border-b border-r border-slate-300 font-bold text-slate-700 leading-tight whitespace-normal break-words">${row.name}</td>
-                ${row.days.map((v, idx) => {
-                  const isRed = colIsRed[idx];
-                  const cellCls = v > 0
-                    ? (isRed ? 'font-extrabold text-rose-700 bg-rose-100/70' : 'font-extrabold text-rose-700 bg-rose-50/50')
-                    : (isRed ? 'bg-rose-50/60 text-rose-300' : 'text-slate-300');
-                  return `<td class="py-1 px-0 text-center align-middle border-b border-r border-slate-300 ${cellCls}">${v > 0 ? v : '-'}</td>`;
-                }).join('')}
-                <td class="py-1 px-1 text-center align-middle border-b border-slate-300 font-extrabold ${row.total > 0 ? 'text-rose-700 bg-rose-50/70' : 'text-slate-400'}">${row.total}</td>
-              </tr>
-            `).join('');
-            catFootEl.innerHTML = `
-              <tr class="bg-slate-100 font-extrabold">
-                <td colspan="2" class="py-1.5 px-2 text-center align-middle border-r border-slate-300 text-slate-700 leading-tight whitespace-normal break-words">${footerColumnLabel}</td>
-                ${scopeData.catDailyTotals.map((v, idx) => {
-                  const isRed = colIsRed[idx];
-                  const footCls = isRed
-                    ? (v > 0 ? 'bg-rose-100/80 text-rose-700' : 'bg-rose-50/80 text-rose-400')
-                    : (v > 0 ? 'text-rose-700' : 'text-slate-400');
-                  return `<td class="py-1.5 px-0 text-center align-middle border-r border-slate-300 ${footCls}">${v}</td>`;
-                }).join('')}
-                <td class="py-1.5 px-1 text-center align-middle bg-rose-600 text-white">${scopeData.catGrandTotal}</td>
-              </tr>
-            `;
-          }
-
-          const gHeadEl = document.getElementById(`${prefixId}-gender-head`);
-          const gBodyEl = document.getElementById(`${prefixId}-gender-body`);
-          const gFootEl = document.getElementById(`${prefixId}-gender-foot`);
-          if (gHeadEl && gBodyEl && gFootEl) {
-            gHeadEl.innerHTML = `
-              <tr class="bg-slate-100 text-slate-800 font-extrabold text-center">
-                <th class="py-1.5 px-1 text-center w-[26px] border-b border-r border-slate-300 align-middle">No</th>
-                <th class="py-1.5 px-2 text-center border-b border-r border-slate-300 w-[185px] align-middle">Jenis Kelamin</th>
-                ${dayHeaders}
-                <th class="py-1.5 px-1 text-center w-[36px] border-b border-slate-300 bg-brand-tealSoft text-brand-tealDark align-middle">Total</th>
-              </tr>
-            `;
-            gBodyEl.innerHTML = scopeData.genderMatrix.map(row => `
-              <tr class="bg-white">
-                <td class="py-1.5 px-1 text-center align-middle border-b border-r border-slate-300 font-semibold">${row.no}</td>
-                <td class="py-1.5 px-2 text-left align-middle border-b border-r border-slate-300 font-bold text-slate-700 leading-tight whitespace-normal break-words">${row.label}</td>
-                ${row.days.map((v, idx) => {
-                  const isRed = colIsRed[idx];
-                  const cellCls = v > 0
-                    ? (isRed ? 'font-extrabold text-brand-tealDark bg-rose-100/50' : 'font-extrabold text-brand-tealDark bg-brand-tealSoft/40')
-                    : (isRed ? 'bg-rose-50/60 text-rose-300' : 'text-slate-300');
-                  return `<td class="py-1.5 px-0 text-center align-middle border-b border-r border-slate-300 ${cellCls}">${v > 0 ? v : '-'}</td>`;
-                }).join('')}
-                <td class="py-1.5 px-1 text-center align-middle border-b border-slate-300 font-extrabold ${row.total > 0 ? 'text-brand-tealDark bg-brand-tealSoft/70' : 'text-slate-400'}">${row.total}</td>
-              </tr>
-            `).join('');
-            gFootEl.innerHTML = `
-              <tr class="bg-slate-100 font-extrabold">
-                <td colspan="2" class="py-1.5 px-2 text-center align-middle border-r border-slate-300 text-slate-700 leading-tight whitespace-normal break-words">Total Laki-laki & Perempuan</td>
-                ${scopeData.genderDailyTotals.map((v, idx) => {
-                  const isRed = colIsRed[idx];
-                  const footCls = isRed
-                    ? (v > 0 ? 'bg-rose-100/80 text-rose-700' : 'bg-rose-50/80 text-rose-400')
-                    : (v > 0 ? 'text-brand-tealDark' : 'text-slate-400');
-                  return `<td class="py-1.5 px-0 text-center align-middle border-r border-slate-300 ${footCls}">${v}</td>`;
-                }).join('')}
-                <td class="py-1.5 px-1 text-center align-middle bg-brand-teal text-white">${scopeData.genderGrandTotal}</td>
-              </tr>
-            `;
-          }
-        };
-
-        const titleP4El = document.getElementById('file-doc-title-p4');
-        if (titleP4El) titleP4El.textContent = `RINCIAN DALAM GEDUNG (DG) — ${docTitle}`;
-        renderDetailMatrixPage('file-rekap', dgScopeData);
-
-        const titleP5El = document.getElementById('file-doc-title-p5');
-        if (titleP5El) titleP5El.textContent = `RINCIAN MOBILE UNIT (MU) — ${docTitle}`;
-        renderDetailMatrixPage('file-rekap-mu', muScopeData);
-      }
-
-      if (dataset === 'PIKET') {
-        const piketPreview = document.getElementById('file-piket-calendar-preview');
-        if (piketPreview) {
-          const dayNames = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
-          const cellHeightCls = piketCalendarWeeks.length > 5 ? 'min-h-[82px]' : 'min-h-[94px]';
-          piketPreview.innerHTML = `
-            <div class="flex items-center justify-end gap-4 text-[10px] font-bold text-slate-600 mb-2 leading-normal">
-              <span class="inline-flex items-center gap-1.5">
-                <span class="piket-legend-badge inline-flex items-center justify-center px-2 py-0.5 rounded-md bg-sky-100 text-sky-900 font-extrabold leading-normal">P</span>
-                <span class="piket-legend-text leading-normal">Shift Pagi (08.00 - 14.00)</span>
-              </span>
-              <span class="inline-flex items-center gap-1.5">
-                <span class="piket-legend-badge inline-flex items-center justify-center px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 font-extrabold leading-normal">S</span>
-                <span class="piket-legend-text leading-normal">Shift Siang (14.00 - 20.00)</span>
-              </span>
-            </div>
-            <div class="rounded-2xl border border-slate-200 bg-slate-50/40 p-3 space-y-2">
-              <div class="piket-cal-day-headers grid grid-cols-7 gap-2 text-center text-[11px] font-extrabold text-slate-500 pb-2 border-b border-slate-200 leading-normal">
-                ${dayNames.map((d, i) => `<div class="${i === 0 ? 'text-rose-500' : ''}">${d}</div>`).join('')}
-              </div>
-              <div class="grid grid-cols-7 gap-2">
-                ${piketCalendarWeeks.flat().map(cell => {
-                  if (!cell) return `<div class="${cellHeightCls} rounded-2xl bg-slate-50/60 border border-slate-100"></div>`;
-                  const cellWrapperStyle = cell.isRed
-                    ? 'bg-rose-50/75 border-rose-200 text-slate-700'
-                    : 'bg-white border-slate-200/90 text-slate-700';
-                  const dateNumberColor = cell.isRed
-                    ? 'text-rose-600'
-                    : 'text-slate-700';
-                  const headerDividerColor = cell.isRed ? 'border-rose-200' : 'border-slate-200/90';
-
-                  const maxVisibleShifts = cell.holiday ? 1 : 2;
-                  const visibleShifts = cell.items.slice(0, maxVisibleShifts);
-                  const hiddenCount = Math.max(0, cell.items.length - maxVisibleShifts);
-
-                  return `
-                    <div class="${cellHeightCls} rounded-2xl p-1.5 flex flex-col items-center justify-start gap-1 border ${cellWrapperStyle}">
-                      <div class="w-full flex items-center justify-center pb-1 border-b ${headerDividerColor} shrink-0">
-                        <span class="piket-date-num w-6 h-6 rounded-full inline-flex items-center justify-center text-xs font-extrabold leading-none ${dateNumberColor}">
-                          ${cell.day}
-                        </span>
-                      </div>
-                      <div class="w-full flex-1 flex flex-col items-center justify-center text-center gap-1">
-                        ${cell.holiday ? `<span class="piket-pill-badge block w-full px-1.5 py-0.5 rounded-md bg-rose-100 text-rose-700 text-[9px] font-extrabold leading-snug break-words">${cell.holiday.name}</span>` : ''}
-                        ${visibleShifts.map(ev => {
-                          const isPagi = ev.category === 'Pagi';
-                          const pillCls = isPagi ? 'bg-sky-100 text-sky-900' : 'bg-amber-100 text-amber-900';
-                          return `
-                            <span class="piket-pill-badge block w-full px-1.5 py-0.5 rounded-md text-[9.5px] font-extrabold leading-snug break-words ${pillCls}">
-                              ${isPagi ? 'P' : 'S'}: ${ev.pic || '-'}
-                            </span>
-                          `;
-                        }).join('')}
-                        ${hiddenCount > 0 ? `<span class="piket-more-text block text-[9px] font-bold text-slate-400 leading-normal">+${hiddenCount} lagi</span>` : ''}
-                      </div>
-                    </div>
-                  `;
-                }).join('')}
-              </div>
-            </div>
-          `;
-        }
-      }
-
-      if (dataset === 'MU') {
-        const tbodyMu = document.getElementById('file-table-mu');
-        const totalBadgeEl = document.getElementById('file-mu-total-badge');
-        const periodSubEl = document.getElementById('file-mu-period-subtitle');
-
-        if (totalBadgeEl) totalBadgeEl.textContent = `${muList.length} Kegiatan`;
-        if (periodSubEl) {
-          periodSubEl.textContent = `Periode: ${periodSpec.periodLabel}`;
-        }
-
-        if (tbodyMu) {
-          tbodyMu.innerHTML = muList.length === 0
-            ? `<tr><td colspan="5" class="py-8 text-center text-slate-400 bg-white text-[9.5px]">Tidak ada jadwal Mobile Unit pada periode yang dipilih.</td></tr>`
-            : muList.map((m, i) => {
-                const isLast = i === muList.length - 1;
-                const rowBg = i % 2 === 0 ? 'bg-white' : 'bg-emerald-50/30';
-                const borderB = isLast ? '' : 'border-b border-emerald-100';
-                return `
-                  <tr class="${rowBg} align-middle text-[9.5px]">
-                    <td class="py-2 px-2 text-center align-middle ${borderB} border-r border-emerald-100 font-extrabold text-emerald-700 text-[9.5px]">${i + 1}</td>
-                    <td class="py-2 px-2 text-center align-middle ${borderB} border-r border-emerald-100 whitespace-nowrap text-[9.5px]">
-                      <span class="mu-pill-badge inline-flex items-center justify-center px-2.5 py-0.5 rounded-lg bg-emerald-50 border border-emerald-200/80 text-emerald-800 font-bold text-[9.5px] leading-none">
-                        ${formatDateID(m.date)}
-                      </span>
-                    </td>
-                    <td class="py-2 px-2 text-center align-middle ${borderB} border-r border-emerald-100 whitespace-nowrap text-[9.5px]">
-                      <span class="mu-pill-badge inline-flex items-center justify-center px-2.5 py-0.5 rounded-lg bg-sky-50 border border-sky-200/80 text-sky-800 font-extrabold text-[9.5px] leading-none">
-                        ${m.start} WIB
-                      </span>
-                    </td>
-                    <td class="py-2 px-3 text-left align-middle ${borderB} border-r border-emerald-100 font-extrabold text-slate-800 text-[9.5px] leading-snug break-words">${m.title || '-'}</td>
-                    <td class="py-2 px-3 text-left align-middle ${borderB} text-slate-600 font-medium text-[9.5px] leading-snug break-words">${m.location || '-'}</td>
-                  </tr>
-                `;
-              }).join('');
-        }
+        renderFileRekapAllPages(spec);
+      } else if (dataset === 'PIKET') {
+        renderFilePiketPreview(spec);
+      } else if (dataset === 'MU') {
+        renderFileMuPreview(spec);
       }
 
       const tbodyDonor = document.getElementById('file-table-donor');
@@ -7729,6 +7329,9 @@
               `;
             }).join('');
       }
+
+      bindFilePreviewPinchZoom();
+      requestAnimationFrame(() => fitFilePreviewToScreen());
     }
 
     async function captureA4SheetCanvas(pageEl, scale = 2.5) {
