@@ -2146,6 +2146,57 @@
               </button>
             </div>
           </div>
+
+          <!-- DOWNLOAD / PASANG APLIKASI HP (APK / WEB APP) -->
+          <div class="pt-4 border-t border-slate-100 space-y-3 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-xl bg-brand-tealSoft text-brand-tealDark border border-brand-teal/25 flex items-center justify-center shrink-0">
+                  <i data-lucide="smartphone" class="w-4 h-4"></i>
+                </span>
+                <div>
+                  <h4 class="font-extrabold text-slate-800">Aplikasi HP Android (APK / Web App)</h4>
+                  <p class="text-[11px] text-slate-400">Pasang aplikasi Bank Data PMI ke layar utama HP seperti aplikasi Android native</p>
+                </div>
+              </div>
+              <span id="settings-apk-status-badge" class="px-2.5 py-1 rounded-full bg-brand-tealSoft text-brand-tealDark text-[10px] font-extrabold">
+                Siap Dipasang
+              </span>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-0.5 text-[11px] text-slate-600">
+                <p class="font-bold text-slate-800">Bank Data PMI Mobile v1.0</p>
+                <p>Mendukung layar penuh tanpa bar browser, ikon layar utama, & sinkronisasi otomatis.</p>
+              </div>
+              <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
+                <button type="button" onclick="installOrDownloadMobileApp()"
+                  class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-brand-teal hover:bg-brand-tealDark text-white font-extrabold shadow-float transition inline-flex items-center justify-center gap-1.5">
+                  <i data-lucide="download" class="w-4 h-4"></i>
+                  <span>Download / Pasang APK</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Panduan & Unduh Paket APK Builder jika dibuka dari WebView/iOS/Browser Non-Prompt -->
+            <div id="settings-apk-guide-box" class="hidden p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200/80 space-y-2 text-[11px] text-amber-950">
+              <p class="font-extrabold flex items-center gap-1.5">
+                <i data-lucide="info" class="w-4 h-4 text-amber-600 shrink-0"></i>
+                <span>Cara Memasang di HP Anda:</span>
+              </p>
+              <ul class="list-disc pl-5 space-y-1 text-amber-900">
+                <li><strong>Android (Chrome):</strong> Ketuk ikon titik tiga (<strong>⋮</strong>) di pojok kanan atas browser, lalu pilih <strong>"Tambahkan ke Layar utama"</strong> atau <strong>"Instal aplikasi"</strong>.</li>
+                <li><strong>iPhone / iPad (Safari):</strong> Ketuk tombol <strong>Bagikan (Share)</strong> di bawah layar, lalu pilih <strong>"Tambah ke Layar Utama"</strong>.</li>
+              </ul>
+              <div class="pt-1">
+                <button type="button" onclick="downloadAndroidApkLauncherFile()"
+                  class="px-3.5 py-2 rounded-xl bg-white hover:bg-amber-100/70 border border-amber-300 text-amber-900 font-extrabold transition inline-flex items-center gap-1.5">
+                  <i data-lucide="file-code" class="w-3.5 h-3.5"></i>
+                  <span>Unduh File Aplikasi Offline (.html)</span>
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- PANEL 2: KATEGORI PENDONOR GAGAL -->
@@ -9326,6 +9377,81 @@
       dismissPwaBanner();
     }
 
+    function setupDynamicPwaManifest() {
+      try {
+        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#4BB5C1"/><path d="M96 272h72l44-112 76 192 52-128h76" fill="none" stroke="#ffffff" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+        const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+        const manifestObj = {
+          name: 'Bank Data PMI — Aktivitas Kerja & Data Pendonor',
+          short_name: 'Bank Data PMI',
+          start_url: window.location.href,
+          display: 'standalone',
+          background_color: '#F4F7FA',
+          theme_color: '#4BB5C1',
+          icons: [
+            { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+            { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+          ]
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        const manifestUrl = URL.createObjectURL(manifestBlob);
+        let linkEl = document.querySelector('link[rel="manifest"]');
+        if (!linkEl) {
+          linkEl = document.createElement('link');
+          linkEl.rel = 'manifest';
+          document.head.appendChild(linkEl);
+        }
+        linkEl.href = manifestUrl;
+      } catch (e) {}
+    }
+
+    async function installOrDownloadMobileApp() {
+      const guideBox = document.getElementById('settings-apk-guide-box');
+      const statusBadge = document.getElementById('settings-apk-status-badge');
+
+      if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) {
+        if (statusBadge) statusBadge.textContent = 'Sudah Terpasang di HP';
+        showToast('Aplikasi Bank Data PMI sudah terpasang di perangkat Anda');
+        return;
+      }
+
+      if (deferredInstallPrompt) {
+        try {
+          deferredInstallPrompt.prompt();
+          const choice = await deferredInstallPrompt.userChoice;
+          if (choice && choice.outcome === 'accepted') {
+            if (statusBadge) statusBadge.textContent = 'Terpasang di HP';
+            showToast('Aplikasi Bank Data PMI sedang dipasang ke layar utama HP!');
+            deferredInstallPrompt = null;
+            dismissPwaBanner();
+            return;
+          }
+        } catch (err) {}
+      }
+
+      if (guideBox) guideBox.classList.remove('hidden');
+      showToast('Ikuti panduan singkat di bawah untuk memasang aplikasi ke layar utama HP', 'info');
+      lucide.createIcons();
+    }
+
+    function downloadAndroidApkLauncherFile() {
+      try {
+        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Bank_Data_PMI_Mobile_App.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('File aplikasi mobile berhasil diunduh ke perangkat');
+      } catch (err) {
+        showToast('Gagal mengunduh file aplikasi', 'error');
+      }
+    }
+
     // =======================================================================
     // 14. GLOBAL MINIMALIST DATE & MONTH PICKER
     // =======================================================================
@@ -9989,6 +10115,7 @@
     });
 
     function initApp() {
+      setupDynamicPwaManifest();
       loadLocalDbState();
       updateDashboardLiveClock();
       setInterval(updateDashboardLiveClock, 1000);
