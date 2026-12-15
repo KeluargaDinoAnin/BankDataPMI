@@ -993,6 +993,7 @@
             <div class="min-w-0">
               <p class="text-[11px] font-semibold text-slate-400 truncate">Total Gagal</p>
               <p id="kpi-total-donors" class="text-lg sm:text-xl font-extrabold text-slate-800 leading-tight">0</p>
+              <p class="kpi-current-month-sub text-[10px] font-semibold text-slate-400 truncate mt-0.5">Bulan berjalan</p>
             </div>
           </div>
 
@@ -1003,6 +1004,7 @@
             <div class="min-w-0">
               <p class="text-[11px] font-semibold text-slate-400 truncate">Gagal Hari Ini</p>
               <p id="kpi-berhasil-count" class="text-lg sm:text-xl font-extrabold text-slate-800 leading-tight">0</p>
+              <p id="kpi-today-sub" class="text-[10px] font-semibold text-slate-400 truncate mt-0.5">Hari ini</p>
             </div>
           </div>
 
@@ -1013,6 +1015,7 @@
             <div class="min-w-0">
               <p class="text-[11px] font-semibold text-slate-400 truncate">Total Piket</p>
               <p id="kpi-gagal-count" class="text-lg sm:text-xl font-extrabold text-slate-800 leading-tight">0</p>
+              <p class="kpi-current-month-sub text-[10px] font-semibold text-slate-400 truncate mt-0.5">Bulan berjalan</p>
             </div>
           </div>
 
@@ -1023,6 +1026,7 @@
             <div class="min-w-0">
               <p class="text-[11px] font-semibold text-slate-400 truncate">Total MU</p>
               <p id="kpi-piket-mu-count" class="text-lg sm:text-xl font-extrabold text-slate-800 leading-tight">0</p>
+              <p class="kpi-current-month-sub text-[10px] font-semibold text-slate-400 truncate mt-0.5">Bulan berjalan</p>
             </div>
           </div>
         </div>
@@ -3357,14 +3361,10 @@
       const selectEl = document.getElementById('sched-pic');
       if (selectEl) {
         const allNames = [...piketWorkers];
-        if (selectedValue && !allNames.includes(selectedValue)) {
-          allNames.unshift(selectedValue);
-        }
         selectEl.innerHTML = `<option value="">-- Pilih Petugas Piket --</option>` +
           allNames.map(name => `<option value="${name}">${name}</option>`).join('');
-        if (selectedValue) {
-          selectEl.value = selectedValue;
-        }
+        selectEl.value = (selectedValue && allNames.includes(selectedValue)) ? selectedValue : '';
+        if (selectEl.dataset.gspEnhanced === '1') syncGspDisplayLabel(selectEl);
       }
 
       const filterSelectEl = document.getElementById('piket-worker-filter-select');
@@ -5819,6 +5819,7 @@
       rekapDonorViewDate = new Date(year, monthIdx, 1);
       piketViewDate = new Date(year, monthIdx, 1);
       rightCalendarViewDate = new Date(year, monthIdx, 1);
+      modalPickerViewDate = new Date(year, monthIdx, 1);
 
       if (targetDateStr) {
         selectedCalendarDate = targetDateStr;
@@ -5829,6 +5830,9 @@
       renderCalendar();
       renderRekap();
       renderScheduleList();
+      if (!document.getElementById('modal-schedule')?.classList.contains('hidden')) {
+        renderModalPickerCalendar();
+      }
     }
 
     function shiftAllCalendarsMonth(baseDateObj, delta) {
@@ -5894,6 +5898,7 @@
 
     function changeModalPickerMonth(delta) {
       modalPickerViewDate = new Date(modalPickerViewDate.getFullYear(), modalPickerViewDate.getMonth() + delta, 1);
+      setAllCalendarsMonth(modalPickerViewDate.getFullYear(), modalPickerViewDate.getMonth());
       renderModalPickerCalendar();
     }
 
@@ -6077,7 +6082,6 @@
     }
 
     function openPiketModal(scheduleId = '', presetDate = '') {
-      syncPiketWorkersUI(currentUser?.name || '');
       const descInp = document.getElementById('sched-desc');
       if (scheduleId) {
         const item = appData.schedules.find(s => s.id === scheduleId);
@@ -6099,6 +6103,7 @@
       } else {
         document.getElementById('modal-schedule-title').textContent = 'Atur Jadwal Piket';
         document.getElementById('sched-id').value = '';
+        syncPiketWorkersUI('');
         if (descInp) descInp.value = '';
         const baseDate = presetDate || selectedPiketDate || todayStr;
         selectedMultiDatesByShift = {
@@ -7724,7 +7729,7 @@
       const container = document.getElementById('file-piket-calendar-preview');
       if (!container) return;
 
-      const isAdmin = currentUser?.role === 'Admin';
+      const isAdmin = String(currentUser?.role || '').trim().toLowerCase() === 'admin';
       const [yStr, mStr] = spec.monthPrefix.split('-');
       const year = parseInt(yStr, 10) || new Date().getFullYear();
       const month = (parseInt(mStr, 10) || 1) - 1;
@@ -8871,11 +8876,6 @@
       const newUserObj = { id, password, name, title, role, status: 'Aktif' };
       appData.users.push(newUserObj);
       callBackendApi('saveUserToSheet', [newUserObj]);
-      if (!piketWorkers.includes(name)) {
-        piketWorkers.push(name);
-        savePiketWorkers();
-        callBackendApi('savePetugasPiketToSheet', [name, 'Aktif']);
-      }
       closeModal('modal-add-user');
       refreshAllViews();
       showToast(`Akun "${name}" berhasil ditambahkan`);
@@ -9257,16 +9257,20 @@
     }
 
     function renderDashboardSummary() {
+      const liveToday = getLocalTodayStr();
+      const curMonthPrefix = liveToday.slice(0, 7);
+      const now = new Date();
+      const activeMonthLabel = `${MONTH_NAMES_ID[now.getMonth()]} ${now.getFullYear()}`;
+
       const failedDonors = appData.donors.filter(d => (d.status || 'Gagal') === 'Gagal');
       const todayFailed = failedDonors
-        .filter(d => d.donorDate === todayStr)
+        .filter(d => String(d.donorDate || '').trim() === liveToday)
         .reduce((s, d) => s + (Number(d.count) || 1), 0);
 
-      const curMonthPrefix = todayStr.slice(0, 7);
-      const monthFailedItems = failedDonors.filter(d => d.donorDate && d.donorDate.startsWith(curMonthPrefix));
+      const monthFailedItems = failedDonors.filter(d => String(d.donorDate || '').trim().startsWith(curMonthPrefix));
       const monthFailed = monthFailedItems.reduce((s, d) => s + (Number(d.count) || 1), 0);
 
-      const monthSchedules = appData.schedules.filter(s => s.date && s.date.startsWith(curMonthPrefix));
+      const monthSchedules = appData.schedules.filter(s => String(s.date || '').trim().startsWith(curMonthPrefix));
       const monthPiketCount = monthSchedules.filter(s => s.category === 'Pagi' || s.category === 'Siang').length;
       const monthMuCount = monthSchedules.filter(s => s.category === 'MU').length;
 
@@ -9274,13 +9278,18 @@
       const kpiToday = document.getElementById('kpi-berhasil-count');
       const kpiPiket = document.getElementById('kpi-gagal-count');
       const kpiMu = document.getElementById('kpi-piket-mu-count');
+      const kpiTodaySub = document.getElementById('kpi-today-sub');
 
       if (kpiTotal) kpiTotal.textContent = monthFailed;
       if (kpiToday) kpiToday.textContent = todayFailed;
       if (kpiPiket) kpiPiket.textContent = monthPiketCount;
       if (kpiMu) kpiMu.textContent = monthMuCount;
+      if (kpiTodaySub) kpiTodaySub.textContent = formatDateID(liveToday);
 
-      const now = new Date();
+      document.querySelectorAll('.kpi-current-month-sub').forEach(el => {
+        el.textContent = `Bulan ${activeMonthLabel}`;
+      });
+
       const demoMonthBadge = document.getElementById('demo-current-month-badge');
       if (demoMonthBadge) {
         demoMonthBadge.textContent = `${MONTH_NAMES_ID[now.getMonth()].slice(0, 3)} ${now.getFullYear()}`;
