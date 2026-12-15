@@ -142,10 +142,16 @@
       #file-print-area, #file-print-area * {
         visibility: visible;
       }
+      #file-preview-sizer {
+        width: 100% !important;
+        height: auto !important;
+        position: static !important;
+      }
       #file-print-area {
-        position: absolute;
-        left: 0;
-        top: 0;
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        transform: none !important;
         width: 100% !important;
         min-height: auto !important;
         box-shadow: none !important;
@@ -1717,14 +1723,14 @@
 
         <!-- AREA PRATINJAU DOKUMEN A4 LANDSCAPE -->
         <div id="file-preview-wrapper" class="space-y-2.5">
-          <!-- Kontrol Zoom Pratinjau (Otomatis Pas 1 Layar HP & Bisa Zoom In / Out) -->
+          <!-- Kontrol Zoom Pratinjau (Otomatis Pas 1 Layar HP & Bisa Zoom In / Out per 5%) -->
           <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-white border border-slate-200/80 shadow-2xs text-xs">
             <span class="text-[11px] font-bold text-slate-500 flex items-center gap-1.5 truncate">
               <i data-lucide="zoom-in" class="w-3.5 h-3.5 text-brand-tealDark shrink-0"></i>
               <span class="truncate">Pratinjau Dokumen</span>
             </span>
             <div class="flex items-center gap-1 shrink-0">
-              <button type="button" onclick="adjustFilePreviewZoom(-0.12)" title="Perkecil (Zoom Out)"
+              <button type="button" onclick="adjustFilePreviewZoom(-0.05)" title="Perkecil 5% (Zoom Out)"
                 class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold flex items-center justify-center transition">
                 <i data-lucide="minus" class="w-3.5 h-3.5"></i>
               </button>
@@ -1732,7 +1738,7 @@
                 class="px-2.5 h-7 rounded-lg bg-brand-tealSoft hover:bg-brand-teal/20 text-brand-tealDark font-extrabold text-[11px] transition tabular-nums">
                 <span id="file-preview-zoom-label">100%</span>
               </button>
-              <button type="button" onclick="adjustFilePreviewZoom(0.12)" title="Perbesar (Zoom In)"
+              <button type="button" onclick="adjustFilePreviewZoom(0.05)" title="Perbesar 5% (Zoom In)"
                 class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold flex items-center justify-center transition">
                 <i data-lucide="plus" class="w-3.5 h-3.5"></i>
               </button>
@@ -1740,36 +1746,113 @@
           </div>
 
           <div id="file-preview-viewport" class="w-full overflow-x-auto overflow-y-hidden rounded-2xl pb-3 touch-pan-x touch-pan-y">
-            <div id="file-print-area" class="space-y-6 origin-top-left transition-transform duration-150">
-              <div class="a4-sheet-page w-[297mm] min-h-[210mm] mx-auto bg-white rounded-2xl shadow-md border border-slate-200 p-[12mm] flex flex-col justify-between">
-                <div class="space-y-3">
-                  <div class="text-center border-b-2 border-slate-800 pb-2.5">
-                    <h3 id="file-doc-title" class="text-base font-extrabold uppercase tracking-wide text-slate-900 leading-normal">LAPORAN DATA PENDONOR GAGAL</h3>
-                    <p id="file-doc-subtitle" class="text-[11px] font-bold text-slate-500 mt-0.5"></p>
-                  </div>
+            <div id="file-preview-sizer" class="relative mx-auto overflow-hidden">
+              <div id="file-print-area" class="space-y-6 origin-top-left transition-transform duration-150">
+                <div class="a4-sheet-page w-[297mm] min-h-[210mm] mx-auto bg-white rounded-2xl shadow-md border border-slate-200 p-[12mm] flex flex-col justify-between">
+                  <div class="space-y-3">
+                    <div class="text-center border-b-2 border-slate-800 pb-2.5">
+                      <h3 id="file-doc-title" class="text-base font-extrabold uppercase tracking-wide text-slate-900 leading-normal">LAPORAN DATA PENDONOR GAGAL</h3>
+                      <p id="file-doc-subtitle" class="text-[11px] font-bold text-slate-500 mt-0.5"></p>
+                    </div>
 
-                  <div id="file-block-donor" class="rounded-2xl overflow-hidden border border-slate-300 bg-white">
-                    <table class="w-full table-fixed border-separate border-spacing-0 text-[9.5px] leading-normal">
-                      <thead>
-                        <tr class="bg-slate-100 text-slate-800 font-extrabold text-center uppercase tracking-wider text-[8.5px]">
-                          <th class="py-2 px-1.5 w-[5%] text-center border-b border-r border-slate-300">No</th>
-                          <th class="py-2 px-2 w-[11%] text-center border-b border-r border-slate-300">Tgl Donor</th>
-                          <th class="py-2 px-1.5 w-[7%] text-center border-b border-r border-slate-300">Status</th>
-                          <th class="py-2 px-3 w-[18%] text-center border-b border-r border-slate-300">Pendonor</th>
-                          <th class="py-2 px-2 w-[7%] text-center border-b border-r border-slate-300">Goldar</th>
-                          <th class="py-2 px-2.5 w-[13%] text-center border-b border-r border-slate-300">No. WA</th>
-                          <th class="py-2 px-2.5 w-[17%] text-center border-b border-r border-slate-300">Alamat</th>
-                          <th class="py-2 px-2.5 w-[22%] text-center border-b border-slate-300">Kategori & Keterangan</th>
-                        </tr>
-                      </thead>
-                      <tbody id="file-table-donor"></tbody>
-                    </table>
-                  </div>
+                    <div id="file-block-donor" class="rounded-2xl overflow-hidden border border-slate-300 bg-white">
+                      <table class="w-full table-fixed border-separate border-spacing-0 text-[9.5px] leading-normal">
+                        <thead>
+                          <tr class="bg-slate-100 text-slate-800 font-extrabold text-center uppercase tracking-wider text-[8.5px]">
+                            <th class="py-2 px-1.5 w-[5%] text-center border-b border-r border-slate-300">No</th>
+                            <th class="py-2 px-2 w-[11%] text-center border-b border-r border-slate-300">Tgl Donor</th>
+                            <th class="py-2 px-1.5 w-[7%] text-center border-b border-r border-slate-300">Status</th>
+                            <th class="py-2 px-3 w-[18%] text-center border-b border-r border-slate-300">Pendonor</th>
+                            <th class="py-2 px-2 w-[7%] text-center border-b border-r border-slate-300">Goldar</th>
+                            <th class="py-2 px-2.5 w-[13%] text-center border-b border-r border-slate-300">No. WA</th>
+                            <th class="py-2 px-2.5 w-[17%] text-center border-b border-r border-slate-300">Alamat</th>
+                            <th class="py-2 px-2.5 w-[22%] text-center border-b border-slate-300">Kategori & Keterangan</th>
+                          </tr>
+                        </thead>
+                        <tbody id="file-table-donor"></tbody>
+                      </table>
+                    </div>
 
-                  <div id="file-block-rekap-summary" class="hidden space-y-3">
+                    <div id="file-block-rekap-summary" class="hidden space-y-3">
+                      <div class="text-center">
+                        <span class="rekap-page-pill inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-slate-700 text-[10px] font-extrabold uppercase tracking-wider leading-normal">
+                          HALAMAN 1 • TOTAL KESELURUHAN (DALAM GEDUNG + MOBILE UNIT)
+                        </span>
+                      </div>
+                      <div class="grid grid-cols-12 gap-4 items-start">
+                        <div class="col-span-7 rounded-2xl overflow-hidden border border-slate-300 bg-white">
+                          <table class="w-full border-separate border-spacing-0 text-[10px] leading-normal text-center">
+                            <thead>
+                              <tr class="bg-slate-100 text-slate-800 font-extrabold text-center">
+                                <th class="py-2 px-2 text-center align-middle w-10 border-b border-r border-slate-300">No</th>
+                                <th class="py-2 px-3 text-center align-middle border-b border-r border-slate-300">Kategori Pendonor Gagal</th>
+                                <th class="py-2 px-3 text-center align-middle w-20 border-b border-slate-300 bg-rose-50 text-rose-700">Jumlah</th>
+                              </tr>
+                            </thead>
+                            <tbody id="file-rekap-sum-cat-body"></tbody>
+                            <tfoot id="file-rekap-sum-cat-foot"></tfoot>
+                          </table>
+                        </div>
+                        <div class="col-span-5 rounded-2xl overflow-hidden border border-slate-300 bg-white">
+                          <table class="w-full border-separate border-spacing-0 text-[10px] leading-normal text-center">
+                            <thead>
+                              <tr class="bg-slate-100 text-slate-800 font-extrabold text-center">
+                                <th class="py-2 px-2 text-center align-middle w-10 border-b border-r border-slate-300">No</th>
+                                <th class="py-2 px-3 text-center align-middle border-b border-r border-slate-300">Jenis Kelamin</th>
+                                <th class="py-2 px-3 text-center align-middle w-20 border-b border-slate-300 bg-brand-tealSoft text-brand-tealDark">Jumlah</th>
+                              </tr>
+                            </thead>
+                            <tbody id="file-rekap-sum-gender-body"></tbody>
+                            <tfoot id="file-rekap-sum-gender-foot"></tfoot>
+                          </table>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div id="file-block-piket" class="hidden">
+                      <div id="file-piket-calendar-preview"></div>
+                    </div>
+
+                    <div id="file-block-mu" class="hidden space-y-2.5">
+                      <div class="mu-summary-banner flex items-center justify-between px-3.5 py-2 rounded-2xl bg-gradient-to-r from-emerald-50 via-teal-50/70 to-sky-50/60 border border-emerald-200/80">
+                        <div class="flex items-center gap-2.5">
+                          <span class="mu-icon-badge w-7 h-7 rounded-xl bg-emerald-500 text-white inline-flex items-center justify-center font-extrabold text-[9.5px] leading-none shadow-2xs shrink-0">MU</span>
+                          <div class="leading-tight">
+                            <p class="text-[9.5px] font-extrabold text-emerald-950 leading-tight">Jadwal Pelayanan Mobile Unit</p>
+                            <p id="file-mu-period-subtitle" class="text-[9.5px] font-semibold text-emerald-700 leading-tight mt-0.5">Seluruh Periode Terjadwal</p>
+                          </div>
+                        </div>
+                        <span id="file-mu-total-badge" class="mu-pill-badge inline-flex items-center justify-center px-3 py-1 rounded-full bg-white border border-emerald-200 text-emerald-800 text-[9.5px] font-extrabold leading-none shadow-2xs shrink-0">
+                          0 Kegiatan
+                        </span>
+                      </div>
+
+                      <div class="rounded-2xl overflow-hidden border border-emerald-200/90 bg-white shadow-2xs">
+                        <table class="w-full table-fixed border-separate border-spacing-0 text-[9.5px] leading-normal">
+                          <thead>
+                            <tr class="bg-gradient-to-r from-emerald-600 to-brand-teal text-white font-extrabold text-center text-[9.5px]">
+                              <th class="py-2 px-2 text-center align-middle w-[6%] border-b border-r border-white/20 text-[9.5px]">No</th>
+                              <th class="py-2 px-2 text-center align-middle w-[17%] border-b border-r border-white/20 text-[9.5px]">Tanggal</th>
+                              <th class="py-2 px-2 text-center align-middle w-[12%] border-b border-r border-white/20 text-[9.5px]">Jam</th>
+                              <th class="py-2 px-3 text-center align-middle w-[29%] border-b border-r border-white/20 text-[9.5px]">Kegiatan</th>
+                              <th class="py-2 px-3 text-center align-middle w-[36%] border-b border-white/20 text-[9.5px]">Lokasi</th>
+                            </tr>
+                          </thead>
+                          <tbody id="file-table-mu" class="text-[9.5px]"></tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="file-block-rekap-sum-dg" class="hidden a4-sheet-page print-page-break w-[297mm] min-h-[210mm] mx-auto bg-white rounded-2xl shadow-md border border-slate-200 p-[12mm] flex flex-col justify-between">
+                  <div class="space-y-4">
+                    <div class="text-center border-b-2 border-slate-800 pb-3">
+                      <h3 id="file-doc-title-p2" class="text-base font-extrabold uppercase tracking-wide text-slate-900 leading-normal">TOTAL KESELURUHAN DALAM GEDUNG (DG)</h3>
+                    </div>
                     <div class="text-center">
-                      <span class="rekap-page-pill inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-slate-700 text-[10px] font-extrabold uppercase tracking-wider leading-normal">
-                        HALAMAN 1 • TOTAL KESELURUHAN (DALAM GEDUNG + MOBILE UNIT)
+                      <span class="rekap-page-pill inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-sky-800 text-[10px] font-extrabold uppercase tracking-wider leading-normal">
+                        HALAMAN 2 • TOTAL KESELURUHAN DALAM GEDUNG (DG)
                       </span>
                     </div>
                     <div class="grid grid-cols-12 gap-4 items-start">
@@ -1782,8 +1865,8 @@
                               <th class="py-2 px-3 text-center align-middle w-20 border-b border-slate-300 bg-rose-50 text-rose-700">Jumlah</th>
                             </tr>
                           </thead>
-                          <tbody id="file-rekap-sum-cat-body"></tbody>
-                          <tfoot id="file-rekap-sum-cat-foot"></tfoot>
+                          <tbody id="file-rekap-sum-dg-cat-body"></tbody>
+                          <tfoot id="file-rekap-sum-dg-cat-foot"></tfoot>
                         </table>
                       </div>
                       <div class="col-span-5 rounded-2xl overflow-hidden border border-slate-300 bg-white">
@@ -1795,157 +1878,108 @@
                               <th class="py-2 px-3 text-center align-middle w-20 border-b border-slate-300 bg-brand-tealSoft text-brand-tealDark">Jumlah</th>
                             </tr>
                           </thead>
-                          <tbody id="file-rekap-sum-gender-body"></tbody>
-                          <tfoot id="file-rekap-sum-gender-foot"></tfoot>
+                          <tbody id="file-rekap-sum-dg-gender-body"></tbody>
+                          <tfoot id="file-rekap-sum-dg-gender-foot"></tfoot>
                         </table>
                       </div>
                     </div>
                   </div>
+                </div>
 
-                  <div id="file-block-piket" class="hidden">
-                    <div id="file-piket-calendar-preview"></div>
-                  </div>
-
-                  <div id="file-block-mu" class="hidden space-y-2.5">
-                    <div class="mu-summary-banner flex items-center justify-between px-3.5 py-2 rounded-2xl bg-gradient-to-r from-emerald-50 via-teal-50/70 to-sky-50/60 border border-emerald-200/80">
-                      <div class="flex items-center gap-2.5">
-                        <span class="mu-icon-badge w-7 h-7 rounded-xl bg-emerald-500 text-white inline-flex items-center justify-center font-extrabold text-[9.5px] leading-none shadow-2xs shrink-0">MU</span>
-                        <div class="leading-tight">
-                          <p class="text-[9.5px] font-extrabold text-emerald-950 leading-tight">Jadwal Pelayanan Mobile Unit</p>
-                          <p id="file-mu-period-subtitle" class="text-[9.5px] font-semibold text-emerald-700 leading-tight mt-0.5">Seluruh Periode Terjadwal</p>
-                        </div>
-                      </div>
-                      <span id="file-mu-total-badge" class="mu-pill-badge inline-flex items-center justify-center px-3 py-1 rounded-full bg-white border border-emerald-200 text-emerald-800 text-[9.5px] font-extrabold leading-none shadow-2xs shrink-0">
-                        0 Kegiatan
+                <div id="file-block-rekap-sum-mu" class="hidden a4-sheet-page print-page-break w-[297mm] min-h-[210mm] mx-auto bg-white rounded-2xl shadow-md border border-slate-200 p-[12mm] flex flex-col justify-between">
+                  <div class="space-y-4">
+                    <div class="text-center border-b-2 border-slate-800 pb-3">
+                      <h3 id="file-doc-title-p3" class="text-base font-extrabold uppercase tracking-wide text-slate-900 leading-normal">TOTAL KESELURUHAN MOBILE UNIT (MU)</h3>
+                    </div>
+                    <div class="text-center">
+                      <span class="rekap-page-pill inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-extrabold uppercase tracking-wider leading-normal">
+                        HALAMAN 3 • TOTAL KESELURUHAN MOBILE UNIT (MU)
                       </span>
                     </div>
+                    <div class="grid grid-cols-12 gap-4 items-start">
+                      <div class="col-span-7 rounded-2xl overflow-hidden border border-slate-300 bg-white">
+                        <table class="w-full border-separate border-spacing-0 text-[10px] leading-normal text-center">
+                          <thead>
+                            <tr class="bg-slate-100 text-slate-800 font-extrabold text-center">
+                              <th class="py-2 px-2 text-center align-middle w-10 border-b border-r border-slate-300">No</th>
+                              <th class="py-2 px-3 text-center align-middle border-b border-r border-slate-300">Kategori Pendonor Gagal</th>
+                              <th class="py-2 px-3 text-center align-middle w-20 border-b border-slate-300 bg-rose-50 text-rose-700">Jumlah</th>
+                            </tr>
+                          </thead>
+                          <tbody id="file-rekap-sum-mu-cat-body"></tbody>
+                          <tfoot id="file-rekap-sum-mu-cat-foot"></tfoot>
+                        </table>
+                      </div>
+                      <div class="col-span-5 rounded-2xl overflow-hidden border border-slate-300 bg-white">
+                        <table class="w-full border-separate border-spacing-0 text-[10px] leading-normal text-center">
+                          <thead>
+                            <tr class="bg-slate-100 text-slate-800 font-extrabold text-center">
+                              <th class="py-2 px-2 text-center align-middle w-10 border-b border-r border-slate-300">No</th>
+                              <th class="py-2 px-3 text-center align-middle border-b border-r border-slate-300">Jenis Kelamin</th>
+                              <th class="py-2 px-3 text-center align-middle w-20 border-b border-slate-300 bg-brand-tealSoft text-brand-tealDark">Jumlah</th>
+                            </tr>
+                          </thead>
+                          <tbody id="file-rekap-sum-mu-gender-body"></tbody>
+                          <tfoot id="file-rekap-sum-mu-gender-foot"></tfoot>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                </div>
 
-                    <div class="rounded-2xl overflow-hidden border border-emerald-200/90 bg-white shadow-2xs">
-                      <table class="w-full table-fixed border-separate border-spacing-0 text-[9.5px] leading-normal">
-                        <thead>
-                          <tr class="bg-gradient-to-r from-emerald-600 to-brand-teal text-white font-extrabold text-center text-[9.5px]">
-                            <th class="py-2 px-2 text-center align-middle w-[6%] border-b border-r border-white/20 text-[9.5px]">No</th>
-                            <th class="py-2 px-2 text-center align-middle w-[17%] border-b border-r border-white/20 text-[9.5px]">Tanggal</th>
-                            <th class="py-2 px-2 text-center align-middle w-[12%] border-b border-r border-white/20 text-[9.5px]">Jam</th>
-                            <th class="py-2 px-3 text-center align-middle w-[29%] border-b border-r border-white/20 text-[9.5px]">Kegiatan</th>
-                            <th class="py-2 px-3 text-center align-middle w-[36%] border-b border-white/20 text-[9.5px]">Lokasi</th>
-                          </tr>
-                        </thead>
-                        <tbody id="file-table-mu" class="text-[9.5px]"></tbody>
+                <div id="file-block-rekap" class="hidden a4-sheet-page print-page-break w-[297mm] min-h-[210mm] mx-auto bg-white rounded-2xl shadow-md border border-slate-200 p-[12mm] flex flex-col justify-between">
+                  <div class="space-y-3">
+                    <div class="text-center border-b-2 border-slate-800 pb-2.5">
+                      <h3 id="file-doc-title-p4" class="text-base font-extrabold uppercase tracking-wide text-slate-900 leading-normal">RINCIAN DALAM GEDUNG (DG)</h3>
+                    </div>
+                    <div class="text-center">
+                      <span class="rekap-page-pill inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-sky-800 text-[10px] font-extrabold uppercase tracking-wider leading-normal">
+                        HALAMAN 4 • MATRIKS HARIAN DALAM GEDUNG (DG)
+                      </span>
+                    </div>
+                    <div class="rounded-2xl overflow-hidden border border-slate-300 bg-white">
+                      <table class="w-full table-fixed border-separate border-spacing-0 text-[8.5px] leading-normal">
+                        <thead id="file-rekap-cat-head"></thead>
+                        <tbody id="file-rekap-cat-body"></tbody>
+                        <tfoot id="file-rekap-cat-foot"></tfoot>
+                      </table>
+                    </div>
+                    <div class="rounded-2xl overflow-hidden border border-slate-300 bg-white">
+                      <table class="w-full table-fixed border-separate border-spacing-0 text-[8.5px] leading-normal">
+                        <thead id="file-rekap-gender-head"></thead>
+                        <tbody id="file-rekap-gender-body"></tbody>
+                        <tfoot id="file-rekap-gender-foot"></tfoot>
                       </table>
                     </div>
                   </div>
                 </div>
-              </div>
 
-              <div id="file-block-rekap-sum-dg" class="hidden a4-sheet-page print-page-break w-[297mm] min-h-[210mm] mx-auto bg-white rounded-2xl shadow-md border border-slate-200 p-[12mm] flex flex-col justify-between">
-                  <table class="w-full border-separate border-spacing-0 text-[10px] leading-normal text-center">
-                    <thead>
-                      <tr class="bg-slate-100 text-slate-800 font-extrabold text-center">
-                        <th class="py-2 px-2 text-center align-middle w-10 border-b border-r border-slate-300">No</th>
-                        <th class="py-2 px-3 text-center align-middle border-b border-r border-slate-300">Jenis Kelamin</th>
-                        <th class="py-2 px-3 text-center align-middle w-20 border-b border-slate-300 bg-brand-tealSoft text-brand-tealDark">Jumlah</th>
-                      </tr>
-                    </thead>
-                    <tbody id="file-rekap-sum-dg-gender-body"></tbody>
-                    <tfoot id="file-rekap-sum-dg-gender-foot"></tfoot>
-                  </table>
+                <div id="file-block-rekap-mu" class="hidden a4-sheet-page print-page-break w-[297mm] min-h-[210mm] mx-auto bg-white rounded-2xl shadow-md border border-slate-200 p-[12mm] flex flex-col justify-between">
+                  <div class="space-y-3">
+                    <div class="text-center border-b-2 border-slate-800 pb-2.5">
+                      <h3 id="file-doc-title-p5" class="text-base font-extrabold uppercase tracking-wide text-slate-900 leading-normal">RINCIAN MOBILE UNIT (MU)</h3>
+                    </div>
+                    <div class="text-center">
+                      <span class="rekap-page-pill inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-extrabold uppercase tracking-wider leading-normal">
+                        HALAMAN 5 • MATRIKS HARIAN MOBILE UNIT (MU)
+                      </span>
+                    </div>
+                    <div class="rounded-2xl overflow-hidden border border-slate-300 bg-white">
+                      <table class="w-full table-fixed border-separate border-spacing-0 text-[8.5px] leading-normal">
+                        <thead id="file-rekap-mu-cat-head"></thead>
+                        <tbody id="file-rekap-mu-cat-body"></tbody>
+                        <tfoot id="file-rekap-mu-cat-foot"></tfoot>
+                      </table>
+                    </div>
+                    <div class="rounded-2xl overflow-hidden border border-slate-300 bg-white">
+                      <table class="w-full table-fixed border-separate border-spacing-0 text-[8.5px] leading-normal">
+                        <thead id="file-rekap-mu-gender-head"></thead>
+                        <tbody id="file-rekap-mu-gender-body"></tbody>
+                        <tfoot id="file-rekap-mu-gender-foot"></tfoot>
+                      </table>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </div>
-          </div>
-
-          <div id="file-block-rekap-sum-mu" class="hidden a4-sheet-page print-page-break w-[297mm] min-h-[210mm] mx-auto bg-white rounded-2xl shadow-md border border-slate-200 p-[12mm] flex flex-col justify-between">
-            <div class="space-y-4">
-              <div class="text-center border-b-2 border-slate-800 pb-3">
-                <h3 id="file-doc-title-p3" class="text-base font-extrabold uppercase tracking-wide text-slate-900 leading-normal">TOTAL KESELURUHAN MOBILE UNIT (MU)</h3>
-              </div>
-              <div class="text-center">
-                <span class="rekap-page-pill inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-extrabold uppercase tracking-wider leading-normal">
-                  HALAMAN 3 • TOTAL KESELURUHAN MOBILE UNIT (MU)
-                </span>
-              </div>
-              <div class="grid grid-cols-12 gap-4 items-start">
-                <div class="col-span-7 rounded-2xl overflow-hidden border border-slate-300 bg-white">
-                  <table class="w-full border-separate border-spacing-0 text-[10px] leading-normal text-center">
-                    <thead>
-                      <tr class="bg-slate-100 text-slate-800 font-extrabold text-center">
-                        <th class="py-2 px-2 text-center align-middle w-10 border-b border-r border-slate-300">No</th>
-                        <th class="py-2 px-3 text-center align-middle border-b border-r border-slate-300">Kategori Pendonor Gagal</th>
-                        <th class="py-2 px-3 text-center align-middle w-20 border-b border-slate-300 bg-rose-50 text-rose-700">Jumlah</th>
-                      </tr>
-                    </thead>
-                    <tbody id="file-rekap-sum-mu-cat-body"></tbody>
-                    <tfoot id="file-rekap-sum-mu-cat-foot"></tfoot>
-                  </table>
-                </div>
-                <div class="col-span-5 rounded-2xl overflow-hidden border border-slate-300 bg-white">
-                  <table class="w-full border-separate border-spacing-0 text-[10px] leading-normal text-center">
-                    <thead>
-                      <tr class="bg-slate-100 text-slate-800 font-extrabold text-center">
-                        <th class="py-2 px-2 text-center align-middle w-10 border-b border-r border-slate-300">No</th>
-                        <th class="py-2 px-3 text-center align-middle border-b border-r border-slate-300">Jenis Kelamin</th>
-                        <th class="py-2 px-3 text-center align-middle w-20 border-b border-slate-300 bg-brand-tealSoft text-brand-tealDark">Jumlah</th>
-                      </tr>
-                    </thead>
-                    <tbody id="file-rekap-sum-mu-gender-body"></tbody>
-                    <tfoot id="file-rekap-sum-mu-gender-foot"></tfoot>
-                  </table>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div id="file-block-rekap" class="hidden a4-sheet-page print-page-break w-[297mm] min-h-[210mm] mx-auto bg-white rounded-2xl shadow-md border border-slate-200 p-[12mm] flex flex-col justify-between">
-            <div class="space-y-3">
-              <div class="text-center border-b-2 border-slate-800 pb-2.5">
-                <h3 id="file-doc-title-p4" class="text-base font-extrabold uppercase tracking-wide text-slate-900 leading-normal">RINCIAN DALAM GEDUNG (DG)</h3>
-              </div>
-              <div class="text-center">
-                <span class="rekap-page-pill inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-sky-800 text-[10px] font-extrabold uppercase tracking-wider leading-normal">
-                  HALAMAN 4 • MATRIKS HARIAN DALAM GEDUNG (DG)
-                </span>
-              </div>
-              <div class="rounded-2xl overflow-hidden border border-slate-300 bg-white">
-                <table class="w-full table-fixed border-separate border-spacing-0 text-[8.5px] leading-normal">
-                  <thead id="file-rekap-cat-head"></thead>
-                  <tbody id="file-rekap-cat-body"></tbody>
-                  <tfoot id="file-rekap-cat-foot"></tfoot>
-                </table>
-              </div>
-              <div class="rounded-2xl overflow-hidden border border-slate-300 bg-white">
-                <table class="w-full table-fixed border-separate border-spacing-0 text-[8.5px] leading-normal">
-                  <thead id="file-rekap-gender-head"></thead>
-                  <tbody id="file-rekap-gender-body"></tbody>
-                  <tfoot id="file-rekap-gender-foot"></tfoot>
-                </table>
-              </div>
-            </div>
-          </div>
-
-          <div id="file-block-rekap-mu" class="hidden a4-sheet-page print-page-break w-[297mm] min-h-[210mm] mx-auto bg-white rounded-2xl shadow-md border border-slate-200 p-[12mm] flex flex-col justify-between">
-            <div class="space-y-3">
-              <div class="text-center border-b-2 border-slate-800 pb-2.5">
-                <h3 id="file-doc-title-p5" class="text-base font-extrabold uppercase tracking-wide text-slate-900 leading-normal">RINCIAN MOBILE UNIT (MU)</h3>
-              </div>
-              <div class="text-center">
-                <span class="rekap-page-pill inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-extrabold uppercase tracking-wider leading-normal">
-                  HALAMAN 5 • MATRIKS HARIAN MOBILE UNIT (MU)
-                </span>
-              </div>
-              <div class="rounded-2xl overflow-hidden border border-slate-300 bg-white">
-                <table class="w-full table-fixed border-separate border-spacing-0 text-[8.5px] leading-normal">
-                  <thead id="file-rekap-mu-cat-head"></thead>
-                  <tbody id="file-rekap-mu-cat-body"></tbody>
-                  <tfoot id="file-rekap-mu-cat-foot"></tfoot>
-                </table>
-              </div>
-              <div class="rounded-2xl overflow-hidden border border-slate-300 bg-white">
-                <table class="w-full table-fixed border-separate border-spacing-0 text-[8.5px] leading-normal">
-                  <thead id="file-rekap-mu-gender-head"></thead>
-                  <tbody id="file-rekap-mu-gender-body"></tbody>
-                  <tfoot id="file-rekap-mu-gender-foot"></tfoot>
-                </table>
               </div>
             </div>
           </div>
@@ -2172,8 +2206,8 @@
         </div>
 
         <!-- PANEL 2: KATEGORI PENDONOR GAGAL -->
-        <div id="settings-donor-category-card" data-settings-panel="kategori" class="hidden bg-white rounded-2xl p-5 sm:p-6 shadow-soft space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
+        <div data-settings-panel="kategori" class="hidden bg-white rounded-2xl p-5 sm:p-6 shadow-soft space-y-4">
+          <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2">
             <div>
               <div class="flex items-center gap-2">
                 <h3 class="text-sm sm:text-base font-extrabold text-slate-800">Daftar Kategori Pendonor Gagal</h3>
@@ -2186,16 +2220,23 @@
             </button>
           </div>
 
-          <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 text-xs">
-            <input type="color" id="settings-new-cat-color" value="#e11d48" title="Pilih warna kategori"
-              class="w-10 h-10 p-1 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer shrink-0" />
-            <input type="text" id="settings-new-cat-input" placeholder="Ketik nama kategori baru (contoh: KADAR HB RENDAH)..."
-              class="flex-1 min-w-[200px] px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-semibold uppercase focus:outline-none focus:border-brand-teal focus:bg-white transition" />
-            <button type="button" onclick="addDonorCategoryFromSettings()"
-              class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold transition flex items-center gap-1.5 shrink-0">
-              <i data-lucide="plus" class="w-4 h-4"></i>
-              <span>Tambah Kategori</span>
-            </button>
+          <div class="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-200/70 space-y-3 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] font-bold text-slate-500">Pilih Warna Pastel (<span id="settings-selected-pastel-name" class="text-slate-700 font-extrabold">Pastel Rose</span>):</span>
+              <div id="settings-pastel-palette" class="flex items-center gap-1.5 flex-wrap"></div>
+            </div>
+            <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
+              <input type="hidden" id="settings-new-cat-color" value="#F472B6" />
+              <input type="text" id="settings-new-cat-input"
+                onkeydown="if(event.key==='Enter'){event.preventDefault();addDonorCategoryFromSettings();}"
+                placeholder="Ketik nama kategori baru (contoh: KADAR HB RENDAH)..."
+                class="flex-1 min-w-[200px] px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl font-semibold uppercase focus:outline-none focus:border-brand-teal transition" />
+              <button type="button" onclick="addDonorCategoryFromSettings()"
+                class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold transition flex items-center justify-center gap-1.5 shrink-0">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span>Tambah Kategori</span>
+              </button>
+            </div>
           </div>
 
           <div id="settings-category-list" class="divide-y divide-slate-100 text-xs max-h-[52vh] overflow-y-auto pr-1"></div>
@@ -2236,6 +2277,25 @@
             <span id="settings-holiday-total-pill" class="px-3 py-1 rounded-full bg-rose-50 text-rose-700 text-[11px] font-extrabold">
               0 Hari Libur
             </span>
+          </div>
+
+          <!-- Navigasi Filter Tahun Tanggal Merah -->
+          <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-2xl bg-rose-50/45 border border-rose-100">
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="stepSettingsHolidayYear(-1)" title="Tahun Sebelumnya"
+                class="w-8 h-8 rounded-xl bg-white hover:bg-rose-100/70 border border-rose-200/80 text-rose-700 flex items-center justify-center transition">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+              </button>
+              <span id="settings-holiday-active-year-label"
+                class="px-3.5 py-1.5 rounded-xl bg-white border border-rose-200/80 text-xs font-extrabold text-rose-700 min-w-[96px] text-center">
+                Tahun 2026
+              </span>
+              <button type="button" onclick="stepSettingsHolidayYear(1)" title="Tahun Berikutnya"
+                class="w-8 h-8 rounded-xl bg-white hover:bg-rose-100/70 border border-rose-200/80 text-rose-700 flex items-center justify-center transition">
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <div id="settings-holiday-year-pills" class="flex items-center gap-1.5 flex-wrap"></div>
           </div>
 
           <!-- Form Tambah Tanggal Libur Simpel -->
@@ -2805,24 +2865,24 @@
         </div>
         <div>
           <label class="block font-bold text-slate-500 mb-1">Password *</label>
-          <input type="password" id="new-user-pass" required placeholder="Password akun" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl" />
+          <input type="password" id="new-user-pass" required placeholder="Masukkan password akun" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl" />
         </div>
         <div>
           <label class="block font-bold text-slate-500 mb-1">Nama Lengkap *</label>
-          <input type="text" id="new-user-name" required placeholder="Nama petugas" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl" />
+          <input type="text" id="new-user-name" required placeholder="Nama lengkap petugas" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl" />
         </div>
         <div>
-          <label class="block font-bold text-slate-500 mb-1">Jabatan *</label>
-          <input type="text" id="new-user-title" required placeholder="Contoh: Petugas Teknis Donor" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl" />
+          <label class="block font-bold text-slate-500 mb-1">Jabatan</label>
+          <input type="text" id="new-user-title" placeholder="Contoh: Petugas Pelayanan Donor" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl" />
         </div>
         <div>
-          <label class="block font-bold text-slate-500 mb-1">Peran Akun *</label>
-          <select id="new-user-role" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold">
+          <label class="block font-bold text-slate-500 mb-1">Peran / Hak Akses *</label>
+          <select id="new-user-role" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-semibold text-slate-700">
             <option value="Pengguna">Pengguna</option>
             <option value="Admin">Admin</option>
           </select>
         </div>
-        <div class="pt-2 flex justify-end gap-2">
+        <div class="pt-3 flex justify-end gap-2">
           <button type="button" onclick="closeModal('modal-add-user')" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-600 font-bold">Batal</button>
           <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-teal hover:bg-brand-tealDark text-white font-bold shadow-float">Simpan Akun</button>
         </div>
@@ -2830,28 +2890,64 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- JAVASCRIPT LOGIC: STATE, DUMMY DATA, GAS BRIDGE, CHARTS & PWA         -->
-  <!-- ===================================================================== -->
   <script>
-    // Tempelkan URL Web App Google Apps Script (.../exec) di bawah ini agar permanen di semua perangkat saat deploy Vercel
-    const DEFAULT_GAS_WEB_APP_URL = '';
-    const GAS_URL_STORAGE_KEY = 'bank_data_pmi_gas_webapp_url_v1';
-
-    // Deteksi lingkungan: Google Apps Script vs Hosting Web (Vercel / Netlify / Lokal)
-    const IS_GAS = (typeof google !== 'undefined' && Boolean(google.script) && Boolean(google.script.run));
+    const IS_GAS = typeof google !== 'undefined' && google.script && google.script.run;
     const IS_PREVIEW = !IS_GAS;
+    const GAS_URL_STORAGE_KEY = 'bank_data_pmi_gas_webapp_url';
     const LOCAL_DB_STORAGE_KEY = 'bank_data_pmi_local_db_v1';
 
     function getGasWebAppUrl() {
-      if (DEFAULT_GAS_WEB_APP_URL && DEFAULT_GAS_WEB_APP_URL.trim()) {
-        return DEFAULT_GAS_WEB_APP_URL.trim();
-      }
       try {
         return (localStorage.getItem(GAS_URL_STORAGE_KEY) || '').trim();
       } catch (e) {
         return '';
       }
+    }
+
+    const PASTEL_CATEGORY_OPTIONS = [
+      { name: 'Pastel Rose', hex: '#F472B6' },
+      { name: 'Pastel Coral', hex: '#FB7185' },
+      { name: 'Pastel Peach', hex: '#FB923C' },
+      { name: 'Pastel Amber', hex: '#FBBF24' },
+      { name: 'Pastel Lime', hex: '#A3E635' },
+      { name: 'Pastel Mint', hex: '#34D399' },
+      { name: 'Pastel Teal', hex: '#2DD4BF' },
+      { name: 'Pastel Sky', hex: '#38BDF8' },
+      { name: 'Pastel Periwinkle', hex: '#818CF8' },
+      { name: 'Pastel Lavender', hex: '#C084FC' }
+    ];
+
+    const DEFAULT_CATEGORY_PALETTE = PASTEL_CATEGORY_OPTIONS.map(item => item.hex);
+
+    function renderPastelColorPicker() {
+      const container = document.getElementById('settings-pastel-palette');
+      const hiddenInp = document.getElementById('settings-new-cat-color');
+      const nameLabel = document.getElementById('settings-selected-pastel-name');
+      if (!container) return;
+
+      const currentHex = (hiddenInp?.value || PASTEL_CATEGORY_OPTIONS[0].hex).toUpperCase();
+      const activeObj = PASTEL_CATEGORY_OPTIONS.find(p => p.hex.toUpperCase() === currentHex) || PASTEL_CATEGORY_OPTIONS[0];
+      if (hiddenInp && !hiddenInp.value) hiddenInp.value = activeObj.hex;
+      if (nameLabel) nameLabel.textContent = activeObj.name;
+
+      container.innerHTML = PASTEL_CATEGORY_OPTIONS.map(p => {
+        const isSelected = p.hex.toUpperCase() === activeObj.hex.toUpperCase();
+        return `
+          <button type="button" onclick="selectPastelCategoryColor('${p.hex}')" title="${p.name}"
+            style="background-color: ${p.hex};"
+            class="w-7 h-7 rounded-full transition flex items-center justify-center shrink-0 ${isSelected
+              ? 'ring-2 ring-offset-2 ring-slate-700 scale-110 shadow-sm'
+              : 'opacity-85 hover:opacity-100 hover:scale-105 border border-black/10'}">
+            ${isSelected ? '<span class="w-2 h-2 rounded-full bg-white shadow-2xs"></span>' : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectPastelCategoryColor(hex) {
+      const hiddenInp = document.getElementById('settings-new-cat-color');
+      if (hiddenInp) hiddenInp.value = hex;
+      renderPastelColorPicker();
     }
 
     function updateGasBridgeStatusBadge() {
@@ -3137,13 +3233,6 @@
       'RIWAYAT BERPERGIAN (NEGARA DENGAN KASUS HIV TINGGI)',
       'RIWAYAT BERPERGIAN (NEGARA DENGAN KASUS SAPI GILA)',
       'ALASAN LAIN (GAGAL PENGAMBILAN DARAH)'
-    ];
-
-    const DEFAULT_CATEGORY_PALETTE = [
-      '#e11d48', '#db2777', '#9333ea', '#7c3aed',
-      '#4f46e5', '#2563eb', '#0284c7', '#0891b2',
-      '#0d9488', '#059669', '#16a34a', '#65a30d',
-      '#ca8a04', '#d97706', '#ea580c', '#dc2626'
     ];
 
     function loadDonorCategoryColors() {
@@ -3515,6 +3604,8 @@
         if (sel.dataset.gspEnhanced === '1') syncGspDisplayLabel(sel);
       }
 
+      renderPastelColorPicker();
+
       const catCountTab = document.getElementById('settings-cat-tab-count');
       const catCountBadge = document.getElementById('settings-cat-count-badge');
       const catListEl = document.getElementById('settings-category-list');
@@ -3553,7 +3644,7 @@
         return;
       }
       if (!donorCategories.includes(val)) {
-        const chosenColor = colorInp?.value || '#e11d48';
+        const chosenColor = colorInp?.value || PASTEL_CATEGORY_OPTIONS[0].hex;
         donorCategories.push(val);
         donorCategoryColors[val] = chosenColor;
         saveDonorCategories();
@@ -3838,6 +3929,20 @@
     }
 
     let customHolidays = loadHolidays();
+    let settingsHolidayYear = new Date().getFullYear();
+
+    function setSettingsHolidayYear(yearVal) {
+      const parsed = parseInt(yearVal, 10);
+      if (!isNaN(parsed)) {
+        settingsHolidayYear = parsed;
+        renderHolidaysSettingsList();
+      }
+    }
+
+    function stepSettingsHolidayYear(delta) {
+      settingsHolidayYear += delta;
+      renderHolidaysSettingsList();
+    }
 
     function saveHolidays() {
       try { localStorage.setItem('catatan_dita_holidays', JSON.stringify(customHolidays)); } catch (e) {}
@@ -3861,24 +3966,57 @@
       const container = document.getElementById('settings-holidays-list');
       const countBadge = document.getElementById('settings-holiday-count-badge');
       const totalPill = document.getElementById('settings-holiday-total-pill');
+      const activeYearLabel = document.getElementById('settings-holiday-active-year-label');
+      const yearPillsEl = document.getElementById('settings-holiday-year-pills');
+
       if (countBadge) countBadge.textContent = customHolidays.length;
-      if (totalPill) totalPill.textContent = `${customHolidays.length} Hari Libur`;
+      if (activeYearLabel) activeYearLabel.textContent = `Tahun ${settingsHolidayYear}`;
+
+      const yearsSet = new Set([new Date().getFullYear(), settingsHolidayYear]);
+      customHolidays.forEach(h => {
+        const y = parseInt((h.date || '').slice(0, 4), 10);
+        if (!isNaN(y)) yearsSet.add(y);
+      });
+      const availableYears = Array.from(yearsSet).sort((a, b) => a - b);
+
+      if (yearPillsEl) {
+        yearPillsEl.innerHTML = availableYears.map(y => {
+          const countInYear = customHolidays.filter(h => (h.date || '').startsWith(`${y}-`)).length;
+          const isActive = y === settingsHolidayYear;
+          return `
+            <button type="button" onclick="setSettingsHolidayYear(${y})"
+              class="px-2.5 py-1 rounded-xl text-[11px] font-extrabold transition inline-flex items-center gap-1 ${isActive
+                ? 'bg-rose-600 text-white shadow-2xs'
+                : 'bg-white hover:bg-rose-100/70 text-slate-600 border border-slate-200/80'}">
+              <span>${y}</span>
+              <span class="px-1.5 py-0.2 rounded-md text-[9.5px] ${isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'}">${countInYear}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      const yearPrefix = `${settingsHolidayYear}-`;
+      const filteredByYear = customHolidays
+        .filter(h => (h.date || '').startsWith(yearPrefix))
+        .sort((a, b) => a.date.localeCompare(b.date));
+
+      if (totalPill) totalPill.textContent = `${filteredByYear.length} Hari Libur (${settingsHolidayYear})`;
       if (!container) return;
 
-      if (customHolidays.length === 0) {
+      if (filteredByYear.length === 0) {
         container.innerHTML = `
           <div class="col-span-full py-8 text-center rounded-2xl border border-dashed border-slate-200 text-slate-400">
-            <p class="font-bold text-slate-600">Belum ada tanggal libur</p>
-            <p class="text-[11px] mt-0.5">Tambahkan tanggal merah atau cuti bersama di atas.</p>
+            <p class="font-bold text-slate-600">Belum ada tanggal libur di Tahun ${settingsHolidayYear}</p>
+            <p class="text-[11px] mt-0.5">Tambahkan tanggal merah atau cuti bersama untuk tahun ${settingsHolidayYear} di atas.</p>
           </div>
         `;
+        lucide.createIcons();
         return;
       }
 
       const shortMonths = ['JAN', 'FEB', 'MAR', 'APR', 'MEI', 'JUN', 'JUL', 'AGU', 'SEP', 'OKT', 'NOV', 'DES'];
-      const sorted = [...customHolidays].sort((a, b) => a.date.localeCompare(b.date));
 
-      container.innerHTML = sorted.map(h => {
+      container.innerHTML = filteredByYear.map(h => {
         const origIdx = customHolidays.findIndex(x => x.date === h.date && x.name === h.name);
         const parts = (h.date || '').split('-');
         const yearStr = parts[0] || '';
@@ -3935,6 +4073,11 @@
         showToast('Masukkan nama hari libur terlebih dahulu', 'error');
         nameInp?.focus();
         return;
+      }
+
+      const addedYear = parseInt(dateVal.slice(0, 4), 10);
+      if (!isNaN(addedYear)) {
+        settingsHolidayYear = addedYear;
       }
 
       const existingIdx = customHolidays.findIndex(h => h.date === dateVal);
@@ -4464,47 +4607,34 @@
       const muMaleInp = getRekapGenderInputElement('MU', 'male');
       const muFemaleInp = getRekapGenderInputElement('MU', 'female');
 
-      const countIndivGender = (srcCode, genderLabel) => appData.donors.filter(d =>
-        !d.isRekapBatch &&
-        (d.status || 'Gagal') === 'Gagal' &&
-        d.donorDate === targetDate &&
-        normalizeDonorSource(d.source) === srcCode &&
-        d.gender === genderLabel
-      ).length;
-
-      const dgIndivM = countIndivGender('DG', 'Laki-laki');
-      const dgIndivF = countIndivGender('DG', 'Perempuan');
-      const muIndivM = countIndivGender('MU', 'Laki-laki');
-      const muIndivF = countIndivGender('MU', 'Perempuan');
-
       const setSub = (id, text) => {
         const el = document.getElementById(id);
         if (el) el.textContent = text;
       };
-      setSub('rekap-gender-dg-male-sub', dgIndivM > 0 ? `+${dgIndivM} otomatis dari Data Gagal` : 'Pendonor pria DG');
-      setSub('rekap-gender-dg-female-sub', dgIndivF > 0 ? `+${dgIndivF} otomatis dari Data Gagal` : 'Pendonor wanita DG');
-      setSub('rekap-gender-mu-male-sub', muIndivM > 0 ? `+${muIndivM} otomatis dari Data Gagal` : 'Pendonor pria MU');
-      setSub('rekap-gender-mu-female-sub', muIndivF > 0 ? `+${muIndivF} otomatis dari Data Gagal` : 'Pendonor wanita MU');
+      setSub('rekap-gender-dg-male-sub', 'Pendonor pria DG');
+      setSub('rekap-gender-dg-female-sub', 'Pendonor wanita DG');
+      setSub('rekap-gender-mu-male-sub', 'Pendonor pria MU');
+      setSub('rekap-gender-mu-female-sub', 'Pendonor wanita MU');
 
       if (dgMaleInp) {
         dgMaleInp.min = '0';
         dgMaleInp.dataset.indivMin = '0';
-        dgMaleInp.value = Number(dgManual.male) || 0;
+        dgMaleInp.value = String(Number(dgManual.male) || 0);
       }
       if (dgFemaleInp) {
         dgFemaleInp.min = '0';
         dgFemaleInp.dataset.indivMin = '0';
-        dgFemaleInp.value = Number(dgManual.female) || 0;
+        dgFemaleInp.value = String(Number(dgManual.female) || 0);
       }
       if (muMaleInp) {
         muMaleInp.min = '0';
         muMaleInp.dataset.indivMin = '0';
-        muMaleInp.value = Number(muManual.male) || 0;
+        muMaleInp.value = String(Number(muManual.male) || 0);
       }
       if (muFemaleInp) {
         muFemaleInp.min = '0';
         muFemaleInp.dataset.indivMin = '0';
-        muFemaleInp.value = Number(muManual.female) || 0;
+        muFemaleInp.value = String(Number(muManual.female) || 0);
       }
 
       updateRekapGenderModalSummary();
@@ -4513,10 +4643,9 @@
     function clampRekapGenderInput(sourceCode, genderKey) {
       const inp = getRekapGenderInputElement(sourceCode, genderKey);
       if (!inp) return;
-      const minVal = Math.max(0, parseInt(inp.dataset.indivMin, 10) || 0);
       const val = parseInt(inp.value, 10);
-      if (!isNaN(val) && val < minVal) {
-        inp.value = String(minVal);
+      if (!isNaN(val) && val < 0) {
+        inp.value = '0';
       }
       updateRekapGenderModalSummary();
     }
@@ -4524,9 +4653,8 @@
     function stepRekapGenderInput(sourceCode, genderKey, delta) {
       const inp = getRekapGenderInputElement(sourceCode, genderKey);
       if (!inp) return;
-      const minVal = Math.max(0, parseInt(inp.dataset.indivMin, 10) || 0);
-      const cur = Math.max(minVal, parseInt(inp.value, 10) || 0);
-      inp.value = Math.max(minVal, cur + delta);
+      const cur = Math.max(0, parseInt(inp.value, 10) || 0);
+      inp.value = Math.max(0, cur + delta);
       updateRekapGenderModalSummary();
     }
 
@@ -4559,7 +4687,7 @@
 
       closeModal('modal-rekap-gender');
       refreshAllViews();
-      showToast(`Total jenis kelamin (${formatDateID(dateVal)}) berhasil disimpan: DG (L=${dgManualMale}, P=${dgManualFemale}) & MU (L=${muManualMale}, P=${muManualFemale})`);
+      showToast(`Total jenis kelamin (${formatDateID(dateVal)}) tersimpan: DG (L=${dgManualMale}, P=${dgManualFemale}) & MU (L=${muManualMale}, P=${muManualFemale})`);
     }
 
     function toggleRekapDonorYearGrid() {
@@ -4743,11 +4871,26 @@
     function renderRekapDonorBatchList() {
       const listDgEl = document.getElementById('rekap-donor-batch-list-dg');
       const listMuEl = document.getElementById('rekap-donor-batch-list-mu');
+      const noticeBox = document.getElementById('rekap-batch-sync-notice');
+      const noticeText = document.getElementById('rekap-batch-sync-notice-text');
       if (!listDgEl || !listMuEl) return;
 
       const dateVal = document.getElementById('rekap-donor-date')?.value || selectedRekapDonorDate || todayStr;
       const dgExisting = getExistingRekapCountsForDateAndSource(dateVal, 'DG');
       const muExisting = getExistingRekapCountsForDateAndSource(dateVal, 'MU');
+
+      const totalExistingSaved =
+        Object.values(dgExisting.batchCountsByCat).reduce((a, b) => a + b, 0) +
+        Object.values(muExisting.batchCountsByCat).reduce((a, b) => a + b, 0);
+
+      if (noticeBox && noticeText) {
+        if (totalExistingSaved > 0) {
+          noticeText.textContent = `Menampilkan ${totalExistingSaved} data rekap yang sudah terinput pada tanggal ${formatDateID(dateVal)}.`;
+          noticeBox.classList.remove('hidden');
+        } else {
+          noticeBox.classList.add('hidden');
+        }
+      }
 
       const allCats = [...donorCategories];
       [...Object.keys(dgExisting.batchCountsByCat), ...Object.keys(muExisting.batchCountsByCat)].forEach(c => {
@@ -4767,19 +4910,13 @@
 
         return allCats.map((cat, idx) => {
           const initialVal = existingObj.batchCountsByCat[cat] || 0;
-          const indivVal = existingObj.indivCountsByCat[cat] || 0;
-          const subLabel = indivVal > 0
-            ? `+${indivVal} otomatis dari Data Gagal`
-            : `Kategori gagal ${sourceCode}`;
           return `
             <div class="p-2.5 rounded-xl bg-white border ${cardBorderCls} flex items-center justify-between gap-2 transition">
               <div class="min-w-0 flex-1 flex items-start gap-2">
                 <span class="w-6 h-6 rounded-lg ${numBadgeCls} font-extrabold text-[10px] flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
                 <div class="min-w-0 flex-1">
                   <p class="font-extrabold text-slate-800 text-[11px] leading-snug break-words">${cat}</p>
-                  <p class="text-[10px] ${indivVal > 0 ? 'font-bold text-rose-600' : 'text-slate-500'} truncate mt-0.5">
-                    ${subLabel}
-                  </p>
+                  <p class="text-[10px] text-slate-500 truncate mt-0.5">Kategori gagal ${sourceCode}</p>
                 </div>
               </div>
               <div class="flex items-center gap-1 shrink-0">
@@ -4790,7 +4927,6 @@
                 <input type="number" min="0" step="1" value="${initialVal}"
                   data-batch-source="${sourceCode}"
                   data-batch-idx="${idx}"
-                  data-batch-min="0"
                   data-batch-category="${cat.replace(/"/g, '&quot;')}"
                   data-batch-status="Gagal"
                   oninput="updateRekapBatchSummary()"
@@ -4818,9 +4954,8 @@
       const normalized = normalizeDonorSource(sourceCode);
       const inp = document.querySelector(`.rekap-batch-qty-input[data-batch-source="${normalized}"][data-batch-idx="${idx}"]`);
       if (!inp) return;
-      const minVal = Math.max(0, parseInt(inp.getAttribute('data-batch-min'), 10) || 0);
-      const cur = Math.max(minVal, parseInt(inp.value, 10) || 0);
-      inp.value = Math.max(minVal, cur + delta);
+      const cur = Math.max(0, parseInt(inp.value, 10) || 0);
+      inp.value = Math.max(0, cur + delta);
       updateRekapBatchSummary();
     }
 
@@ -4830,12 +4965,7 @@
 
       document.querySelectorAll('.rekap-batch-qty-input').forEach(inp => {
         const src = normalizeDonorSource(inp.getAttribute('data-batch-source') || 'DG');
-        const minVal = Math.max(0, parseInt(inp.getAttribute('data-batch-min'), 10) || 0);
-        let val = Math.max(0, parseInt(inp.value, 10) || 0);
-        if (val < minVal) {
-          val = minVal;
-          inp.value = String(minVal);
-        }
+        const val = Math.max(0, parseInt(inp.value, 10) || 0);
 
         if (src === 'MU') {
           muTotal += val;
@@ -5121,18 +5251,6 @@
         ? selectedRekapDonorDate
         : (todayStr.startsWith(monthPrefix) ? todayStr : `${monthPrefix}-01`);
       selectedRekapDonorDate = activeDayDate;
-      const activeDayText = formatDateID(activeDayDate);
-
-      const allDayFailedDonors = appData.donors.filter(d => {
-        const matchDate = d.donorDate === activeDayDate;
-        const matchBlood = !bloodFilter || d.blood === bloodFilter;
-        return matchDate && matchBlood && (d.status || 'Gagal') === 'Gagal';
-      });
-
-      const dayScopedFailedDonors = allDayFailedDonors.filter(d => {
-        const dSrc = normalizeDonorSource(d.source);
-        return rekapDonorSourceFilter === 'ALL' || dSrc === rekapDonorSourceFilter;
-      });
 
       const allMonthFailedDonors = appData.donors.filter(d => {
         const matchMonth = d.donorDate && d.donorDate.startsWith(monthPrefix);
@@ -5145,27 +5263,33 @@
         return rekapDonorSourceFilter === 'ALL' || dSrc === rekapDonorSourceFilter;
       });
 
-      // 1. Total Kategori Terpisah (DG vs MU) gabungan Data Gagal & input rekap pada tanggal yang dipilih
-      const catTotalDg = allDayFailedDonors
+      // 1. Total Kategori Terpisah (DG vs MU) akumulasi seluruh bulan terpilih
+      const catTotalDg = allMonthFailedDonors
         .filter(d => normalizeDonorSource(d.source) === 'DG')
         .reduce((acc, d) => acc + (Number(d.count) || 1), 0);
-      const catTotalMu = allDayFailedDonors
+      const catTotalMu = allMonthFailedDonors
         .filter(d => normalizeDonorSource(d.source) === 'MU')
         .reduce((acc, d) => acc + (Number(d.count) || 1), 0);
-      const dayCategoryTotal = dayScopedFailedDonors
+      const monthCategoryTotal = monthDonors
         .reduce((acc, d) => acc + (Number(d.count) || 1), 0);
 
-      // 2. Total Jenis Kelamin Terpisah (DG vs MU) gabungan Data Gagal & input rekap L/P pada tanggal yang dipilih
-      const calcGenderBySourceForDay = (srcCode) => {
-        const counts = getRekapGenderCountsForDate(activeDayDate, srcCode);
-        const manualM = Number(counts.male) || 0;
-        const manualF = Number(counts.female) || 0;
-        const indivM = allDayFailedDonors.filter(d =>
+      // 2. Total Jenis Kelamin Terpisah (DG vs MU) akumulasi seluruh bulan terpilih
+      const calcGenderBySourceForMonth = (srcCode) => {
+        let manualM = 0;
+        let manualF = 0;
+        Object.keys(appData.rekapGender || {}).forEach(dtStr => {
+          if (dtStr && dtStr.startsWith(monthPrefix)) {
+            const counts = getRekapGenderCountsForDate(dtStr, srcCode);
+            manualM += Number(counts.male) || 0;
+            manualF += Number(counts.female) || 0;
+          }
+        });
+        const indivM = allMonthFailedDonors.filter(d =>
           !d.isRekapBatch &&
           normalizeDonorSource(d.source) === srcCode &&
           d.gender === 'Laki-laki'
         ).length;
-        const indivF = allDayFailedDonors.filter(d =>
+        const indivF = allMonthFailedDonors.filter(d =>
           !d.isRekapBatch &&
           normalizeDonorSource(d.source) === srcCode &&
           d.gender === 'Perempuan'
@@ -5177,16 +5301,16 @@
         };
       };
 
-      const genderDgObj = calcGenderBySourceForDay('DG');
-      const genderMuObj = calcGenderBySourceForDay('MU');
+      const genderDgObj = calcGenderBySourceForMonth('DG');
+      const genderMuObj = calcGenderBySourceForMonth('MU');
 
-      const totalMaleDay = rekapDonorSourceFilter === 'DG'
+      const totalMaleMonth = rekapDonorSourceFilter === 'DG'
         ? genderDgObj.male
         : (rekapDonorSourceFilter === 'MU' ? genderMuObj.male : (genderDgObj.male + genderMuObj.male));
-      const totalFemaleDay = rekapDonorSourceFilter === 'DG'
+      const totalFemaleMonth = rekapDonorSourceFilter === 'DG'
         ? genderDgObj.female
         : (rekapDonorSourceFilter === 'MU' ? genderMuObj.female : (genderDgObj.female + genderMuObj.female));
-      const dayGenderTotal = totalMaleDay + totalFemaleDay;
+      const monthGenderTotal = totalMaleMonth + totalFemaleMonth;
 
       const statCat = document.getElementById('rekap-donor-cal-berhasil');
       const statCatSub = document.getElementById('rekap-donor-cat-sub');
@@ -5208,15 +5332,15 @@
 
       const diffDg = Math.abs(catTotalDg - genderDgObj.total);
       const diffMu = Math.abs(catTotalMu - genderMuObj.total);
-      const diffTotal = Math.abs(dayCategoryTotal - dayGenderTotal);
+      const diffTotal = Math.abs(monthCategoryTotal - monthGenderTotal);
 
-      if (statCat) statCat.textContent = dayCategoryTotal;
-      if (statCatSub) statCatSub.textContent = `Tanggal: ${activeDayText}`;
+      if (statCat) statCat.textContent = monthCategoryTotal;
+      if (statCatSub) statCatSub.textContent = `Bulan: ${activeMonthText}`;
       if (catDgEl) catDgEl.textContent = `${catTotalDg}`;
       if (catMuEl) catMuEl.textContent = `${catTotalMu}`;
 
-      if (statGender) statGender.textContent = dayGenderTotal;
-      if (statGenderSub) statGenderSub.textContent = `L: ${totalMaleDay} • P: ${totalFemaleDay} (${activeDayText})`;
+      if (statGender) statGender.textContent = monthGenderTotal;
+      if (statGenderSub) statGenderSub.textContent = `L: ${totalMaleMonth} • P: ${totalFemaleMonth} (${activeMonthText})`;
       if (genderDgEl) genderDgEl.textContent = `${genderDgObj.total} (L:${genderDgObj.male}/P:${genderDgObj.female})`;
       if (genderMuEl) genderMuEl.textContent = `${genderMuObj.total} (L:${genderMuObj.male}/P:${genderMuObj.female})`;
 
@@ -5230,18 +5354,18 @@
         if (diffTitle) diffTitle.className = 'text-[11px] font-bold uppercase tracking-wider text-emerald-700 leading-tight';
         if (statTodaySub) {
           statTodaySub.className = 'text-[10px] font-bold text-emerald-600 leading-tight mt-0.5';
-          statTodaySub.textContent = `DG & MU Sesuai • ${activeDayText}`;
+          statTodaySub.textContent = `DG & MU Sesuai • ${activeMonthText}`;
         }
       } else {
-        const higherSource = dayCategoryTotal > dayGenderTotal
+        const higherSource = monthCategoryTotal > monthGenderTotal
           ? 'Kategori lebih besar'
-          : (dayGenderTotal > dayCategoryTotal ? 'L/P lebih besar' : 'Selisih DG / MU');
+          : (monthGenderTotal > monthCategoryTotal ? 'L/P lebih besar' : 'Selisih DG / MU');
         if (diffCard) diffCard.className = 'bg-white rounded-2xl p-4 shadow-soft border border-amber-300 flex flex-col justify-between gap-2.5 transition';
         if (diffIcon) diffIcon.className = 'w-11 h-11 rounded-2xl bg-amber-500 text-white flex items-center justify-center shrink-0 transition';
         if (diffTitle) diffTitle.className = 'text-[11px] font-bold uppercase tracking-wider text-amber-700 leading-tight';
         if (statTodaySub) {
           statTodaySub.className = 'text-[10px] font-bold text-amber-600 leading-tight mt-0.5';
-          statTodaySub.textContent = `${higherSource} • ${activeDayText}`;
+          statTodaySub.textContent = `${higherSource} • ${activeMonthText}`;
         }
       }
 
@@ -7111,26 +7235,39 @@
 
     function applyFilePreviewZoom(scaleVal) {
       const viewport = document.getElementById('file-preview-viewport');
+      const sizer = document.getElementById('file-preview-sizer');
       const printArea = document.getElementById('file-print-area');
       const labelEl = document.getElementById('file-preview-zoom-label');
       if (!viewport || !printArea) return;
 
-      const clamped = Math.max(0.25, Math.min(2.2, Number(scaleVal) || 1));
+      const clamped = Math.max(0.25, Math.min(2.0, Number(scaleVal) || 1));
       filePreviewZoomScale = clamped;
 
       const firstPage = printArea.querySelector('.a4-sheet-page');
       const baseWidth = firstPage ? firstPage.offsetWidth : 1122;
+
+      printArea.style.width = `${baseWidth}px`;
+      printArea.style.marginBottom = '';
       const baseHeight = printArea.scrollHeight || (firstPage ? firstPage.offsetHeight : 794);
 
-      if (Math.abs(clamped - 1) < 0.01) {
+      const scaledWidth = Math.round(baseWidth * clamped);
+      const scaledHeight = Math.round(baseHeight * clamped);
+
+      if (sizer) {
+        sizer.style.width = `${scaledWidth}px`;
+        sizer.style.height = `${scaledHeight}px`;
+      }
+
+      if (Math.abs(clamped - 1) < 0.005) {
+        printArea.style.position = 'relative';
+        printArea.style.top = '0';
+        printArea.style.left = '0';
         printArea.style.transform = '';
-        printArea.style.width = '';
-        printArea.style.marginBottom = '';
       } else {
+        printArea.style.position = 'absolute';
+        printArea.style.top = '0';
+        printArea.style.left = '0';
         printArea.style.transform = `scale(${clamped})`;
-        printArea.style.width = `${baseWidth}px`;
-        const scaledHeight = baseHeight * clamped;
-        printArea.style.marginBottom = `${Math.round(scaledHeight - baseHeight)}px`;
       }
 
       if (labelEl) {
@@ -7139,7 +7276,9 @@
     }
 
     function adjustFilePreviewZoom(delta) {
-      applyFilePreviewZoom(filePreviewZoomScale + delta);
+      const nextRaw = filePreviewZoomScale + delta;
+      const snapped5Pct = Math.round(nextRaw * 20) / 20;
+      applyFilePreviewZoom(snapped5Pct);
     }
 
     function fitFilePreviewToScreen() {
@@ -7152,8 +7291,9 @@
       const availWidth = viewport.clientWidth || (window.innerWidth - 32);
 
       if (availWidth > 0 && availWidth < a4WidthPx) {
-        const fitScale = Math.max(0.25, Math.min(1, availWidth / a4WidthPx));
-        applyFilePreviewZoom(fitScale);
+        const rawRatio = availWidth / a4WidthPx;
+        const fitScale5Pct = Math.max(0.25, Math.min(1, Math.floor(rawRatio * 20) / 20));
+        applyFilePreviewZoom(fitScale5Pct);
       } else {
         applyFilePreviewZoom(1);
       }
@@ -7180,7 +7320,8 @@
           const dy = e.touches[0].clientY - e.touches[1].clientY;
           const dist = Math.hypot(dx, dy);
           const ratio = dist / filePreviewPinchStartDist;
-          applyFilePreviewZoom(filePreviewPinchStartScale * ratio);
+          const snapped5Pct = Math.round((filePreviewPinchStartScale * ratio) * 20) / 20;
+          applyFilePreviewZoom(snapped5Pct);
         }
       }, { passive: true });
 
@@ -7227,6 +7368,461 @@
         docTitle: titleMap[dataset] || 'LAPORAN BANK DATA PMI',
         fileTag: fileTagMap[dataset] || `Laporan_PMI_${todayStr}`
       };
+    }
+
+    function buildFileRekapSummaryTables(spec, sourceScope, prefixId) {
+      const catBody = document.getElementById(`${prefixId}-cat-body`);
+      const catFoot = document.getElementById(`${prefixId}-cat-foot`);
+      const gBody = document.getElementById(`${prefixId}-gender-body`);
+      const gFoot = document.getElementById(`${prefixId}-gender-foot`);
+      if (!catBody || !gBody) return;
+
+      const scopedFailedDonors = appData.donors.filter(d => {
+        if ((d.status || 'Gagal') !== 'Gagal') return false;
+        if (!d.donorDate || d.donorDate < spec.startDate || d.donorDate > spec.endDate) return false;
+        const dSrc = normalizeDonorSource(d.source);
+        return sourceScope === 'ALL' || dSrc === sourceScope;
+      });
+
+      const allCats = [...donorCategories];
+      scopedFailedDonors.forEach(d => {
+        const c = (d.category || 'ALASAN LAIN (GAGAL PENGAMBILAN DARAH)').trim();
+        if (c && !allCats.includes(c)) allCats.push(c);
+      });
+
+      let grandCatTotal = 0;
+      catBody.innerHTML = allCats.map((catName, idx) => {
+        const count = scopedFailedDonors
+          .filter(d => (d.category || 'ALASAN LAIN (GAGAL PENGAMBILAN DARAH)').trim() === catName)
+          .reduce((sum, d) => sum + (Number(d.count) || 1), 0);
+        grandCatTotal += count;
+        const isLast = idx === allCats.length - 1;
+        const borderB = isLast ? '' : 'border-b border-slate-200';
+        return `
+          <tr class="bg-white">
+            <td class="py-1.5 px-2 text-center font-bold text-slate-600 ${borderB} border-r border-slate-200">${idx + 1}</td>
+            <td class="py-1.5 px-3 text-left font-bold text-slate-700 ${borderB} border-r border-slate-200">${catName}</td>
+            <td class="py-1.5 px-3 text-center font-extrabold ${count > 0 ? 'text-rose-700 bg-rose-50/40' : 'text-slate-400'} ${borderB}">${count}</td>
+          </tr>
+        `;
+      }).join('');
+
+      if (catFoot) {
+        catFoot.innerHTML = `
+          <tr class="bg-slate-100 font-extrabold text-slate-800">
+            <td colspan="2" class="py-2 px-3 text-center border-t-2 border-r border-slate-300">TOTAL KATEGORI GAGAL</td>
+            <td class="py-2 px-3 text-center border-t-2 border-slate-300 bg-rose-600 text-white">${grandCatTotal}</td>
+          </tr>
+        `;
+      }
+
+      let maleTotal = scopedFailedDonors.filter(d => !d.isRekapBatch && d.gender === 'Laki-laki').length;
+      let femaleTotal = scopedFailedDonors.filter(d => !d.isRekapBatch && d.gender === 'Perempuan').length;
+
+      Object.keys(appData.rekapGender || {}).forEach(dtStr => {
+        if (dtStr >= spec.startDate && dtStr <= spec.endDate) {
+          const g = getRekapGenderCountsForDate(dtStr, sourceScope);
+          maleTotal += Number(g.male) || 0;
+          femaleTotal += Number(g.female) || 0;
+        }
+      });
+
+      const genderGrand = maleTotal + femaleTotal;
+      gBody.innerHTML = `
+        <tr class="bg-white">
+          <td class="py-2 px-2 text-center font-bold text-slate-600 border-b border-r border-slate-200">1</td>
+          <td class="py-2 px-3 text-left font-bold text-slate-700 border-b border-r border-slate-200">Laki-laki (L)</td>
+          <td class="py-2 px-3 text-center font-extrabold ${maleTotal > 0 ? 'text-sky-700 bg-sky-50/40' : 'text-slate-400'} border-b border-slate-200">${maleTotal}</td>
+        </tr>
+        <tr class="bg-white">
+          <td class="py-2 px-2 text-center font-bold text-slate-600 border-r border-slate-200">2</td>
+          <td class="py-2 px-3 text-left font-bold text-slate-700 border-r border-slate-200">Perempuan (P)</td>
+          <td class="py-2 px-3 text-center font-extrabold ${femaleTotal > 0 ? 'text-pink-700 bg-pink-50/40' : 'text-slate-400'}">${femaleTotal}</td>
+        </tr>
+      `;
+
+      if (gFoot) {
+        gFoot.innerHTML = `
+          <tr class="bg-slate-100 font-extrabold text-slate-800">
+            <td colspan="2" class="py-2 px-3 text-center border-t-2 border-r border-slate-300">TOTAL JENIS KELAMIN</td>
+            <td class="py-2 px-3 text-center border-t-2 border-slate-300 bg-brand-teal text-white">${genderGrand}</td>
+          </tr>
+        `;
+      }
+    }
+
+    function buildFileRekapMatrixTables(spec, sourceScope, prefixId) {
+      const catHead = document.getElementById(`${prefixId}-cat-head`);
+      const catBody = document.getElementById(`${prefixId}-cat-body`);
+      const catFoot = document.getElementById(`${prefixId}-cat-foot`);
+      const gHead = document.getElementById(`${prefixId}-gender-head`);
+      const gBody = document.getElementById(`${prefixId}-gender-body`);
+      const gFoot = document.getElementById(`${prefixId}-gender-foot`);
+      if (!catHead || !catBody || !gHead || !gBody) return;
+
+      const isYearMode = spec.mode === 'YEAR';
+      const cols = [];
+      if (isYearMode) {
+        const shortMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+        shortMonths.forEach((lbl, mIdx) => {
+          cols.push({
+            label: lbl,
+            prefix: `${spec.yearVal}-${String(mIdx + 1).padStart(2, '0')}`,
+            isMonth: true
+          });
+        });
+      } else {
+        const [yStr, mStr] = spec.monthPrefix.split('-');
+        const yNum = parseInt(yStr, 10) || new Date().getFullYear();
+        const mNum = (parseInt(mStr, 10) || 1) - 1;
+        const daysInMonth = new Date(yNum, mNum + 1, 0).getDate();
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dStr = `${spec.monthPrefix}-${String(d).padStart(2, '0')}`;
+          if (spec.mode === 'RANGE' && (dStr < spec.startDate || dStr > spec.endDate)) continue;
+          cols.push({ label: String(d), dateStr: dStr, isMonth: false });
+        }
+      }
+
+      const buildHeaderRow = (titleColText, totalBgCls) => `
+        <tr class="bg-slate-100 text-slate-800 font-extrabold text-center text-[7.5px]">
+          <th class="py-1.5 px-1 w-[24px] text-center border-b border-r border-slate-300">No</th>
+          <th class="py-1.5 px-2 w-[170px] text-center border-b border-r border-slate-300">${titleColText}</th>
+          ${cols.map(c => `<th class="py-1.5 px-0.5 text-center border-b border-r border-slate-300">${c.label}</th>`).join('')}
+          <th class="py-1.5 px-1 w-[36px] text-center border-b border-slate-300 ${totalBgCls}">Total</th>
+        </tr>
+      `;
+
+      catHead.innerHTML = buildHeaderRow(`Kategori Pendonor Gagal (${sourceScope})`, 'bg-rose-50 text-rose-700');
+      gHead.innerHTML = buildHeaderRow(`Jenis Kelamin (${sourceScope})`, 'bg-brand-tealSoft text-brand-tealDark');
+
+      const scopedFailed = appData.donors.filter(d => {
+        if ((d.status || 'Gagal') !== 'Gagal') return false;
+        if (!d.donorDate || d.donorDate < spec.startDate || d.donorDate > spec.endDate) return false;
+        return normalizeDonorSource(d.source) === sourceScope;
+      });
+
+      const allCats = [...donorCategories];
+      scopedFailed.forEach(d => {
+        const c = (d.category || 'ALASAN LAIN (GAGAL PENGAMBILAN DARAH)').trim();
+        if (c && !allCats.includes(c)) allCats.push(c);
+      });
+
+      const colTotalsCat = new Array(cols.length).fill(0);
+      let grandCat = 0;
+
+      catBody.innerHTML = allCats.map((catName, idx) => {
+        let rowSum = 0;
+        const isLast = idx === allCats.length - 1;
+        const borderB = isLast ? '' : 'border-b border-slate-200';
+        const cellsHtml = cols.map((c, cIdx) => {
+          const val = scopedFailed
+            .filter(d => {
+              const dCat = (d.category || 'ALASAN LAIN (GAGAL PENGAMBILAN DARAH)').trim();
+              if (dCat !== catName) return false;
+              return c.isMonth ? d.donorDate.startsWith(c.prefix) : d.donorDate === c.dateStr;
+            })
+            .reduce((s, d) => s + (Number(d.count) || 1), 0);
+          rowSum += val;
+          colTotalsCat[cIdx] += val;
+          grandCat += val;
+          return `<td class="py-1 px-0.5 text-center ${borderB} border-r border-slate-200 ${val > 0 ? 'font-extrabold text-rose-700 bg-rose-50/30' : 'text-slate-300'}">${val > 0 ? val : '-'}</td>`;
+        }).join('');
+
+        return `
+          <tr class="bg-white text-[7.5px]">
+            <td class="py-1 px-1 text-center font-bold text-slate-500 ${borderB} border-r border-slate-200">${idx + 1}</td>
+            <td class="py-1 px-2 text-left font-bold text-slate-700 ${borderB} border-r border-slate-200 truncate">${catName}</td>
+            ${cellsHtml}
+            <td class="py-1 px-1 text-center font-extrabold ${borderB} ${rowSum > 0 ? 'bg-rose-50 text-rose-700' : 'text-slate-400'}">${rowSum}</td>
+          </tr>
+        `;
+      }).join('');
+
+      if (catFoot) {
+        catFoot.innerHTML = `
+          <tr class="bg-slate-100 font-extrabold text-[7.5px] text-slate-800">
+            <td colspan="2" class="py-1.5 px-2 text-center border-t-2 border-r border-slate-300">TOTAL (${sourceScope})</td>
+            ${colTotalsCat.map(v => `<td class="py-1.5 px-0.5 text-center border-t-2 border-r border-slate-300 ${v > 0 ? 'text-rose-700' : 'text-slate-400'}">${v}</td>`).join('')}
+            <td class="py-1.5 px-1 text-center border-t-2 border-slate-300 bg-rose-600 text-white">${grandCat}</td>
+          </tr>
+        `;
+      }
+
+      const genderList = [
+        { key: 'Laki-laki', label: 'Laki-laki (L)', cls: 'text-sky-700 bg-sky-50/30' },
+        { key: 'Perempuan', label: 'Perempuan (P)', cls: 'text-pink-700 bg-pink-50/30' }
+      ];
+      const colTotalsGender = new Array(cols.length).fill(0);
+      let grandGender = 0;
+
+      gBody.innerHTML = genderList.map((gObj, idx) => {
+        let rowSum = 0;
+        const isLast = idx === genderList.length - 1;
+        const borderB = isLast ? '' : 'border-b border-slate-200';
+        const cellsHtml = cols.map((c, cIdx) => {
+          let val = scopedFailed.filter(d => {
+            if (d.isRekapBatch || d.gender !== gObj.key) return false;
+            return c.isMonth ? d.donorDate.startsWith(c.prefix) : d.donorDate === c.dateStr;
+          }).length;
+
+          if (c.isMonth) {
+            Object.keys(appData.rekapGender || {}).forEach(dtStr => {
+              if (dtStr.startsWith(c.prefix) && dtStr >= spec.startDate && dtStr <= spec.endDate) {
+                const g = getRekapGenderCountsForDate(dtStr, sourceScope);
+                val += gObj.key === 'Laki-laki' ? (Number(g.male) || 0) : (Number(g.female) || 0);
+              }
+            });
+          } else {
+            const g = getRekapGenderCountsForDate(c.dateStr, sourceScope);
+            val += gObj.key === 'Laki-laki' ? (Number(g.male) || 0) : (Number(g.female) || 0);
+          }
+
+          rowSum += val;
+          colTotalsGender[cIdx] += val;
+          grandGender += val;
+          return `<td class="py-1.5 px-0.5 text-center ${borderB} border-r border-slate-200 ${val > 0 ? 'font-extrabold ' + gObj.cls : 'text-slate-300'}">${val > 0 ? val : '-'}</td>`;
+        }).join('');
+
+        return `
+          <tr class="bg-white text-[8px]">
+            <td class="py-1.5 px-1 text-center font-bold text-slate-500 ${borderB} border-r border-slate-200">${idx + 1}</td>
+            <td class="py-1.5 px-2 text-left font-bold text-slate-700 ${borderB} border-r border-slate-200">${gObj.label}</td>
+            ${cellsHtml}
+            <td class="py-1.5 px-1 text-center font-extrabold ${borderB} ${rowSum > 0 ? 'bg-brand-tealSoft text-brand-tealDark' : 'text-slate-400'}">${rowSum}</td>
+          </tr>
+        `;
+      }).join('');
+
+      if (gFoot) {
+        gFoot.innerHTML = `
+          <tr class="bg-slate-100 font-extrabold text-[8px] text-slate-800">
+            <td colspan="2" class="py-1.5 px-2 text-center border-t-2 border-r border-slate-300">TOTAL L/P (${sourceScope})</td>
+            ${colTotalsGender.map(v => `<td class="py-1.5 px-0.5 text-center border-t-2 border-r border-slate-300 ${v > 0 ? 'text-brand-tealDark' : 'text-slate-400'}">${v}</td>`).join('')}
+            <td class="py-1.5 px-1 text-center border-t-2 border-slate-300 bg-brand-teal text-white">${grandGender}</td>
+          </tr>
+        `;
+      }
+    }
+
+    function renderFileRekapAllPages(spec) {
+      const p2Title = document.getElementById('file-doc-title-p2');
+      const p3Title = document.getElementById('file-doc-title-p3');
+      const p4Title = document.getElementById('file-doc-title-p4');
+      const p5Title = document.getElementById('file-doc-title-p5');
+      const periodUpper = spec.periodLabel.toUpperCase();
+
+      if (p2Title) p2Title.textContent = `TOTAL KESELURUHAN DALAM GEDUNG (DG) — ${periodUpper}`;
+      if (p3Title) p3Title.textContent = `TOTAL KESELURUHAN MOBILE UNIT (MU) — ${periodUpper}`;
+      if (p4Title) p4Title.textContent = `RINCIAN HARIAN DALAM GEDUNG (DG) — ${periodUpper}`;
+      if (p5Title) p5Title.textContent = `RINCIAN HARIAN MOBILE UNIT (MU) — ${periodUpper}`;
+
+      buildFileRekapSummaryTables(spec, 'ALL', 'file-rekap-sum');
+      buildFileRekapSummaryTables(spec, 'DG', 'file-rekap-sum-dg');
+      buildFileRekapSummaryTables(spec, 'MU', 'file-rekap-sum-mu');
+      buildFileRekapMatrixTables(spec, 'DG', 'file-rekap');
+      buildFileRekapMatrixTables(spec, 'MU', 'file-rekap-mu');
+    }
+
+    function renderFilePiketPreview(spec) {
+      const container = document.getElementById('file-piket-calendar-preview');
+      if (!container) return;
+
+      const isAdmin = currentUser?.role === 'Admin';
+      const [yStr, mStr] = spec.monthPrefix.split('-');
+      const year = parseInt(yStr, 10) || new Date().getFullYear();
+      const month = (parseInt(mStr, 10) || 1) - 1;
+      const monthPrefix = `${year}-${String(month + 1).padStart(2, '0')}`;
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const totalGridCells = firstDay + daysInMonth;
+      const weekRowsCount = Math.ceil(totalGridCells / 7);
+      const cellMinHeightCls = isAdmin
+        ? (weekRowsCount >= 6 ? 'min-h-[54px]' : 'min-h-[65px]')
+        : (weekRowsCount >= 6 ? 'min-h-[66px]' : 'min-h-[80px]');
+
+      const monthPikets = appData.schedules.filter(s => {
+        if (!((s.category === 'Pagi' || s.category === 'Siang') && s.date && s.date.startsWith(monthPrefix))) return false;
+        if (spec.mode === 'RANGE') {
+          return s.date >= spec.startDate && s.date <= spec.endDate;
+        }
+        return true;
+      });
+
+      let cellsHtml = '';
+      for (let i = 0; i < firstDay; i++) {
+        cellsHtml += `<div class="${cellMinHeightCls} rounded-xl bg-slate-50/70 border border-slate-200/70"></div>`;
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dateStr = `${monthPrefix}-${String(d).padStart(2, '0')}`;
+        const dayItems = monthPikets.filter(s => s.date === dateStr);
+        const holiday = getHolidayInfo(dateStr);
+        const isRed = isRedCalendarDate(dateStr);
+
+        cellsHtml += `
+          <div class="${cellMinHeightCls} rounded-xl p-1 border ${isRed ? 'bg-rose-50/60 border-rose-200' : 'bg-white border-slate-200'} flex flex-col gap-0.5 overflow-hidden">
+            <div class="flex items-center justify-between gap-1 border-b ${isRed ? 'border-rose-200/80' : 'border-slate-100'} pb-0.5 shrink-0">
+              <span class="piket-date-num w-5 h-5 rounded-full inline-flex items-center justify-center text-[9.5px] font-extrabold shrink-0 ${isRed ? 'text-rose-600' : 'text-slate-700'}">${d}</span>
+              ${holiday ? `<span class="piket-holiday-label text-[7px] font-bold text-rose-600 text-right leading-[1.2] line-clamp-2 break-words">${holiday.name}</span>` : ''}
+            </div>
+            <div class="space-y-0.5 min-w-0">
+              ${dayItems.slice(0, 4).map(ev => {
+                const isPagi = ev.category === 'Pagi';
+                const badgeCls = isPagi ? 'bg-sky-100 text-sky-900' : 'bg-amber-100 text-amber-900';
+                return `
+                  <div class="piket-pill-badge px-1.5 py-0.5 rounded text-[8px] font-extrabold leading-tight truncate ${badgeCls}">
+                    ${isPagi ? 'P' : 'S'}: ${ev.pic || '-'}
+                  </div>
+                `;
+              }).join('')}
+              ${dayItems.length > 4 ? `<div class="piket-more-text text-[7.5px] font-bold text-slate-400">+${dayItems.length - 4} lainnya</div>` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      const trailingEmpty = (weekRowsCount * 7) - totalGridCells;
+      for (let i = 0; i < trailingEmpty; i++) {
+        cellsHtml += `<div class="${cellMinHeightCls} rounded-xl bg-slate-50/40 border border-slate-200/50"></div>`;
+      }
+
+      let adminSummaryHtml = '';
+      if (isAdmin) {
+        const workerNamesSet = new Set(piketWorkers);
+        monthPikets.forEach(ev => {
+          if (ev.pic) workerNamesSet.add(ev.pic);
+        });
+        const workerList = Array.from(workerNamesSet);
+
+        const summaryRows = workerList.map((workerName, idx) => {
+          const pagiCnt = monthPikets.filter(ev => ev.pic === workerName && ev.category === 'Pagi').length;
+          const siangCnt = monthPikets.filter(ev => ev.pic === workerName && ev.category === 'Siang').length;
+          const totalCnt = pagiCnt + siangCnt;
+          return { no: idx + 1, name: workerName, pagi: pagiCnt, siang: siangCnt, total: totalCnt };
+        });
+
+        const grandPagi = summaryRows.reduce((acc, r) => acc + r.pagi, 0);
+        const grandSiang = summaryRows.reduce((acc, r) => acc + r.siang, 0);
+        const grandAll = grandPagi + grandSiang;
+
+        adminSummaryHtml = `
+          <div class="piket-admin-summary pt-1.5 space-y-1">
+            <div class="flex items-center justify-between px-1">
+              <span class="piket-legend-text text-[9px] font-extrabold uppercase tracking-wider text-slate-700">Rekap Jumlah Shift Petugas (${spec.periodLabel})</span>
+              <span class="piket-legend-text text-[8.5px] font-bold text-slate-400">Khusus Admin</span>
+            </div>
+            <div class="rounded-xl overflow-hidden border border-slate-300 bg-white">
+              <table class="w-full table-fixed border-separate border-spacing-0 text-[8.5px] leading-normal text-center">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-800 font-extrabold text-[8px]">
+                    <th class="py-1 px-1.5 w-[7%] text-center border-b border-r border-slate-300">No</th>
+                    <th class="py-1 px-2.5 w-[45%] text-center border-b border-r border-slate-300">Nama Petugas</th>
+                    <th class="py-1 px-2 w-[16%] text-center border-b border-r border-slate-300 bg-sky-50 text-sky-800">Shift Pagi</th>
+                    <th class="py-1 px-2 w-[16%] text-center border-b border-r border-slate-300 bg-amber-50 text-amber-800">Shift Siang</th>
+                    <th class="py-1 px-2 w-[16%] text-center border-b border-slate-300 bg-brand-tealSoft text-brand-tealDark">Total Shift</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${summaryRows.length === 0
+                    ? `<tr><td colspan="5" class="py-2 text-center text-slate-400">Belum ada data petugas piket.</td></tr>`
+                    : summaryRows.map((row, rIdx) => {
+                        const isLast = rIdx === summaryRows.length - 1;
+                        const borderB = isLast ? '' : 'border-b border-slate-200';
+                        return `
+                          <tr class="bg-white">
+                            <td class="py-1 px-1.5 text-center font-bold text-slate-500 ${borderB} border-r border-slate-200">${row.no}</td>
+                            <td class="py-1 px-2.5 text-left font-bold text-slate-800 ${borderB} border-r border-slate-200 truncate">${row.name}</td>
+                            <td class="py-1 px-2 text-center font-extrabold ${row.pagi > 0 ? 'text-sky-700 bg-sky-50/40' : 'text-slate-400'} ${borderB} border-r border-slate-200">${row.pagi}</td>
+                            <td class="py-1 px-2 text-center font-extrabold ${row.siang > 0 ? 'text-amber-700 bg-amber-50/40' : 'text-slate-400'} ${borderB} border-r border-slate-200">${row.siang}</td>
+                            <td class="py-1 px-2 text-center font-extrabold ${row.total > 0 ? 'text-brand-tealDark bg-brand-tealSoft/40' : 'text-slate-400'} ${borderB}">${row.total}</td>
+                          </tr>
+                        `;
+                      }).join('')}
+                </tbody>
+                <tfoot>
+                  <tr class="bg-slate-100 font-extrabold text-slate-800 text-[8px]">
+                    <td colspan="2" class="py-1 px-2 text-center border-t border-r border-slate-300">TOTAL KESELURUHAN SHIFT</td>
+                    <td class="py-1 px-2 text-center border-t border-r border-slate-300 text-sky-800">${grandPagi}</td>
+                    <td class="py-1 px-2 text-center border-t border-r border-slate-300 text-amber-800">${grandSiang}</td>
+                    <td class="py-1 px-2 text-center border-t border-slate-300 bg-brand-teal text-white">${grandAll}</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="space-y-2">
+          <div class="flex items-center justify-between px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-[9.5px]">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="piket-legend-badge px-2 py-0.5 rounded bg-sky-100 text-sky-900 font-extrabold">P</span>
+                <span class="piket-legend-text font-bold text-slate-600">Shift Pagi (08.00 - 14.00)</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="piket-legend-badge px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-extrabold">S</span>
+                <span class="piket-legend-text font-bold text-slate-600">Shift Siang (14.00 - 20.00)</span>
+              </span>
+            </div>
+            <span class="piket-legend-text font-extrabold text-brand-tealDark">Total: ${monthPikets.length} Jadwal Piket</span>
+          </div>
+
+          <div class="piket-cal-day-headers grid grid-cols-7 gap-1 text-center text-[9.5px] font-extrabold text-slate-600 py-1 bg-slate-100 rounded-xl border border-slate-200">
+            <div class="text-rose-600">Minggu</div>
+            <div>Senin</div>
+            <div>Selasa</div>
+            <div>Rabu</div>
+            <div>Kamis</div>
+            <div>Jumat</div>
+            <div>Sabtu</div>
+          </div>
+
+          <div class="grid grid-cols-7 gap-1">
+            ${cellsHtml}
+          </div>
+
+          ${adminSummaryHtml}
+        </div>
+      `;
+    }
+
+    function renderFileMuPreview(spec) {
+      const periodSub = document.getElementById('file-mu-period-subtitle');
+      const totalBadge = document.getElementById('file-mu-total-badge');
+      const tbody = document.getElementById('file-table-mu');
+      if (!tbody) return;
+
+      const muList = appData.schedules
+        .filter(s => s.category === 'MU' && s.date && s.date >= spec.startDate && s.date <= spec.endDate)
+        .sort((a, b) => `${a.date} ${a.start}`.localeCompare(`${b.date} ${b.start}`));
+
+      if (periodSub) periodSub.textContent = `Periode: ${spec.periodLabel}`;
+      if (totalBadge) totalBadge.textContent = `${muList.length} Kegiatan`;
+
+      if (muList.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="py-8 text-center text-slate-400">Tidak ada jadwal Mobile Unit (MU) pada periode ${spec.periodLabel}.</td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = muList.map((ev, idx) => {
+        const isLast = idx === muList.length - 1;
+        const borderB = isLast ? '' : 'border-b border-emerald-100';
+        return `
+          <tr class="bg-white align-middle text-center">
+            <td class="py-2 px-2 w-[6%] text-center font-bold text-slate-600 ${borderB} border-r border-emerald-100">${idx + 1}</td>
+            <td class="py-2 px-2 w-[17%] text-center font-bold text-slate-800 ${borderB} border-r border-emerald-100">${formatDateID(ev.date)}</td>
+            <td class="py-2 px-2 w-[12%] text-center font-bold text-emerald-700 ${borderB} border-r border-emerald-100">${ev.start || '09:00'} WIB</td>
+            <td class="py-2 px-3 w-[29%] text-left font-extrabold text-slate-800 ${borderB} border-r border-emerald-100">${ev.title || '-'}</td>
+            <td class="py-2 px-3 w-[36%] text-left text-slate-600 ${borderB}">${ev.location || '-'}</td>
+          </tr>
+        `;
+      }).join('');
     }
 
     function renderFileSection() {
@@ -7338,18 +7934,46 @@
       if (document.fonts && document.fonts.ready) {
         await document.fonts.ready;
       }
+      const targetWidth = pageEl.offsetWidth || 1122;
+      const targetHeight = Math.max(pageEl.offsetHeight || 794, pageEl.scrollHeight || 794);
       pageEl.setAttribute('data-capture-target', '1');
       try {
         return await html2canvas(pageEl, {
           scale,
+          width: targetWidth,
+          height: targetHeight,
+          windowWidth: Math.max(1400, targetWidth + 100),
+          windowHeight: Math.max(1000, targetHeight + 100),
           backgroundColor: '#ffffff',
           useCORS: true,
           logging: false,
           scrollX: 0,
           scrollY: 0,
           onclone(clonedDoc) {
+            const clonedViewport = clonedDoc.getElementById('file-preview-viewport');
+            if (clonedViewport) {
+              clonedViewport.style.overflow = 'visible';
+              clonedViewport.style.width = 'auto';
+            }
+            const clonedSizer = clonedDoc.getElementById('file-preview-sizer');
+            if (clonedSizer) {
+              clonedSizer.style.overflow = 'visible';
+              clonedSizer.style.width = 'auto';
+              clonedSizer.style.height = 'auto';
+            }
+            const clonedPrintArea = clonedDoc.getElementById('file-print-area');
+            if (clonedPrintArea) {
+              clonedPrintArea.style.transform = 'none';
+              clonedPrintArea.style.position = 'static';
+              clonedPrintArea.style.width = `${targetWidth}px`;
+            }
+
             const clonedEl = clonedDoc.querySelector('[data-capture-target="1"]');
             if (!clonedEl) return;
+            clonedEl.style.width = `${targetWidth}px`;
+            clonedEl.style.minHeight = `${targetHeight}px`;
+            clonedEl.style.margin = '0';
+            clonedEl.style.boxShadow = 'none';
 
             clonedEl.querySelectorAll('th, td').forEach(cell => {
               const isLeft = cell.classList.contains('text-left');
@@ -7559,6 +8183,17 @@
                 txtEl.style.lineHeight = '1.15';
               });
 
+              piketPreviewClone.querySelectorAll('.piket-holiday-label').forEach(holEl => {
+                holEl.style.display = 'inline-block';
+                holEl.style.position = 'relative';
+                holEl.style.top = '-4px';
+                holEl.style.lineHeight = '1.25';
+                holEl.style.paddingTop = '1px';
+                holEl.style.paddingBottom = '2px';
+                holEl.style.overflow = 'visible';
+                holEl.style.whiteSpace = 'normal';
+              });
+
               piketPreviewClone.querySelectorAll('.piket-cal-day-headers > div').forEach(dayHdr => {
                 dayHdr.style.position = 'relative';
                 dayHdr.style.top = '-5.5px';
@@ -7567,13 +8202,13 @@
 
               piketPreviewClone.querySelectorAll('.piket-date-num').forEach(numEl => {
                 numEl.style.display = 'inline-block';
-                numEl.style.width = '24px';
-                numEl.style.height = '24px';
-                numEl.style.lineHeight = '24px';
+                numEl.style.width = '20px';
+                numEl.style.height = '20px';
+                numEl.style.lineHeight = '20px';
                 numEl.style.textAlign = 'center';
                 numEl.style.verticalAlign = 'middle';
                 numEl.style.padding = '0';
-                liftInnerText(numEl, -6);
+                liftInnerText(numEl, -5);
               });
 
               piketPreviewClone.querySelectorAll('.piket-pill-badge').forEach(pillEl => {
@@ -7581,10 +8216,11 @@
                 pillEl.style.height = 'auto';
                 pillEl.style.lineHeight = '1.15';
                 pillEl.style.paddingTop = '2px';
-                pillEl.style.paddingBottom = '4px';
-                pillEl.style.whiteSpace = 'normal';
-                pillEl.style.overflow = 'visible';
-                liftInnerText(pillEl, -6);
+                pillEl.style.paddingBottom = '3px';
+                pillEl.style.whiteSpace = 'nowrap';
+                pillEl.style.overflow = 'hidden';
+                pillEl.style.textOverflow = 'ellipsis';
+                liftInnerText(pillEl, -5);
               });
             }
           }
