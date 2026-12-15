@@ -242,7 +242,7 @@
     </div>
   </div>
 
-  <!-- GLOBAL MINIMALIST SELECT POPOVER (MODAL TAMBAH PENDONOR) -->
+  <!-- GLOBAL MINIMALIST SELECT POPOVER -->
   <div id="global-minimal-selectpicker" onclick="event.stopPropagation()"
     class="hidden fixed z-[110] bg-white rounded-2xl border border-slate-200/90 shadow-xl p-1.5 text-xs select-none fade-in max-h-60 overflow-y-auto">
     <div id="gsp-options-list" class="space-y-0.5"></div>
@@ -361,7 +361,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 2: ATUR JADWAL PIKET (KHUSUS SHIFT PAGI & SIANG + TAP KALENDER) -->
+  <!-- MODAL 2: ATUR JADWAL PIKET (PAGI, SIANG, CUTI & GANTI LIBUR)          -->
   <!-- ===================================================================== -->
   <div id="modal-schedule" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-md rounded-3xl shadow-xl overflow-hidden fade-in max-h-[92vh] flex flex-col">
@@ -381,7 +381,6 @@
         <input type="hidden" id="sched-start" value="08:00" />
         <input type="hidden" id="sched-status" value="Terjadwal" />
         <input type="hidden" id="sched-title" value="Piket Pelayanan Donor (Pagi)" />
-        <input type="hidden" id="sched-desc" value="" />
 
         <div>
           <label class="block text-[11px] font-bold text-slate-500 mb-1">Nama Pekerja *</label>
@@ -391,30 +390,56 @@
         </div>
 
         <div>
-          <label class="block text-[11px] font-bold text-slate-500 mb-1.5">Pilih Shift Piket *</label>
+          <label class="block text-[11px] font-bold text-slate-500 mb-1.5">Pilih Shift / Keterangan Piket *</label>
           <input type="hidden" id="sched-category" value="Pagi" />
-          <div class="grid grid-cols-2 gap-2.5">
+          <div class="grid grid-cols-2 gap-2">
             <button type="button" onclick="selectScheduleShiftPill('Pagi')" data-shift-pill="Pagi"
-              class="shift-pill-btn p-3 rounded-2xl border-2 border-sky-500 bg-sky-50 text-sky-900 text-left transition flex items-center gap-2.5">
+              class="shift-pill-btn p-2.5 rounded-2xl border-2 border-sky-500 bg-sky-50 text-sky-900 text-left transition flex items-center gap-2.5">
               <span class="w-8 h-8 rounded-xl bg-sky-500 text-white flex items-center justify-center shrink-0">
                 <i data-lucide="sunrise" class="w-4 h-4"></i>
               </span>
-              <div>
-                <p class="font-extrabold text-xs leading-tight">Shift Pagi</p>
-                <p class="text-[10px] opacity-80">08.00 - 14.00</p>
+              <div class="min-w-0">
+                <p class="font-extrabold text-xs leading-tight truncate">Shift Pagi</p>
+                <p class="text-[10px] opacity-80 truncate">08.00 - 14.00</p>
               </div>
             </button>
             <button type="button" onclick="selectScheduleShiftPill('Siang')" data-shift-pill="Siang"
-              class="shift-pill-btn p-3 rounded-2xl border border-slate-200 bg-slate-50 text-slate-600 text-left transition flex items-center gap-2.5">
+              class="shift-pill-btn p-2.5 rounded-2xl border border-slate-200 bg-slate-50 text-slate-600 text-left transition flex items-center gap-2.5">
               <span class="w-8 h-8 rounded-xl bg-amber-400 text-white flex items-center justify-center shrink-0">
                 <i data-lucide="sun" class="w-4 h-4"></i>
               </span>
-              <div>
-                <p class="font-extrabold text-xs leading-tight">Shift Siang</p>
-                <p class="text-[10px] opacity-80">14.00 - 20.00</p>
+              <div class="min-w-0">
+                <p class="font-extrabold text-xs leading-tight truncate">Shift Siang</p>
+                <p class="text-[10px] opacity-80 truncate">14.00 - 20.00</p>
+              </div>
+            </button>
+            <button type="button" onclick="selectScheduleShiftPill('Cuti')" data-shift-pill="Cuti"
+              class="shift-pill-btn p-2.5 rounded-2xl border border-slate-200 bg-slate-50 text-slate-600 text-left transition flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-xl bg-rose-500 text-white flex items-center justify-center shrink-0">
+                <i data-lucide="calendar-off" class="w-4 h-4"></i>
+              </span>
+              <div class="min-w-0">
+                <p class="font-extrabold text-xs leading-tight truncate">Cuti</p>
+                <p class="text-[10px] opacity-80 truncate">Izin / Cuti Kerja</p>
+              </div>
+            </button>
+            <button type="button" onclick="selectScheduleShiftPill('Ganti Libur')" data-shift-pill="Ganti Libur"
+              class="shift-pill-btn p-2.5 rounded-2xl border border-slate-200 bg-slate-50 text-slate-600 text-left transition flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-xl bg-purple-500 text-white flex items-center justify-center shrink-0">
+                <i data-lucide="repeat" class="w-4 h-4"></i>
+              </span>
+              <div class="min-w-0">
+                <p class="font-extrabold text-xs leading-tight truncate">Ganti Libur</p>
+                <p class="text-[10px] opacity-80 truncate">Libur Pengganti</p>
               </div>
             </button>
           </div>
+        </div>
+
+        <div id="sched-desc-wrapper">
+          <label for="sched-desc" class="block text-[11px] font-bold text-slate-500 mb-1">Keterangan (Opsional)</label>
+          <input type="text" id="sched-desc" placeholder="Contoh: Cuti tahunan, ganti piket tanggal merah, dll..."
+            class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-medium text-slate-800 focus:outline-none focus:border-brand-teal focus:bg-white transition" />
         </div>
 
         <div id="multi-date-piket-box" class="p-3 rounded-2xl bg-slate-50/70 border border-slate-200/70 space-y-2">
@@ -438,12 +463,11 @@
             <div class="text-rose-400">Min</div><div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div>Sab</div>
           </div>
           <div id="modal-picker-calendar-grid" class="grid grid-cols-7 gap-1 select-none touch-none"></div>
-          <div class="flex flex-wrap items-center justify-center gap-3 text-[10px] text-slate-400 pt-0.5">
-            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm border-2 border-sky-500 bg-white"></span>Pilih Pagi</span>
-            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm border-2 border-amber-400 bg-white"></span>Pilih Siang</span>
-            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm border-2 border-sky-500 border-r-amber-400 border-b-amber-400 bg-white"></span>Pagi & Siang</span>
-            <span class="flex items-center gap-1"><span class="w-2 h-1 rounded-full bg-sky-500"></span>Terjadwal Pagi</span>
-            <span class="flex items-center gap-1"><span class="w-2 h-1 rounded-full bg-amber-400"></span>Terjadwal Siang</span>
+          <div class="flex flex-wrap items-center justify-center gap-2.5 text-[10px] text-slate-400 pt-0.5">
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-sky-500"></span>Pagi</span>
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span>Siang</span>
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-500"></span>Cuti</span>
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-purple-500"></span>Ganti Libur</span>
           </div>
         </div>
 
@@ -1246,7 +1270,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
             <div>
               <h2 class="text-base sm:text-lg font-extrabold text-slate-800 leading-snug">Jadwal Piket Pelayanan</h2>
-              <p class="text-xs text-slate-500 mt-0.5">Kelola jadwal piket Shift Pagi & Shift Siang petugas</p>
+              <p class="text-xs text-slate-500 mt-0.5">Kelola jadwal piket Shift Pagi, Shift Siang, Cuti & Ganti Libur petugas</p>
             </div>
           </div>
 
@@ -1307,7 +1331,7 @@
                   </div>
 
                   <div>
-                    <label class="block text-[11px] font-bold text-slate-500 mb-1">Shift Piket</label>
+                    <label class="block text-[11px] font-bold text-slate-500 mb-1">Shift & Keterangan Piket</label>
                     <div class="grid grid-cols-3 gap-1.5">
                       <button type="button" onclick="setScheduleFilter('ALL', this)" data-filter-key="ALL"
                         class="sched-filter-btn py-2 px-2 rounded-xl font-extrabold bg-brand-teal text-white shadow-2xs transition flex items-center justify-center gap-1">
@@ -1320,6 +1344,14 @@
                       <button type="button" onclick="setScheduleFilter('Siang', this)" data-filter-key="Siang"
                         class="sched-filter-btn py-2 px-2 rounded-xl font-bold bg-amber-50 text-amber-700 hover:bg-amber-100 transition flex items-center justify-center gap-1">
                         Siang
+                      </button>
+                      <button type="button" onclick="setScheduleFilter('Cuti', this)" data-filter-key="Cuti"
+                        class="sched-filter-btn py-2 px-2 rounded-xl font-bold bg-rose-50 text-rose-700 hover:bg-rose-100 transition flex items-center justify-center gap-1">
+                        Cuti
+                      </button>
+                      <button type="button" onclick="setScheduleFilter('Ganti Libur', this)" data-filter-key="Ganti Libur"
+                        class="sched-filter-btn col-span-2 py-2 px-2 rounded-xl font-bold bg-purple-50 text-purple-700 hover:bg-purple-100 transition flex items-center justify-center gap-1">
+                        Ganti Libur
                       </button>
                     </div>
                   </div>
@@ -2246,7 +2278,7 @@
         <div data-settings-panel="piket" class="hidden bg-white rounded-2xl p-5 sm:p-6 shadow-soft space-y-4">
           <div>
             <h3 class="text-sm sm:text-base font-extrabold text-slate-800">Daftar Petugas Piket</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Nama petugas yang tersedia pada pilihan jadwal piket Shift Pagi & Siang</p>
+            <p class="text-xs text-slate-500 mt-0.5">Nama petugas yang tersedia pada pilihan jadwal piket Shift Pagi, Siang, Cuti & Ganti Libur</p>
           </div>
 
           <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 text-xs">
@@ -3111,14 +3143,19 @@
     let piketViewDate = new Date();
     let selectedPiketDate = todayStr;
     let piketRangeMode = '1W';
-    let selectedMultiDatesByShift = { Pagi: [], Siang: [] };
+    const PIKET_CATEGORIES = ['Pagi', 'Siang', 'Cuti', 'Ganti Libur'];
+    function isPiketCategory(cat) {
+      return PIKET_CATEGORIES.includes(String(cat || '').trim());
+    }
+    let selectedMultiDatesByShift = { Pagi: [], Siang: [], Cuti: [], 'Ganti Libur': [] };
     let modalPickerViewDate = new Date();
     let isDraggingModalDates = false;
     let modalDragMode = 'add';
     let modalDragVisited = new Set();
 
     function getActiveModalShift() {
-      return document.getElementById('sched-category')?.value === 'Siang' ? 'Siang' : 'Pagi';
+      const val = document.getElementById('sched-category')?.value || 'Pagi';
+      return PIKET_CATEGORIES.includes(val) ? val : 'Pagi';
     }
 
     const appData = {
@@ -3334,7 +3371,7 @@
       if (filterSelectEl) {
         const workerSet = new Set(piketWorkers);
         appData.schedules.forEach(s => {
-          if ((s.category === 'Pagi' || s.category === 'Siang') && s.pic) {
+          if (isPiketCategory(s.category) && s.pic) {
             workerSet.add(s.pic);
           }
         });
@@ -3381,7 +3418,7 @@
         piketWorkers.push(val);
         savePiketWorkers();
         syncPiketWorkersUI();
-        callBackendApi('saveMasterSettingToSheet', ['PIKET_WORKER', val, 'Aktif', '']);
+        callBackendApi('savePetugasPiketToSheet', [val, 'Aktif']);
         showToast(`Pekerja piket "${val}" ditambahkan`);
       } else {
         showToast('Nama pekerja sudah terdaftar', 'info');
@@ -3394,7 +3431,7 @@
       piketWorkers.splice(idx, 1);
       savePiketWorkers();
       syncPiketWorkersUI();
-      callBackendApi('deleteMasterSettingFromSheet', ['PIKET_WORKER', removed]);
+      callBackendApi('deletePetugasPiketFromSheet', [removed]);
       showToast(`Pekerja piket "${removed}" dihapus`, 'info');
     }
 
@@ -4090,7 +4127,7 @@
       }
 
       saveHolidays();
-      callBackendApi('saveMasterSettingToSheet', ['HOLIDAY', dateVal, typeVal, nameVal]);
+      callBackendApi('saveTanggalMerahToSheet', [dateVal, typeVal, nameVal]);
 
       if (dateInp) {
         dateInp.value = '';
@@ -4106,7 +4143,7 @@
       if (!removed) return;
       customHolidays.splice(idx, 1);
       saveHolidays();
-      callBackendApi('deleteMasterSettingFromSheet', ['HOLIDAY', removed.date]);
+      callBackendApi('deleteTanggalMerahFromSheet', [removed.date]);
       refreshAllViews();
       showToast(`Tanggal libur "${removed.name}" dihapus`, 'info');
     }
@@ -5263,7 +5300,6 @@
         return rekapDonorSourceFilter === 'ALL' || dSrc === rekapDonorSourceFilter;
       });
 
-      // 1. Total Kategori Terpisah (DG vs MU) akumulasi seluruh bulan terpilih
       const catTotalDg = allMonthFailedDonors
         .filter(d => normalizeDonorSource(d.source) === 'DG')
         .reduce((acc, d) => acc + (Number(d.count) || 1), 0);
@@ -5273,7 +5309,6 @@
       const monthCategoryTotal = monthDonors
         .reduce((acc, d) => acc + (Number(d.count) || 1), 0);
 
-      // 2. Total Jenis Kelamin Terpisah (DG vs MU) akumulasi seluruh bulan terpilih
       const calcGenderBySourceForMonth = (srcCode) => {
         let manualM = 0;
         let manualF = 0;
@@ -5509,7 +5544,6 @@
       renderRekapGenderMatrix(year, month, monthPrefix, daysInMonth, monthDonors);
       bindRekapMatrixScrollSync();
 
-      // Auto-gulir matriks ke tanggal aktif pada layar ponsel agar kolom tanggal langsung terlihat
       const activeDayNum = parseInt(activeDayDate.slice(8, 10), 10) || 1;
       const catScrollEl = document.getElementById('rekap-donor-matrix-scroll');
       if (catScrollEl && window.innerWidth < 640 && activeDayNum > 3) {
@@ -5549,7 +5583,7 @@
     }
 
     // =======================================================================
-    // 6. MENU PIKET (KALENDER PIKET & ATUR JADWAL SHIFT PAGI / SIANG)
+    // 6. MENU PIKET (KALENDER PIKET & ATUR JADWAL SHIFT PAGI / SIANG / CUTI)
     // =======================================================================
     let piketPopoverYear = new Date().getFullYear();
     let piketPopoverShowYears = false;
@@ -5705,12 +5739,16 @@
       const activeStyles = {
         ALL: 'sched-filter-btn py-2 px-2 rounded-xl font-extrabold bg-brand-teal text-white shadow-2xs transition flex items-center justify-center gap-1',
         Pagi: 'sched-filter-btn py-2 px-2 rounded-xl font-extrabold bg-sky-500 text-white shadow-2xs transition flex items-center justify-center gap-1',
-        Siang: 'sched-filter-btn py-2 px-2 rounded-xl font-extrabold bg-amber-400 text-white shadow-2xs transition flex items-center justify-center gap-1'
+        Siang: 'sched-filter-btn py-2 px-2 rounded-xl font-extrabold bg-amber-400 text-white shadow-2xs transition flex items-center justify-center gap-1',
+        Cuti: 'sched-filter-btn py-2 px-2 rounded-xl font-extrabold bg-rose-500 text-white shadow-2xs transition flex items-center justify-center gap-1',
+        'Ganti Libur': 'sched-filter-btn col-span-2 py-2 px-2 rounded-xl font-extrabold bg-purple-500 text-white shadow-2xs transition flex items-center justify-center gap-1'
       };
       const inactiveStyles = {
         ALL: 'sched-filter-btn py-2 px-2 rounded-xl font-bold bg-brand-tealSoft/70 text-brand-tealDark hover:bg-brand-tealSoft transition flex items-center justify-center gap-1',
         Pagi: 'sched-filter-btn py-2 px-2 rounded-xl font-bold bg-sky-50 text-sky-700 hover:bg-sky-100 transition flex items-center justify-center gap-1',
-        Siang: 'sched-filter-btn py-2 px-2 rounded-xl font-bold bg-amber-50 text-amber-700 hover:bg-amber-100 transition flex items-center justify-center gap-1'
+        Siang: 'sched-filter-btn py-2 px-2 rounded-xl font-bold bg-amber-50 text-amber-700 hover:bg-amber-100 transition flex items-center justify-center gap-1',
+        Cuti: 'sched-filter-btn py-2 px-2 rounded-xl font-bold bg-rose-50 text-rose-700 hover:bg-rose-100 transition flex items-center justify-center gap-1',
+        'Ganti Libur': 'sched-filter-btn col-span-2 py-2 px-2 rounded-xl font-bold bg-purple-50 text-purple-700 hover:bg-purple-100 transition flex items-center justify-center gap-1'
       };
       document.querySelectorAll('.sched-filter-btn').forEach(btn => {
         const key = btn.getAttribute('data-filter-key');
@@ -5819,25 +5857,33 @@
     function renderRightCalendar() {}
 
     function selectScheduleShiftPill(shiftKey) {
+      const normalized = PIKET_CATEGORIES.includes(shiftKey) ? shiftKey : 'Pagi';
       const catInp = document.getElementById('sched-category');
       const startInp = document.getElementById('sched-start');
       const titleInp = document.getElementById('sched-title');
-      if (catInp) catInp.value = shiftKey;
-      if (startInp) startInp.value = shiftKey === 'Siang' ? '14:00' : '08:00';
-      if (titleInp) titleInp.value = `Piket Pelayanan Donor (${shiftKey})`;
+      if (catInp) catInp.value = normalized;
+      if (startInp) {
+        startInp.value = normalized === 'Siang' ? '14:00' : (normalized === 'Pagi' ? '08:00' : '00:00');
+      }
+      if (titleInp) {
+        titleInp.value = (normalized === 'Cuti' || normalized === 'Ganti Libur')
+          ? `Keterangan Piket (${normalized})`
+          : `Piket Pelayanan Donor (${normalized})`;
+      }
+
+      const activePillStyles = {
+        Pagi: 'shift-pill-btn p-2.5 rounded-2xl border-2 border-sky-500 bg-sky-50 text-sky-900 text-left transition flex items-center gap-2.5',
+        Siang: 'shift-pill-btn p-2.5 rounded-2xl border-2 border-amber-400 bg-amber-50 text-amber-900 text-left transition flex items-center gap-2.5',
+        Cuti: 'shift-pill-btn p-2.5 rounded-2xl border-2 border-rose-500 bg-rose-50 text-rose-900 text-left transition flex items-center gap-2.5',
+        'Ganti Libur': 'shift-pill-btn p-2.5 rounded-2xl border-2 border-purple-500 bg-purple-50 text-purple-900 text-left transition flex items-center gap-2.5'
+      };
 
       document.querySelectorAll('.shift-pill-btn').forEach(btn => {
         const key = btn.getAttribute('data-shift-pill');
-        const isActive = key === shiftKey;
-        if (key === 'Pagi') {
-          btn.className = isActive
-            ? 'shift-pill-btn p-3 rounded-2xl border-2 border-sky-500 bg-sky-50 text-sky-900 text-left transition flex items-center gap-2.5'
-            : 'shift-pill-btn p-3 rounded-2xl border border-slate-200 bg-slate-50 text-slate-600 text-left transition flex items-center gap-2.5';
-        } else {
-          btn.className = isActive
-            ? 'shift-pill-btn p-3 rounded-2xl border-2 border-amber-400 bg-amber-50 text-amber-900 text-left transition flex items-center gap-2.5'
-            : 'shift-pill-btn p-3 rounded-2xl border border-slate-200 bg-slate-50 text-slate-600 text-left transition flex items-center gap-2.5';
-        }
+        const isActive = key === normalized;
+        btn.className = isActive
+          ? activePillStyles[key]
+          : 'shift-pill-btn p-2.5 rounded-2xl border border-slate-200 bg-slate-50 text-slate-600 text-left transition flex items-center gap-2.5';
       });
       renderModalPickerCalendar();
     }
@@ -5852,7 +5898,7 @@
     }
 
     function clearModalPickedDates() {
-      selectedMultiDatesByShift = { Pagi: [], Siang: [] };
+      selectedMultiDatesByShift = { Pagi: [], Siang: [], Cuti: [], 'Ganti Libur': [] };
       renderModalPickerCalendar();
     }
 
@@ -5923,14 +5969,19 @@
       const monthPrefix = `${year}-${String(month + 1).padStart(2, '0')}`;
       const pagiPickedCount = selectedMultiDatesByShift.Pagi.length;
       const siangPickedCount = selectedMultiDatesByShift.Siang.length;
-      const totalSlots = pagiPickedCount + siangPickedCount;
+      const cutiPickedCount = selectedMultiDatesByShift.Cuti.length;
+      const glPickedCount = selectedMultiDatesByShift['Ganti Libur'].length;
+      const totalSlots = pagiPickedCount + siangPickedCount + cutiPickedCount + glPickedCount;
 
       if (label) label.textContent = `${MONTH_NAMES_ID[month]} ${year}`;
       if (badge) {
-        badge.textContent = `P: ${pagiPickedCount} • S: ${siangPickedCount}`;
+        const parts = [`P:${pagiPickedCount}`, `S:${siangPickedCount}`];
+        if (cutiPickedCount > 0) parts.push(`C:${cutiPickedCount}`);
+        if (glPickedCount > 0) parts.push(`GL:${glPickedCount}`);
+        badge.textContent = parts.join(' • ');
       }
       if (submitBtn) {
-        submitBtn.textContent = `Simpan Jadwal (${totalSlots} Shift)`;
+        submitBtn.textContent = `Simpan Jadwal (${totalSlots} Hari)`;
       }
 
       const firstDay = new Date(year, month, 1).getDay();
@@ -5946,22 +5997,30 @@
         const dateStr = `${monthPrefix}-${String(d).padStart(2, '0')}`;
         const isPickedPagi = selectedMultiDatesByShift.Pagi.includes(dateStr);
         const isPickedSiang = selectedMultiDatesByShift.Siang.includes(dateStr);
-        const isPickedAny = isPickedPagi || isPickedSiang;
+        const isPickedCuti = selectedMultiDatesByShift.Cuti.includes(dateStr);
+        const isPickedGl = selectedMultiDatesByShift['Ganti Libur'].includes(dateStr);
+        const isPickedAny = isPickedPagi || isPickedSiang || isPickedCuti || isPickedGl;
         const isToday = dateStr === todayStr;
         const isRed = isRedCalendarDate(dateStr);
         const holiday = getHolidayInfo(dateStr);
 
         const daySchedules = appData.schedules.filter(s =>
           s.date === dateStr &&
-          (s.category === 'Pagi' || s.category === 'Siang') &&
+          isPiketCategory(s.category) &&
           (!selectedPic || s.pic === selectedPic)
         );
         const hasPagi = daySchedules.some(s => s.category === 'Pagi');
         const hasSiang = daySchedules.some(s => s.category === 'Siang');
-        const hasExisting = hasPagi || hasSiang;
+        const hasCuti = daySchedules.some(s => s.category === 'Cuti');
+        const hasGl = daySchedules.some(s => s.category === 'Ganti Libur');
+        const hasExisting = hasPagi || hasSiang || hasCuti || hasGl;
 
         let btnCls = 'relative h-10 rounded-xl text-xs font-extrabold flex flex-col items-center justify-center transition border select-none cursor-pointer ';
-        if (isPickedPagi && isPickedSiang) {
+        if (isPickedCuti) {
+          btnCls += 'bg-rose-50/70 text-rose-800 border-2 border-rose-500 shadow-2xs';
+        } else if (isPickedGl) {
+          btnCls += 'bg-purple-50/70 text-purple-800 border-2 border-purple-500 shadow-2xs';
+        } else if (isPickedPagi && isPickedSiang) {
           btnCls += isRed
             ? 'bg-white text-rose-600 border-2 border-t-sky-500 border-l-sky-500 border-r-amber-400 border-b-amber-400 shadow-2xs'
             : 'bg-white text-slate-800 border-2 border-t-sky-500 border-l-sky-500 border-r-amber-400 border-b-amber-400 shadow-2xs';
@@ -5989,8 +6048,12 @@
           holiday ? `${holiday.type}: ${holiday.name}` : formatDateID(dateStr),
           isPickedPagi ? 'Dipilih: Shift Pagi' : '',
           isPickedSiang ? 'Dipilih: Shift Siang' : '',
-          hasPagi ? 'Sudah terisi Shift Pagi' : '',
-          hasSiang ? 'Sudah terisi Shift Siang' : ''
+          isPickedCuti ? 'Dipilih: Cuti' : '',
+          isPickedGl ? 'Dipilih: Ganti Libur' : '',
+          hasPagi ? 'Terjadwal: Shift Pagi' : '',
+          hasSiang ? 'Terjadwal: Shift Siang' : '',
+          hasCuti ? 'Terjadwal: Cuti' : '',
+          hasGl ? 'Terjadwal: Ganti Libur' : ''
         ].filter(Boolean).join(' • ');
 
         html += `
@@ -6001,9 +6064,11 @@
             title="${statusTooltip}"
             class="${btnCls}">
             <span class="leading-none ${isToday && !isPickedAny ? 'underline decoration-brand-teal decoration-2 underline-offset-2' : ''}">${d}</span>
-            <span class="flex items-center gap-1 mt-1 h-1.5">
-              ${(hasPagi || isPickedPagi) ? `<span class="w-2 h-1.5 rounded-full bg-sky-500 ring-1 ring-white"></span>` : ''}
-              ${(hasSiang || isPickedSiang) ? `<span class="w-2 h-1.5 rounded-full bg-amber-400 ring-1 ring-white"></span>` : ''}
+            <span class="flex items-center gap-0.5 mt-1 h-1.5">
+              ${(hasPagi || isPickedPagi) ? `<span class="w-1.5 h-1.5 rounded-full bg-sky-500 ring-1 ring-white"></span>` : ''}
+              ${(hasSiang || isPickedSiang) ? `<span class="w-1.5 h-1.5 rounded-full bg-amber-400 ring-1 ring-white"></span>` : ''}
+              ${(hasCuti || isPickedCuti) ? `<span class="w-1.5 h-1.5 rounded-full bg-rose-500 ring-1 ring-white"></span>` : ''}
+              ${(hasGl || isPickedGl) ? `<span class="w-1.5 h-1.5 rounded-full bg-purple-500 ring-1 ring-white"></span>` : ''}
             </span>
           </button>
         `;
@@ -6013,27 +6078,34 @@
 
     function openPiketModal(scheduleId = '', presetDate = '') {
       syncPiketWorkersUI(currentUser?.name || '');
+      const descInp = document.getElementById('sched-desc');
       if (scheduleId) {
         const item = appData.schedules.find(s => s.id === scheduleId);
         if (!item) return;
         document.getElementById('modal-schedule-title').textContent = 'Edit Jadwal Piket';
         document.getElementById('sched-id').value = item.id;
         syncPiketWorkersUI(item.pic || '');
-        const editShift = item.category === 'Siang' ? 'Siang' : 'Pagi';
+        const editShift = PIKET_CATEGORIES.includes(item.category) ? item.category : 'Pagi';
         const editDate = item.date || todayStr;
         selectedMultiDatesByShift = {
           Pagi: editShift === 'Pagi' ? [editDate] : [],
-          Siang: editShift === 'Siang' ? [editDate] : []
+          Siang: editShift === 'Siang' ? [editDate] : [],
+          Cuti: editShift === 'Cuti' ? [editDate] : [],
+          'Ganti Libur': editShift === 'Ganti Libur' ? [editDate] : []
         };
+        if (descInp) descInp.value = item.desc || '';
         modalPickerViewDate = new Date(editDate + 'T00:00:00');
         selectScheduleShiftPill(editShift);
       } else {
         document.getElementById('modal-schedule-title').textContent = 'Atur Jadwal Piket';
         document.getElementById('sched-id').value = '';
+        if (descInp) descInp.value = '';
         const baseDate = presetDate || selectedPiketDate || todayStr;
         selectedMultiDatesByShift = {
           Pagi: [baseDate],
-          Siang: []
+          Siang: [],
+          Cuti: [],
+          'Ganti Libur': []
         };
         modalPickerViewDate = new Date(baseDate + 'T00:00:00');
         selectScheduleShiftPill('Pagi');
@@ -6046,10 +6118,13 @@
       e.preventDefault();
       const id = document.getElementById('sched-id').value;
       const pic = document.getElementById('sched-pic').value.trim();
+      const descText = (document.getElementById('sched-desc')?.value || '').trim();
       const activeCategory = getActiveModalShift();
       const pagiDates = [...selectedMultiDatesByShift.Pagi].sort();
       const siangDates = [...selectedMultiDatesByShift.Siang].sort();
-      const totalSlots = pagiDates.length + siangDates.length;
+      const cutiDates = [...selectedMultiDatesByShift.Cuti].sort();
+      const glDates = [...selectedMultiDatesByShift['Ganti Libur']].sort();
+      const totalSlots = pagiDates.length + siangDates.length + cutiDates.length + glDates.length;
 
       if (!pic) {
         showToast('Pilih nama petugas piket terlebih dahulu', 'error');
@@ -6060,43 +6135,49 @@
         return;
       }
 
+      const buildTitleForCat = (catName) => (catName === 'Cuti' || catName === 'Ganti Libur')
+        ? `Keterangan Piket (${catName})`
+        : `Piket Pelayanan Donor (${catName})`;
+      const buildStartForCat = (catName) => catName === 'Siang' ? '14:00' : (catName === 'Pagi' ? '08:00' : '00:00');
+
       if (id) {
         const idx = appData.schedules.findIndex(s => s.id === id);
         if (idx !== -1) {
           const primaryList = selectedMultiDatesByShift[activeCategory];
-          const chosenShift = primaryList.length > 0 ? activeCategory : (pagiDates.length > 0 ? 'Pagi' : 'Siang');
+          const chosenShift = primaryList.length > 0
+            ? activeCategory
+            : (PIKET_CATEGORIES.find(cat => selectedMultiDatesByShift[cat].length > 0) || 'Pagi');
           const chosenDates = selectedMultiDatesByShift[chosenShift];
           const primaryDate = chosenDates[0] || todayStr;
-          const start = chosenShift === 'Siang' ? '14:00' : '08:00';
-          const title = `Piket Pelayanan Donor (${chosenShift})`;
 
           appData.schedules[idx] = {
             ...appData.schedules[idx],
             pic,
             category: chosenShift,
-            start,
-            title,
-            date: primaryDate
+            start: buildStartForCat(chosenShift),
+            title: buildTitleForCat(chosenShift),
+            date: primaryDate,
+            desc: descText
           };
           callBackendApi('saveScheduleToSheet', [appData.schedules[idx]]);
 
           let extraCount = 0;
           const extraSchedules = [];
-          ['Pagi', 'Siang'].forEach(shiftName => {
+          PIKET_CATEGORIES.forEach(shiftName => {
             const list = selectedMultiDatesByShift[shiftName];
             list.forEach((dtStr, i) => {
               if (shiftName === chosenShift && i === 0) return;
               extraCount++;
               const extraSched = {
-                id: `JDW-${Date.now().toString().slice(-4)}-${shiftName}-${extraCount}`,
-                title: `Piket Pelayanan Donor (${shiftName})`,
+                id: `JDW-${Date.now().toString().slice(-4)}-${extraCount}`,
+                title: buildTitleForCat(shiftName),
                 category: shiftName,
                 date: dtStr,
-                start: shiftName === 'Siang' ? '14:00' : '08:00',
+                start: buildStartForCat(shiftName),
                 location: 'Unit Donor Darah',
                 pic,
                 status: 'Terjadwal',
-                desc: ''
+                desc: descText
               };
               appData.schedules.unshift(extraSched);
               extraSchedules.push(extraSched);
@@ -6106,14 +6187,14 @@
             callBackendApi('saveSchedulesBatchToSheet', [extraSchedules]);
           }
         }
-        showToast(totalSlots > 1 ? `Jadwal piket (${totalSlots} shift) berhasil disimpan` : 'Jadwal piket berhasil diperbarui');
+        showToast(totalSlots > 1 ? `Jadwal piket (${totalSlots} hari) berhasil disimpan` : 'Jadwal piket berhasil diperbarui');
       } else {
         let seq = 0;
         const createdSchedules = [];
-        ['Pagi', 'Siang'].forEach(shiftName => {
+        PIKET_CATEGORIES.forEach(shiftName => {
           const list = selectedMultiDatesByShift[shiftName];
-          const start = shiftName === 'Siang' ? '14:00' : '08:00';
-          const title = `Piket Pelayanan Donor (${shiftName})`;
+          const start = buildStartForCat(shiftName);
+          const title = buildTitleForCat(shiftName);
           list.forEach(dtStr => {
             seq++;
             const newSched = {
@@ -6125,7 +6206,7 @@
               location: 'Unit Donor Darah',
               pic,
               status: 'Terjadwal',
-              desc: ''
+              desc: descText
             };
             appData.schedules.unshift(newSched);
             createdSchedules.push(newSched);
@@ -6139,6 +6220,8 @@
         const summaryParts = [];
         if (pagiDates.length > 0) summaryParts.push(`Pagi ${pagiDates.length} hari`);
         if (siangDates.length > 0) summaryParts.push(`Siang ${siangDates.length} hari`);
+        if (cutiDates.length > 0) summaryParts.push(`Cuti ${cutiDates.length} hari`);
+        if (glDates.length > 0) summaryParts.push(`Ganti Libur ${glDates.length} hari`);
 
         recordActivityLog(`Menjadwalkan piket (${pic}): ${summaryParts.join(' & ')}`);
         showToast(`Jadwal piket (${summaryParts.join(' & ')}) berhasil disimpan`);
@@ -6166,7 +6249,7 @@
       const hasWorkerFilter = isAdmin && currentScheduleWorkerFilter !== 'ALL';
 
       const targetSchedules = appData.schedules.filter(s => {
-        const isPiket = s.category === 'Pagi' || s.category === 'Siang';
+        const isPiket = isPiketCategory(s.category);
         const dateStr = String(s.date || '').trim();
         const matchMonth = dateStr.startsWith(monthPrefix);
         const matchWorker = !hasWorkerFilter || s.pic === currentScheduleWorkerFilter;
@@ -6210,7 +6293,7 @@
       if (monthLabel) monthLabel.textContent = `${MONTH_NAMES_ID[month]} ${year}`;
 
       const isAdmin = currentUser?.role === 'Admin';
-      const allMonthPiket = appData.schedules.filter(s => (s.category === 'Pagi' || s.category === 'Siang') && s.date && s.date.startsWith(monthPrefix));
+      const allMonthPiket = appData.schedules.filter(s => isPiketCategory(s.category) && s.date && s.date.startsWith(monthPrefix));
 
       const myMonthPiket = allMonthPiket.filter(s => isScheduleForCurrentUser(s));
       const pagiCount = myMonthPiket.filter(s => s.category === 'Pagi').length;
@@ -6268,12 +6351,17 @@
             <div class="w-full flex-1 flex flex-col items-center justify-center text-center gap-0.5 sm:gap-1 overflow-hidden">
               ${holiday ? `<span class="px-0.5 sm:px-1.5 py-0.5 rounded bg-rose-100/90 text-rose-700 text-[7.5px] sm:text-[9px] font-extrabold truncate max-w-full">${holiday.name}</span>` : ''}
               ${dayItems.slice(0, 2).map(ev => {
-                const isPagi = ev.category === 'Pagi';
-                const pillCls = isPagi ? 'bg-sky-100 text-sky-900' : 'bg-amber-100 text-amber-900';
+                const catStyleMap = {
+                  Pagi: { cls: 'bg-sky-100 text-sky-900', code: 'P' },
+                  Siang: { cls: 'bg-amber-100 text-amber-900', code: 'S' },
+                  Cuti: { cls: 'bg-rose-100 text-rose-900', code: 'C' },
+                  'Ganti Libur': { cls: 'bg-purple-100 text-purple-900', code: 'GL' }
+                };
+                const st = catStyleMap[ev.category] || catStyleMap.Pagi;
                 const shortName = (ev.pic || '-').split(' ')[0];
                 return `
-                  <span class="w-full px-0.5 sm:px-2 py-0.5 rounded sm:rounded-lg text-[8px] sm:text-[10px] font-extrabold truncate max-w-full ${pillCls}">
-                    ${isPagi ? 'P' : 'S'}:<span class="sm:hidden">${shortName}</span><span class="hidden sm:inline"> ${ev.pic || '-'}</span>
+                  <span title="${ev.category}: ${ev.pic || '-'}${ev.desc ? ' (' + ev.desc + ')' : ''}" class="w-full px-0.5 sm:px-2 py-0.5 rounded sm:rounded-lg text-[8px] sm:text-[10px] font-extrabold truncate max-w-full ${st.cls}">
+                    ${st.code}:<span class="sm:hidden">${shortName}</span><span class="hidden sm:inline"> ${ev.pic || '-'}</span>
                   </span>
                 `;
               }).join('')}
@@ -6299,7 +6387,8 @@
           : filteredMonthPiket.filter(s => s.date >= rangeWin.startStr && s.date <= rangeWin.endStr)
         ).sort((a, b) => {
           if (a.date !== b.date) return a.date.localeCompare(b.date);
-          return (a.category === 'Pagi' ? 0 : 1) - (b.category === 'Pagi' ? 0 : 1);
+          const orderMap = { Pagi: 0, Siang: 1, Cuti: 2, 'Ganti Libur': 3 };
+          return (orderMap[a.category] ?? 9) - (orderMap[b.category] ?? 9);
         });
 
         const holiday = selectedPiketDate ? getHolidayInfo(selectedPiketDate) : null;
@@ -6328,27 +6417,35 @@
           `;
         } else {
           detailContainer.innerHTML = listToShow.map(ev => {
-            const isPagi = ev.category === 'Pagi';
-            const shiftTime = isPagi ? '08.00 - 14.00 WIB' : '14.00 - 20.00 WIB';
+            const detailMetaMap = {
+              Pagi: { bar: 'bg-sky-500', badge: 'bg-sky-50 text-sky-700', label: 'Shift Pagi', sub: '08.00 - 14.00 WIB' },
+              Siang: { bar: 'bg-amber-400', badge: 'bg-amber-50 text-amber-800', label: 'Shift Siang', sub: '14.00 - 20.00 WIB' },
+              Cuti: { bar: 'bg-rose-500', badge: 'bg-rose-50 text-rose-700', label: 'Cuti', sub: ev.desc || 'Izin / Cuti Kerja' },
+              'Ganti Libur': { bar: 'bg-purple-500', badge: 'bg-purple-50 text-purple-700', label: 'Ganti Libur', sub: ev.desc || 'Libur Pengganti' }
+            };
+            const meta = detailMetaMap[ev.category] || detailMetaMap.Pagi;
+            const subInfo = (ev.category === 'Pagi' || ev.category === 'Siang')
+              ? `${meta.sub}${ev.desc ? ' • ' + ev.desc : ''}`
+              : meta.sub;
             return `
               <div class="px-3.5 py-2.5 rounded-xl border border-slate-200/70 bg-white hover:border-slate-300/80 transition flex items-center justify-between gap-3">
                 <div class="flex items-center gap-2.5 min-w-0">
-                  <span class="w-1 h-8 rounded-full ${isPagi ? 'bg-sky-500' : 'bg-amber-400'} shrink-0"></span>
+                  <span class="w-1 h-8 rounded-full ${meta.bar} shrink-0"></span>
                   <div class="min-w-0">
                     <div class="flex items-center gap-2">
                       <p class="text-xs sm:text-sm font-bold text-slate-800 truncate">${ev.pic || '-'}</p>
-                      <span class="px-1.5 py-0.5 rounded text-[10px] font-bold shrink-0 ${isPagi ? 'bg-sky-50 text-sky-700' : 'bg-amber-50 text-amber-800'}">
-                        Shift ${ev.category}
+                      <span class="px-1.5 py-0.5 rounded text-[10px] font-bold shrink-0 ${meta.badge}">
+                        ${meta.label}
                       </span>
                     </div>
-                    <p class="text-[11px] text-slate-400 truncate mt-0.5">${formatDateID(ev.date)} • ${shiftTime}</p>
+                    <p class="text-[11px] text-slate-400 truncate mt-0.5">${formatDateID(ev.date)} • ${subInfo}</p>
                   </div>
                 </div>
                 <div class="flex items-center gap-0.5 shrink-0">
                   <button onclick="openPiketModal('${ev.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-brand-tealDark hover:bg-slate-100 transition" title="Edit">
                     <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
                   </button>
-                  <button onclick="confirmDeleteSchedule('${ev.id}', 'Piket ${ev.category} (${(ev.pic || '').replace(/'/g, "\\'")})')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="Hapus">
+                  <button onclick="confirmDeleteSchedule('${ev.id}', '${meta.label} (${(ev.pic || '').replace(/'/g, "\\'")})')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="Hapus">
                     <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                   </button>
                 </div>
@@ -7641,7 +7738,7 @@
         : (weekRowsCount >= 6 ? 'min-h-[66px]' : 'min-h-[80px]');
 
       const monthPikets = appData.schedules.filter(s => {
-        if (!((s.category === 'Pagi' || s.category === 'Siang') && s.date && s.date.startsWith(monthPrefix))) return false;
+        if (!(isPiketCategory(s.category) && s.date && s.date.startsWith(monthPrefix))) return false;
         if (spec.mode === 'RANGE') {
           return s.date >= spec.startDate && s.date <= spec.endDate;
         }
@@ -7667,11 +7764,16 @@
             </div>
             <div class="space-y-0.5 min-w-0">
               ${dayItems.slice(0, 4).map(ev => {
-                const isPagi = ev.category === 'Pagi';
-                const badgeCls = isPagi ? 'bg-sky-100 text-sky-900' : 'bg-amber-100 text-amber-900';
+                const fileCatMap = {
+                  Pagi: { cls: 'bg-sky-100 text-sky-900', code: 'P' },
+                  Siang: { cls: 'bg-amber-100 text-amber-900', code: 'S' },
+                  Cuti: { cls: 'bg-rose-100 text-rose-900', code: 'C' },
+                  'Ganti Libur': { cls: 'bg-purple-100 text-purple-900', code: 'GL' }
+                };
+                const st = fileCatMap[ev.category] || fileCatMap.Pagi;
                 return `
-                  <div class="piket-pill-badge px-1.5 py-0.5 rounded text-[8px] font-extrabold leading-tight truncate ${badgeCls}">
-                    ${isPagi ? 'P' : 'S'}: ${ev.pic || '-'}
+                  <div class="piket-pill-badge px-1.5 py-0.5 rounded text-[8px] font-extrabold leading-tight truncate ${st.cls}">
+                    ${st.code}: ${ev.pic || '-'}
                   </div>
                 `;
               }).join('')}
@@ -7697,34 +7799,40 @@
         const summaryRows = workerList.map((workerName, idx) => {
           const pagiCnt = monthPikets.filter(ev => ev.pic === workerName && ev.category === 'Pagi').length;
           const siangCnt = monthPikets.filter(ev => ev.pic === workerName && ev.category === 'Siang').length;
+          const cutiCnt = monthPikets.filter(ev => ev.pic === workerName && ev.category === 'Cuti').length;
+          const glCnt = monthPikets.filter(ev => ev.pic === workerName && ev.category === 'Ganti Libur').length;
           const totalCnt = pagiCnt + siangCnt;
-          return { no: idx + 1, name: workerName, pagi: pagiCnt, siang: siangCnt, total: totalCnt };
+          return { no: idx + 1, name: workerName, pagi: pagiCnt, siang: siangCnt, cuti: cutiCnt, gl: glCnt, total: totalCnt };
         });
 
         const grandPagi = summaryRows.reduce((acc, r) => acc + r.pagi, 0);
         const grandSiang = summaryRows.reduce((acc, r) => acc + r.siang, 0);
+        const grandCuti = summaryRows.reduce((acc, r) => acc + r.cuti, 0);
+        const grandGl = summaryRows.reduce((acc, r) => acc + r.gl, 0);
         const grandAll = grandPagi + grandSiang;
 
         adminSummaryHtml = `
           <div class="piket-admin-summary pt-1.5 space-y-1">
             <div class="flex items-center justify-between px-1">
-              <span class="piket-legend-text text-[9px] font-extrabold uppercase tracking-wider text-slate-700">Rekap Jumlah Shift Petugas (${spec.periodLabel})</span>
+              <span class="piket-legend-text text-[9px] font-extrabold uppercase tracking-wider text-slate-700">Rekap Jumlah Shift, Cuti & Ganti Libur (${spec.periodLabel})</span>
               <span class="piket-legend-text text-[8.5px] font-bold text-slate-400">Khusus Admin</span>
             </div>
             <div class="rounded-xl overflow-hidden border border-slate-300 bg-white">
               <table class="w-full table-fixed border-separate border-spacing-0 text-[8.5px] leading-normal text-center">
                 <thead>
                   <tr class="bg-slate-100 text-slate-800 font-extrabold text-[8px]">
-                    <th class="py-1 px-1.5 w-[7%] text-center border-b border-r border-slate-300">No</th>
-                    <th class="py-1 px-2.5 w-[45%] text-center border-b border-r border-slate-300">Nama Petugas</th>
-                    <th class="py-1 px-2 w-[16%] text-center border-b border-r border-slate-300 bg-sky-50 text-sky-800">Shift Pagi</th>
-                    <th class="py-1 px-2 w-[16%] text-center border-b border-r border-slate-300 bg-amber-50 text-amber-800">Shift Siang</th>
-                    <th class="py-1 px-2 w-[16%] text-center border-b border-slate-300 bg-brand-tealSoft text-brand-tealDark">Total Shift</th>
+                    <th class="py-1 px-1.5 w-[6%] text-center border-b border-r border-slate-300">No</th>
+                    <th class="py-1 px-2.5 w-[34%] text-center border-b border-r border-slate-300">Nama Petugas</th>
+                    <th class="py-1 px-1.5 w-[12%] text-center border-b border-r border-slate-300 bg-sky-50 text-sky-800">Pagi</th>
+                    <th class="py-1 px-1.5 w-[12%] text-center border-b border-r border-slate-300 bg-amber-50 text-amber-800">Siang</th>
+                    <th class="py-1 px-1.5 w-[11%] text-center border-b border-r border-slate-300 bg-rose-50 text-rose-800">Cuti</th>
+                    <th class="py-1 px-1.5 w-[12%] text-center border-b border-r border-slate-300 bg-purple-50 text-purple-800">Ganti Libur</th>
+                    <th class="py-1 px-1.5 w-[13%] text-center border-b border-slate-300 bg-brand-tealSoft text-brand-tealDark">Total Shift</th>
                   </tr>
                 </thead>
                 <tbody>
                   ${summaryRows.length === 0
-                    ? `<tr><td colspan="5" class="py-2 text-center text-slate-400">Belum ada data petugas piket.</td></tr>`
+                    ? `<tr><td colspan="7" class="py-2 text-center text-slate-400">Belum ada data petugas piket.</td></tr>`
                     : summaryRows.map((row, rIdx) => {
                         const isLast = rIdx === summaryRows.length - 1;
                         const borderB = isLast ? '' : 'border-b border-slate-200';
@@ -7732,19 +7840,23 @@
                           <tr class="bg-white">
                             <td class="py-1 px-1.5 text-center font-bold text-slate-500 ${borderB} border-r border-slate-200">${row.no}</td>
                             <td class="py-1 px-2.5 text-left font-bold text-slate-800 ${borderB} border-r border-slate-200 truncate">${row.name}</td>
-                            <td class="py-1 px-2 text-center font-extrabold ${row.pagi > 0 ? 'text-sky-700 bg-sky-50/40' : 'text-slate-400'} ${borderB} border-r border-slate-200">${row.pagi}</td>
-                            <td class="py-1 px-2 text-center font-extrabold ${row.siang > 0 ? 'text-amber-700 bg-amber-50/40' : 'text-slate-400'} ${borderB} border-r border-slate-200">${row.siang}</td>
-                            <td class="py-1 px-2 text-center font-extrabold ${row.total > 0 ? 'text-brand-tealDark bg-brand-tealSoft/40' : 'text-slate-400'} ${borderB}">${row.total}</td>
+                            <td class="py-1 px-1.5 text-center font-extrabold ${row.pagi > 0 ? 'text-sky-700 bg-sky-50/40' : 'text-slate-400'} ${borderB} border-r border-slate-200">${row.pagi}</td>
+                            <td class="py-1 px-1.5 text-center font-extrabold ${row.siang > 0 ? 'text-amber-700 bg-amber-50/40' : 'text-slate-400'} ${borderB} border-r border-slate-200">${row.siang}</td>
+                            <td class="py-1 px-1.5 text-center font-extrabold ${row.cuti > 0 ? 'text-rose-700 bg-rose-50/40' : 'text-slate-400'} ${borderB} border-r border-slate-200">${row.cuti}</td>
+                            <td class="py-1 px-1.5 text-center font-extrabold ${row.gl > 0 ? 'text-purple-700 bg-purple-50/40' : 'text-slate-400'} ${borderB} border-r border-slate-200">${row.gl}</td>
+                            <td class="py-1 px-1.5 text-center font-extrabold ${row.total > 0 ? 'text-brand-tealDark bg-brand-tealSoft/40' : 'text-slate-400'} ${borderB}">${row.total}</td>
                           </tr>
                         `;
                       }).join('')}
                 </tbody>
                 <tfoot>
                   <tr class="bg-slate-100 font-extrabold text-slate-800 text-[8px]">
-                    <td colspan="2" class="py-1 px-2 text-center border-t border-r border-slate-300">TOTAL KESELURUHAN SHIFT</td>
-                    <td class="py-1 px-2 text-center border-t border-r border-slate-300 text-sky-800">${grandPagi}</td>
-                    <td class="py-1 px-2 text-center border-t border-r border-slate-300 text-amber-800">${grandSiang}</td>
-                    <td class="py-1 px-2 text-center border-t border-slate-300 bg-brand-teal text-white">${grandAll}</td>
+                    <td colspan="2" class="py-1 px-2 text-center border-t border-r border-slate-300">TOTAL KESELURUHAN</td>
+                    <td class="py-1 px-1.5 text-center border-t border-r border-slate-300 text-sky-800">${grandPagi}</td>
+                    <td class="py-1 px-1.5 text-center border-t border-r border-slate-300 text-amber-800">${grandSiang}</td>
+                    <td class="py-1 px-1.5 text-center border-t border-r border-slate-300 text-rose-800">${grandCuti}</td>
+                    <td class="py-1 px-1.5 text-center border-t border-r border-slate-300 text-purple-800">${grandGl}</td>
+                    <td class="py-1 px-1.5 text-center border-t border-slate-300 bg-brand-teal text-white">${grandAll}</td>
                   </tr>
                 </tfoot>
               </table>
@@ -7755,8 +7867,8 @@
 
       container.innerHTML = `
         <div class="space-y-2">
-          <div class="flex items-center justify-between px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-[9.5px]">
-            <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-[9.5px]">
+            <div class="flex flex-wrap items-center gap-3">
               <span class="inline-flex items-center gap-1.5">
                 <span class="piket-legend-badge px-2 py-0.5 rounded bg-sky-100 text-sky-900 font-extrabold">P</span>
                 <span class="piket-legend-text font-bold text-slate-600">Shift Pagi (08.00 - 14.00)</span>
@@ -7765,8 +7877,16 @@
                 <span class="piket-legend-badge px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-extrabold">S</span>
                 <span class="piket-legend-text font-bold text-slate-600">Shift Siang (14.00 - 20.00)</span>
               </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="piket-legend-badge px-2 py-0.5 rounded bg-rose-100 text-rose-900 font-extrabold">C</span>
+                <span class="piket-legend-text font-bold text-slate-600">Cuti</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="piket-legend-badge px-2 py-0.5 rounded bg-purple-100 text-purple-900 font-extrabold">GL</span>
+                <span class="piket-legend-text font-bold text-slate-600">Ganti Libur</span>
+              </span>
             </div>
-            <span class="piket-legend-text font-extrabold text-brand-tealDark">Total: ${monthPikets.length} Jadwal Piket</span>
+            <span class="piket-legend-text font-extrabold text-brand-tealDark">Total: ${monthPikets.length} Jadwal</span>
           </div>
 
           <div class="piket-cal-day-headers grid grid-cols-7 gap-1 text-center text-[9.5px] font-extrabold text-slate-600 py-1 bg-slate-100 rounded-xl border border-slate-200">
@@ -8754,7 +8874,7 @@
       if (!piketWorkers.includes(name)) {
         piketWorkers.push(name);
         savePiketWorkers();
-        callBackendApi('saveMasterSettingToSheet', ['PIKET_WORKER', name, 'Aktif', '']);
+        callBackendApi('savePetugasPiketToSheet', [name, 'Aktif']);
       }
       closeModal('modal-add-user');
       refreshAllViews();
@@ -9362,15 +9482,25 @@
         });
 
       appData.schedules
-        .filter(s => s.category === 'Pagi' || s.category === 'Siang')
+        .filter(s => isPiketCategory(s.category))
         .forEach(s => {
-          const hay = `piket jadwal shift ${s.category} ${s.pic} ${s.title} ${s.date} ${formatDateID(s.date)} ${s.date === todayStr ? 'hari ini' : ''}`;
+          const hay = `piket jadwal shift keterangan ${s.category} ${s.pic} ${s.title} ${s.desc || ''} ${s.date} ${formatDateID(s.date)} ${s.date === todayStr ? 'hari ini' : ''}`;
           if (matchesSemanticGroups(hay, tokenGroups)) {
+            const searchBadgeMap = {
+              Pagi: 'bg-sky-50 text-sky-700 border-sky-200',
+              Siang: 'bg-amber-50 text-amber-800 border-amber-200',
+              Cuti: 'bg-rose-50 text-rose-700 border-rose-200',
+              'Ganti Libur': 'bg-purple-50 text-purple-700 border-purple-200'
+            };
+            const titleLabel = (s.category === 'Cuti' || s.category === 'Ganti Libur') ? s.category : `Shift ${s.category}`;
+            const timeOrNote = (s.category === 'Cuti' || s.category === 'Ganti Libur')
+              ? (s.desc || 'Keterangan Piket')
+              : `${s.category === 'Siang' ? '14.00 - 20.00' : '08.00 - 14.00'} WIB`;
             results.push({
               menu: 'Piket',
-              badgeCls: s.category === 'Pagi' ? 'bg-sky-50 text-sky-700 border-sky-200' : 'bg-amber-50 text-amber-800 border-amber-200',
-              title: `${s.pic || 'Petugas'} — Shift ${s.category}`,
-              subtitle: `${formatDateID(s.date)} • ${s.category === 'Siang' ? '14.00 - 20.00' : '08.00 - 14.00'} WIB`,
+              badgeCls: searchBadgeMap[s.category] || 'bg-sky-50 text-sky-700 border-sky-200',
+              title: `${s.pic || 'Petugas'} — ${titleLabel}`,
+              subtitle: `${formatDateID(s.date)} • ${timeOrNote}`,
               action: () => {
                 if (s.date) {
                   const dt = new Date(s.date + 'T00:00:00');
@@ -9998,7 +10128,7 @@
     }
 
     // =======================================================================
-    // 14B. GLOBAL MINIMALIST SELECT PICKER (JENIS KELAMIN, GOLDAR & KATEGORI)
+    // 14B. GLOBAL MINIMALIST SELECT PICKER
     // =======================================================================
     let gspActiveSelect = null;
 
