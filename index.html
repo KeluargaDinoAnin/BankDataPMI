@@ -497,6 +497,14 @@
         <input type="hidden" id="agenda-id" />
         <input type="hidden" id="agenda-category" value="MU" />
         <input type="hidden" id="agenda-status" value="Terjadwal" />
+        <input type="hidden" id="agenda-pic" />
+        <div id="agenda-pic-wrapper" class="hidden space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label class="block text-[11px] font-bold text-slate-500">Petugas Mobile Unit (Akun Pengguna) *</label>
+            <span id="agenda-pic-count-badge" class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-extrabold">0 Dipilih</span>
+          </div>
+          <div id="agenda-pic-list" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-36 overflow-y-auto p-2 rounded-2xl bg-slate-50 border border-slate-200/80"></div>
+        </div>
         <div>
           <label class="block text-[11px] font-bold text-slate-500 mb-1">Nama Kegiatan / Instansi MU *</label>
           <input type="text" id="agenda-title" required placeholder="Contoh: Mobile Unit (MU) Balai Kota" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-brand-teal" />
@@ -1241,7 +1249,7 @@
               <i data-lucide="sunrise" class="w-5 h-5"></i>
             </div>
             <div class="min-w-0">
-              <p class="text-[11px] font-bold uppercase tracking-wider text-sky-700 leading-tight">Shift Pagi Saya</p>
+              <p id="piket-label-pagi" class="text-[11px] font-bold uppercase tracking-wider text-sky-700 leading-tight">Shift Pagi Saya</p>
               <p class="text-xl font-extrabold text-slate-800 leading-tight mt-0.5"><span id="piket-stat-pagi">0</span> <span class="text-xs font-semibold text-slate-400">Hari</span></p>
               <p class="text-[10px] font-semibold text-slate-400 leading-tight mt-0.5">Jadwal shift 08.00 - 14.00</p>
             </div>
@@ -1252,7 +1260,7 @@
               <i data-lucide="sun" class="w-5 h-5"></i>
             </div>
             <div class="min-w-0">
-              <p class="text-[11px] font-bold uppercase tracking-wider text-amber-700 leading-tight">Shift Siang Saya</p>
+              <p id="piket-label-siang" class="text-[11px] font-bold uppercase tracking-wider text-amber-700 leading-tight">Shift Siang Saya</p>
               <p class="text-xl font-extrabold text-slate-800 leading-tight mt-0.5"><span id="piket-stat-siang">0</span> <span class="text-xs font-semibold text-slate-400">Hari</span></p>
               <p class="text-[10px] font-semibold text-slate-400 leading-tight mt-0.5">Jadwal shift 14.00 - 20.00</p>
             </div>
@@ -1263,7 +1271,7 @@
               <i data-lucide="clipboard-check" class="w-5 h-5"></i>
             </div>
             <div class="min-w-0">
-              <p class="text-[11px] font-bold uppercase tracking-wider text-brand-tealDark leading-tight">Total Piket Saya</p>
+              <p id="piket-label-total" class="text-[11px] font-bold uppercase tracking-wider text-brand-tealDark leading-tight">Total Piket Saya</p>
               <p class="text-xl font-extrabold text-slate-800 leading-tight mt-0.5"><span id="piket-stat-total">0</span> <span class="text-xs font-semibold text-slate-400">Hari</span></p>
               <p class="text-[10px] font-semibold text-slate-400 leading-tight mt-0.5">Akumulasi piket bulan ini</p>
             </div>
@@ -4492,8 +4500,71 @@
       syncSelectedCalendarDate(dateStr, true, true);
     }
 
+    let selectedAgendaPics = [];
+
+    function renderAgendaPicSelector() {
+      const listEl = document.getElementById('agenda-pic-list');
+      const countBadge = document.getElementById('agenda-pic-count-badge');
+      const hiddenInp = document.getElementById('agenda-pic');
+      if (hiddenInp) hiddenInp.value = selectedAgendaPics.join(', ');
+      if (countBadge) countBadge.textContent = `${selectedAgendaPics.length} Dipilih`;
+      if (!listEl) return;
+
+      const users = Array.isArray(appData.users) ? appData.users : [];
+      if (users.length === 0) {
+        listEl.innerHTML = `<p class="col-span-full text-center text-slate-400 py-2">Belum ada akun pengguna terdaftar.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = users.map((u, idx) => {
+        const uName = (u.name || u.id || '').trim();
+        const isChecked = selectedAgendaPics.some(p => p.toLowerCase() === uName.toLowerCase());
+        return `
+          <button type="button" onclick="toggleAgendaPicSelection(${idx})"
+            class="px-2.5 py-2 rounded-xl border text-left transition flex items-center justify-between gap-2 ${isChecked
+              ? 'border-emerald-500 bg-emerald-50/90 text-emerald-950 font-extrabold shadow-2xs'
+              : 'border-slate-200/80 bg-white hover:bg-slate-100/70 text-slate-700 font-semibold'}">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-6 h-6 rounded-lg ${isChecked ? 'bg-emerald-500 text-white' : 'bg-slate-100 text-slate-600'} text-[10px] font-extrabold flex items-center justify-center shrink-0">
+                ${uName.charAt(0).toUpperCase()}
+              </span>
+              <div class="min-w-0">
+                <p class="text-[11px] leading-tight truncate">${uName}</p>
+                <p class="text-[9.5px] opacity-70 truncate">${u.role || 'Pengguna'}</p>
+              </div>
+            </div>
+            <span class="w-4 h-4 rounded-md border flex items-center justify-center shrink-0 ${isChecked ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 bg-white'}">
+              ${isChecked ? '<i data-lucide="check" class="w-3 h-3"></i>' : ''}
+            </span>
+          </button>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function toggleAgendaPicSelection(userIdx) {
+      const u = (appData.users || [])[userIdx];
+      if (!u) return;
+      const uName = (u.name || u.id || '').trim();
+      if (!uName) return;
+      const existIdx = selectedAgendaPics.findIndex(p => p.toLowerCase() === uName.toLowerCase());
+      if (existIdx !== -1) {
+        selectedAgendaPics.splice(existIdx, 1);
+      } else {
+        selectedAgendaPics.push(uName);
+      }
+      renderAgendaPicSelector();
+    }
+
     function openReminderModal(scheduleId = '', presetDate = '') {
       const dateInp = document.getElementById('agenda-date');
+      const picWrapper = document.getElementById('agenda-pic-wrapper');
+      const isAdmin = String(currentUser?.role || '').trim().toLowerCase() === 'admin';
+
+      if (picWrapper) {
+        picWrapper.classList.toggle('hidden', !isAdmin);
+      }
+
       if (scheduleId) {
         const item = appData.schedules.find(s => s.id === scheduleId);
         if (!item) return;
@@ -4506,6 +4577,18 @@
         }
         document.getElementById('agenda-start').value = item.start || '09:00';
         document.getElementById('agenda-location').value = item.location || '';
+
+        if (isAdmin) {
+          selectedAgendaPics = String(item.pic || '')
+            .split(',')
+            .map(s => s.trim())
+            .filter(Boolean);
+          renderAgendaPicSelector();
+        } else {
+          selectedAgendaPics = [];
+          const hiddenPic = document.getElementById('agenda-pic');
+          if (hiddenPic) hiddenPic.value = item.pic || currentUser?.name || 'Pengguna';
+        }
       } else {
         document.getElementById('modal-agenda-title').textContent = 'Tambah Jadwal Mobile Unit';
         document.getElementById('agenda-id').value = '';
@@ -4517,6 +4600,15 @@
         }
         document.getElementById('agenda-start').value = '09:00';
         document.getElementById('agenda-location').value = '';
+
+        if (isAdmin) {
+          selectedAgendaPics = [];
+          renderAgendaPicSelector();
+        } else {
+          selectedAgendaPics = [];
+          const hiddenPic = document.getElementById('agenda-pic');
+          if (hiddenPic) hiddenPic.value = currentUser?.name || 'Pengguna';
+        }
       }
       document.getElementById('modal-agenda')?.classList.remove('hidden');
       enhanceAllMinimalDateInputs();
@@ -4527,13 +4619,23 @@
     function handleSaveAgenda(e) {
       e.preventDefault();
       const id = document.getElementById('agenda-id').value;
+      const isAdmin = String(currentUser?.role || '').trim().toLowerCase() === 'admin';
+      const picValue = isAdmin
+        ? selectedAgendaPics.join(', ')
+        : ((document.getElementById('agenda-pic')?.value || '').trim() || currentUser?.name || 'Pengguna');
+
+      if (isAdmin && !picValue) {
+        showToast('Pilih minimal 1 petugas dari akun pengguna untuk Mobile Unit', 'error');
+        return;
+      }
+
       const payload = {
         title: document.getElementById('agenda-title').value.trim(),
         category: 'MU',
         date: document.getElementById('agenda-date').value || todayStr,
         start: document.getElementById('agenda-start').value || '09:00',
         location: document.getElementById('agenda-location').value.trim(),
-        pic: currentUser?.name || 'Admin',
+        pic: picValue,
         status: 'Terjadwal',
         desc: ''
       };
@@ -4549,7 +4651,7 @@
           ...payload
         };
         appData.schedules.unshift(newSched);
-        recordActivityLog(`Menambahkan jadwal ${payload.title}`);
+        recordActivityLog(`Menambahkan jadwal ${payload.title} (${payload.pic})`);
         callBackendApi('saveScheduleToSheet', [newSched]);
         showToast('Jadwal Mobile Unit berhasil disimpan');
       }
@@ -4583,16 +4685,18 @@
         holidayBadgeEl.textContent = '';
       }
 
+      const isAdminUser = String(currentUser?.role || '').trim().toLowerCase() === 'admin';
       const monthMus = appData.schedules.filter(s => s.date && s.date.startsWith(monthPrefix) && s.category === 'MU');
-      const selesaiCount = monthMus.filter(s => s.date < todayStr || s.status === 'Selesai').length;
-      const terjadwalCount = monthMus.length - selesaiCount;
+      const scopedMonthMus = isAdminUser ? monthMus : monthMus.filter(s => isScheduleForCurrentUser(s));
+      const selesaiCount = scopedMonthMus.filter(s => s.date < todayStr || s.status === 'Selesai').length;
+      const terjadwalCount = scopedMonthMus.length - selesaiCount;
 
       const statTerjadwal = document.getElementById('mu-stat-terjadwal');
       const statSelesai = document.getElementById('mu-stat-selesai');
       const statTotal = document.getElementById('mu-stat-total');
       if (statTerjadwal) statTerjadwal.textContent = terjadwalCount;
       if (statSelesai) statSelesai.textContent = selesaiCount;
-      if (statTotal) statTotal.textContent = monthMus.length;
+      if (statTotal) statTotal.textContent = scopedMonthMus.length;
 
       const firstDay = new Date(year, month, 1).getDay();
       const daysInMonth = new Date(year, month + 1, 0).getDate();
@@ -4639,11 +4743,13 @@
                 const fullLocText = ev.location || '-';
                 const shortLocText = fullLocText.split(/\s*[—–-]\s*/)[0].trim() || fullLocText;
                 const shortTitleText = (ev.title || '-').replace(/^Mobile Unit\s*\(MU\)\s*/i, 'MU ').trim();
+                const picInfo = ev.pic ? ` • Petugas: ${ev.pic}` : '';
                 return `
-                  <div title="${ev.title} • ${timeText} WIB • ${fullLocText}" class="w-full flex flex-col items-center justify-center text-center px-0.5 sm:px-2 py-0.5 sm:py-1 rounded sm:rounded-lg border text-[7px] sm:text-[9.5px] leading-[1.15] min-w-0 max-w-full ${pillCls}">
+                  <div title="${ev.title} • ${timeText} WIB • ${fullLocText}${picInfo}" class="w-full flex flex-col items-center justify-center text-center px-0.5 sm:px-2 py-0.5 sm:py-1 rounded sm:rounded-lg border text-[7px] sm:text-[9.5px] leading-[1.15] min-w-0 max-w-full ${pillCls}">
                     <span class="w-full font-extrabold text-center whitespace-normal break-words">${shortTitleText}</span>
                     <span class="w-full font-bold text-center opacity-85 mt-0.5">${timeText} <span class="hidden sm:inline">WIB</span></span>
                     <span class="block w-full font-medium text-center opacity-80 whitespace-normal break-words mt-0.5">${shortLocText}</span>
+                    ${ev.pic ? `<span class="hidden sm:block w-full font-bold text-center opacity-90 truncate mt-0.5">${ev.pic}</span>` : ''}
                   </div>
                 `;
               }).join('')}
@@ -4698,6 +4804,7 @@
                       </span>
                     </div>
                     <p class="text-[11px] text-slate-400 truncate mt-0.5">${formatDateID(ev.date)} • ${ev.start} WIB • ${ev.location || '-'}</p>
+                    ${ev.pic ? `<p class="text-[10.5px] font-bold text-brand-tealDark truncate mt-0.5">Petugas: ${ev.pic}</p>` : ''}
                   </div>
                 </div>
                 <div class="flex items-center gap-0.5 shrink-0">
@@ -6545,12 +6652,21 @@
       const monthPrefix = `${year}-${String(month + 1).padStart(2, '0')}`;
       if (monthLabel) monthLabel.textContent = `${MONTH_NAMES_ID[month]} ${year}`;
 
-      const isAdmin = currentUser?.role === 'Admin';
+      const isAdmin = String(currentUser?.role || '').trim().toLowerCase() === 'admin';
       const allMonthPiket = appData.schedules.filter(s => isPiketCategory(s.category) && s.date && s.date.startsWith(monthPrefix));
 
-      const myMonthPiket = allMonthPiket.filter(s => isScheduleForCurrentUser(s));
-      const pagiCount = myMonthPiket.filter(s => s.category === 'Pagi').length;
-      const siangCount = myMonthPiket.filter(s => s.category === 'Siang').length;
+      const targetMonthPiket = isAdmin
+        ? allMonthPiket
+        : allMonthPiket.filter(s => isScheduleForCurrentUser(s));
+      const pagiCount = targetMonthPiket.filter(s => s.category === 'Pagi').length;
+      const siangCount = targetMonthPiket.filter(s => s.category === 'Siang').length;
+
+      const labelPagi = document.getElementById('piket-label-pagi');
+      const labelSiang = document.getElementById('piket-label-siang');
+      const labelTotal = document.getElementById('piket-label-total');
+      if (labelPagi) labelPagi.textContent = isAdmin ? 'Total Shift Pagi' : 'Shift Pagi Saya';
+      if (labelSiang) labelSiang.textContent = isAdmin ? 'Total Shift Siang' : 'Shift Siang Saya';
+      if (labelTotal) labelTotal.textContent = isAdmin ? 'Total Piket Semua' : 'Total Piket Saya';
 
       const statPagi = document.getElementById('piket-stat-pagi');
       const statSiang = document.getElementById('piket-stat-siang');
@@ -7187,8 +7303,9 @@
     }
 
     function getUpcomingReminders() {
+      const isAdminUser = String(currentUser?.role || '').trim().toLowerCase() === 'admin';
       return appData.schedules
-        .filter(s => s.category === 'MU' && s.status !== 'Selesai' && (!s.date || s.date >= todayStr))
+        .filter(s => s.category === 'MU' && s.status !== 'Selesai' && (!s.date || s.date >= todayStr) && (isAdminUser || isScheduleForCurrentUser(s)))
         .sort((a, b) => `${a.date} ${a.start}`.localeCompare(`${b.date} ${b.start}`));
     }
 
@@ -7981,7 +8098,7 @@
       const container = document.getElementById('file-piket-calendar-preview');
       if (!container) return;
 
-      const isAdmin = String(currentUser?.role || '').trim().toLowerCase() === 'admin';
+      const isAdmin = Boolean(currentUser && String(currentUser.role || '').trim().toLowerCase() === 'admin');
       const [yStr, mStr] = spec.monthPrefix.split('-');
       const year = parseInt(yStr, 10) || new Date().getFullYear();
       const month = (parseInt(mStr, 10) || 1) - 1;
@@ -7992,7 +8109,7 @@
       const weekRowsCount = Math.ceil(totalGridCells / 7);
       const cellMinHeightCls = isAdmin
         ? (weekRowsCount >= 6 ? 'min-h-[54px]' : 'min-h-[65px]')
-        : (weekRowsCount >= 6 ? 'min-h-[66px]' : 'min-h-[80px]');
+        : (weekRowsCount >= 6 ? 'min-h-[70px]' : 'min-h-[86px]');
 
       const monthPikets = appData.schedules.filter(s => {
         if (!(isPiketCategory(s.category) && s.date && s.date.startsWith(monthPrefix))) return false;
@@ -8525,6 +8642,10 @@
 
             const piketPreviewClone = clonedEl.querySelector('#file-piket-calendar-preview');
             if (piketPreviewClone) {
+              const isCaptureAdmin = Boolean(currentUser && String(currentUser.role || '').trim().toLowerCase() === 'admin');
+              if (!isCaptureAdmin) {
+                piketPreviewClone.querySelectorAll('.piket-admin-summary').forEach(el => el.remove());
+              }
               const titleClone = clonedEl.querySelector('#file-doc-title');
               if (titleClone) {
                 titleClone.style.position = 'relative';
@@ -9568,7 +9689,10 @@
         (s.category === 'Pagi' || s.category === 'Siang') &&
         (isAdminUser || isScheduleForCurrentUser(s))
       ).length;
-      const monthMuCount = monthSchedules.filter(s => s.category === 'MU').length;
+      const monthMuCount = monthSchedules.filter(s =>
+        s.category === 'MU' &&
+        (isAdminUser || isScheduleForCurrentUser(s))
+      ).length;
 
       const kpiTotal = document.getElementById('kpi-total-donors');
       const kpiToday = document.getElementById('kpi-berhasil-count');
