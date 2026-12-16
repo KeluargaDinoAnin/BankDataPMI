@@ -6460,14 +6460,15 @@
         document.getElementById('sched-id').value = '';
         syncPiketWorkersUI('');
         if (descInp) descInp.value = '';
-        const baseDate = presetDate || selectedPiketDate || todayStr;
         selectedMultiDatesByShift = {
-          Pagi: [baseDate],
+          Pagi: presetDate ? [presetDate] : [],
           Siang: [],
           Cuti: [],
           'Ganti Libur': []
         };
-        modalPickerViewDate = new Date(baseDate + 'T00:00:00');
+        modalPickerViewDate = presetDate
+          ? new Date(presetDate + 'T00:00:00')
+          : new Date(piketViewDate.getFullYear(), piketViewDate.getMonth(), 1);
         selectScheduleShiftPill('Pagi');
       }
       document.getElementById('modal-schedule')?.classList.remove('hidden');
