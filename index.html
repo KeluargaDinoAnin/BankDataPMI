@@ -3141,100 +3141,98 @@
     }
 
     const todayStr = getLocalTodayStr();
-    let calendarViewDate = new Date();
-    let selectedCalendarDate = todayStr;
-    let rightCalendarViewDate = new Date();
-    let piketViewDate = new Date();
-    let selectedPiketDate = todayStr;
-    let piketRangeMode = '1W';
-    const PIKET_CATEGORIES = ['Pagi', 'Siang', 'Cuti', 'Ganti Libur'];
-    function isPiketCategory(cat) {
-      return PIKET_CATEGORIES.includes(String(cat || '').trim());
-    }
-    let selectedMultiDatesByShift = { Pagi: [], Siang: [], Cuti: [], 'Ganti Libur': [] };
-    let modalPickerViewDate = new Date();
-    let isDraggingModalDates = false;
-    let modalDragMode = 'add';
-    let modalDragVisited = new Set();
-
-    function getActiveModalShift() {
-      const val = document.getElementById('sched-category')?.value || 'Pagi';
-      return PIKET_CATEGORIES.includes(val) ? val : 'Pagi';
-    }
-
-    const appData = {
-      users: [
-        { id: 'admin', password: 'edudigital', name: 'Dita Pratama', title: 'Koordinator Pelayanan Donor', role: 'Admin', status: 'Aktif' },
-        { id: 'peserta', password: 'edudigital', name: 'Rina Kusuma', title: 'Petugas Teknis Donor', role: 'Pengguna', status: 'Aktif' },
-        { id: 'andi', password: 'edudigital', name: 'Andi Saputra', title: 'Petugas Mobile Unit', role: 'Pengguna', status: 'Aktif' },
-        { id: 'maya', password: 'edudigital', name: 'Maya Sari', title: 'Petugas Administrasi', role: 'Pengguna', status: 'Aktif' }
-      ],
-      donors: [
-        { id: 'DNR-1001', name: 'Budi Santoso', gender: 'Laki-laki', dob: '1991-05-14', blood: 'O', phone: '081234567890', donorDate: todayStr, status: 'Berhasil', source: 'DG', address: 'Jl. Slamet Riyadi No. 112, Surakarta', category: '', notes: '' },
-        { id: 'DNR-1002', name: 'Siti Rahmawati', gender: 'Perempuan', dob: '1996-08-22', blood: 'A', phone: '081398765432', donorDate: todayStr, status: 'Berhasil', source: 'DG', address: 'Jl. Adi Sucipto No. 45, Manahan, Surakarta', category: '', notes: '' },
-        { id: 'DNR-1003', name: 'Ahmad Fauzi', gender: 'Laki-laki', dob: '1988-11-03', blood: 'B', phone: '085711223344', donorDate: todayStr, status: 'Gagal', source: 'DG', address: 'Jl. Ir. Sutami No. 88, Jebres, Surakarta', category: 'KADAR HB RENDAH (<12,5 Gr/dl)', notes: 'Disarankan istirahat cukup dan konsumsi penambah darah' },
-        { id: 'DNR-1006', name: 'Ratna Dewi', gender: 'Perempuan', dob: '1993-04-12', blood: 'A', phone: '081229988776', donorDate: todayStr, status: 'Gagal', source: 'MU', address: 'Jl. Jend. Sudirman No. 14, Pasar Kliwon, Surakarta', category: 'RIWAYAT MEDIS LAIN (HIPOTENSI)', notes: 'Tensi 90/60 mmHg saat kegiatan MU Balai Kota' },
-        { id: 'DNR-1004', name: 'Nadia Putri Lestari', gender: 'Perempuan', dob: '1999-02-19', blood: 'AB', phone: '082144556677', donorDate: '2026-12-01', status: 'Berhasil', source: 'MU', address: 'Jl. Dr. Rajiman No. 210, Laweyan, Surakarta', category: '', notes: '' },
-        { id: 'DNR-1005', name: 'Hendra Wijaya', gender: 'Laki-laki', dob: '1985-09-30', blood: 'O', phone: '081900112233', donorDate: '2026-11-28', status: 'Berhasil', source: 'DG', address: 'Jl. Veteran No. 67, Serengan, Surakarta', category: '', notes: '' }
-      ],
-      schedules: [
-        { id: 'JDW-2001', title: 'Piket Pelayanan Donor (Pagi)', category: 'Pagi', date: todayStr, start: '08:00', location: 'Unit Donor Darah', pic: 'Dita Pratama', status: 'Terjadwal', desc: '' },
-        { id: 'JDW-2002', title: 'Piket Pelayanan Donor (Siang)', category: 'Siang', date: todayStr, start: '14:00', location: 'Unit Donor Darah', pic: 'Rina Kusuma', status: 'Terjadwal', desc: '' },
-        { id: 'JDW-2003', title: 'Mobile Unit (MU) Balai Kota', category: 'MU', date: todayStr, start: '09:00', location: 'Pendopo Balai Kota Surakarta — Jl. Jend. Sudirman No. 2, Pasar Kliwon', pic: 'Dita Pratama', status: 'Terjadwal', desc: '' },
-        { id: 'JDW-2004', title: 'Mobile Unit (MU) Cilacap Utara', category: 'MU', date: '2026-12-05', start: '08:30', location: 'Kantor Kecamatan Cilacap Utara — Jl. Tentara Pelajar No. 128, Gumilir', pic: 'Andi Saputra', status: 'Terjadwal', desc: '' },
-        { id: 'JDW-2005', title: 'Piket Pelayanan Donor (Pagi)', category: 'Pagi', date: '2026-12-04', start: '08:00', location: 'Unit Donor Darah', pic: 'Dita Pratama', status: 'Terjadwal', desc: '' }
-      ],
-      rekapGender: {},
-      logs: [
-        { date: todayStr, activity: 'Mencatat pendonor baru: Budi Santoso (Gol. O)', user: 'Dita Pratama' },
-        { date: todayStr, activity: 'Menambahkan jadwal Mobile Unit (MU) Balai Kota', user: 'Dita Pratama' },
-        { date: todayStr, activity: 'Menjadwalkan piket Shift Pagi', user: 'Dita Pratama' }
-      ]
-    };
-
-    function saveLocalDbState() {
-      if (!IS_PREVIEW) return;
-      try {
-        localStorage.setItem(LOCAL_DB_STORAGE_KEY, JSON.stringify(appData));
-      } catch (e) {}
-    }
-
-    function loadLocalDbState() {
-      if (!IS_PREVIEW) return;
-      try {
-        const raw = localStorage.getItem(LOCAL_DB_STORAGE_KEY);
-        if (!raw) return;
-        const parsed = JSON.parse(raw);
-        if (parsed && typeof parsed === 'object') {
-          if (Array.isArray(parsed.users) && parsed.users.length > 0) appData.users = parsed.users;
-          if (Array.isArray(parsed.donors)) appData.donors = parsed.donors;
-          if (Array.isArray(parsed.schedules)) appData.schedules = parsed.schedules;
-          if (parsed.rekapGender && typeof parsed.rekapGender === 'object') appData.rekapGender = parsed.rekapGender;
-          if (Array.isArray(parsed.logs)) appData.logs = parsed.logs;
-        }
-      } catch (e) {}
-    }
 
     const MONTH_NAMES_ID = [
       'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
       'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
     ];
 
-    function formatDateID(dateStr) {
-      if (!dateStr || typeof dateStr !== 'string') return dateStr || '-';
-      const match = dateStr.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-      if (!match) return dateStr;
-      const year = match[1];
-      const monthIdx = parseInt(match[2], 10) - 1;
-      const day = parseInt(match[3], 10);
-      if (monthIdx < 0 || monthIdx > 11) return dateStr;
-      return `${day} ${MONTH_NAMES_ID[monthIdx]} ${year}`;
+    const DEFAULT_DONOR_CATEGORIES = [
+      'BERAT BADAN <45 Kg',
+      'USIA <17 TAHUN',
+      'KADAR HB RENDAH (<12,5 Gr/dl)',
+      'RIWAYAT MEDIS LAIN (HIPERTENSI)',
+      'RIWAYAT MEDIS LAIN (HIPOTENSI)',
+      'RIWAYAT MEDIS LAIN (MINUM OBAT)',
+      'RIWAYAT MEDIS LAIN (PASCA OPERASI)',
+      'RIWAYAT MEDIS LAIN (KADAR HB TINGGI >17 Gr/dl)',
+      'PERILAKU BERESIKO TINGGI (HOMOSEKSUAL)',
+      'PERILAKU BERESIKO TINGGI (TATO/TINDIK <6 BULAN)',
+      'PERILAKU BERESIKO TINGGI (SEKS BEBAS)',
+      'PERILAKU BERESIKO TINGGI (PENASUN NAPI)',
+      'RIWAYAT BERPERGIAN (DAERAH ENDEMIS MALARIA)',
+      'RIWAYAT BERPERGIAN (NEGARA DENGAN KASUS HIV TINGGI)',
+      'RIWAYAT BERPERGIAN (NEGARA DENGAN KASUS SAPI GILA)',
+      'ALASAN LAIN (GAGAL PENGAMBILAN DARAH)'
+    ];
+
+    function loadDonorCategories() {
+      try {
+        const saved = localStorage.getItem('catatan_dita_donor_categories');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return [...DEFAULT_DONOR_CATEGORIES];
+    }
+
+    function loadDonorCategoryColors() {
+      try {
+        const saved = localStorage.getItem('catatan_dita_donor_cat_colors');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && typeof parsed === 'object') return parsed;
+        }
+      } catch (e) {}
+      const initial = {};
+      DEFAULT_DONOR_CATEGORIES.forEach((c, i) => {
+        initial[c] = DEFAULT_CATEGORY_PALETTE[i % DEFAULT_CATEGORY_PALETTE.length];
+      });
+      return initial;
+    }
+
+    let donorCategories = loadDonorCategories();
+    let donorCategoryColors = loadDonorCategoryColors();
+
+    function saveDonorCategories() {
+      try {
+        localStorage.setItem('catatan_dita_donor_categories', JSON.stringify(donorCategories));
+      } catch (e) {}
+    }
+
+    function saveDonorCategoryColors() {
+      try {
+        localStorage.setItem('catatan_dita_donor_cat_colors', JSON.stringify(donorCategoryColors));
+      } catch (e) {}
+    }
+
+    function getDonorCategoryColor(catName, fallbackIdx = 0) {
+      if (catName && donorCategoryColors[catName]) return donorCategoryColors[catName];
+      const idx = Math.max(0, donorCategories.indexOf(catName));
+      const paletteIdx = donorCategories.includes(catName) ? idx : fallbackIdx;
+      return DEFAULT_CATEGORY_PALETTE[paletteIdx % DEFAULT_CATEGORY_PALETTE.length] || '#F472B6';
+    }
+
+    function hexToRgba(hex, alpha = 0.15) {
+      const clean = String(hex || '#F472B6').replace('#', '');
+      const full = clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean;
+      const num = parseInt(full, 16);
+      if (isNaN(num)) return `rgba(244, 114, 182, ${alpha})`;
+      const r = (num >> 16) & 255;
+      const g = (num >> 8) & 255;
+      const b = num & 255;
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    const PIKET_CATEGORIES = ['Pagi', 'Siang', 'Cuti', 'Ganti Libur'];
+
+    function isPiketCategory(cat) {
+      return PIKET_CATEGORIES.includes(String(cat || '').trim());
     }
 
     function normalizeDonorSource(src) {
-      const val = String(src || '').trim().toUpperCase();
-      if (val === 'MU' || val === 'MOBILE UNIT') return 'MU';
-      return 'DG';
+      return String(src || 'DG').trim().toUpperCase() === 'MU' ? 'MU' : 'DG';
     }
 
     function selectDonorSourcePill(sourceCode) {
@@ -3257,86 +3255,136 @@
       });
     }
 
-    const DEFAULT_DONOR_CATEGORIES = [
-      'BERAT BADAN <45 Kg',
-      'USIA <17 TAHUN',
-      'KADAR HB RENDAH (<12,5 Gr/dl)',
-      'RIWAYAT MEDIS LAIN (HIPERTENSI)',
-      'RIWAYAT MEDIS LAIN (HIPOTENSI)',
-      'RIWAYAT MEDIS LAIN (MINUM OBAT)',
-      'RIWAYAT MEDIS LAIN (PASCA OPERASI)',
-      'RIWAYAT MEDIS LAIN (KADAR HB TINGGI >17 Gr/dl)',
-      'PERILAKU BERESIKO TINGGI (HOMOSEKSUAL)',
-      'PERILAKU BERESIKO TINGGI (TATO/TINDIK <6 BULAN)',
-      'PERILAKU BERESIKO TINGGI (SEKS BEBAS)',
-      'PERILAKU BERESIKO TINGGI (PENASUN NAPI)',
-      'RIWAYAT BERPERGIAN (DAERAH ENDEMIS MALARIA)',
-      'RIWAYAT BERPERGIAN (NEGARA DENGAN KASUS HIV TINGGI)',
-      'RIWAYAT BERPERGIAN (NEGARA DENGAN KASUS SAPI GILA)',
-      'ALASAN LAIN (GAGAL PENGAMBILAN DARAH)'
-    ];
+    function formatDateID(dateStr) {
+      if (!dateStr) return '-';
+      const clean = String(dateStr).trim().slice(0, 10);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(clean)) return dateStr;
+      const [y, m, d] = clean.split('-');
+      const mIdx = Math.max(0, Math.min(11, parseInt(m, 10) - 1));
+      return `${parseInt(d, 10)} ${MONTH_NAMES_ID[mIdx].slice(0, 3)} ${y}`;
+    }
 
-    function loadDonorCategoryColors() {
+    let appData = {
+      users: [
+        { id: 'admin', password: 'edudigital', name: 'Dita Pratama', title: 'Koordinator Pelayanan Donor', role: 'Admin', status: 'Aktif' },
+        { id: 'peserta', password: 'edudigital', name: 'Rina Kusuma', title: 'Petugas Teknis Donor', role: 'Pengguna', status: 'Aktif' },
+        { id: 'andi', password: 'edudigital', name: 'Andi Saputra', title: 'Petugas Mobile Unit', role: 'Pengguna', status: 'Aktif' },
+        { id: 'maya', password: 'edudigital', name: 'Maya Sari', title: 'Petugas Administrasi', role: 'Pengguna', status: 'Aktif' }
+      ],
+      donors: [
+        {
+          id: 'DNR-1003',
+          donorDate: todayStr,
+          source: 'DG',
+          name: 'Ahmad Fauzi',
+          gender: 'Laki-laki',
+          dob: '1988-11-03',
+          blood: 'B',
+          phone: '085711223344',
+          address: 'Jl. Ir. Sutami No. 88, Jebres, Surakarta',
+          category: 'KADAR HB RENDAH (<12,5 Gr/dl)',
+          notes: 'Disarankan istirahat cukup dan konsumsi penambah darah',
+          status: 'Gagal',
+          count: 1,
+          isRekapBatch: false
+        },
+        {
+          id: 'DNR-1006',
+          donorDate: todayStr,
+          source: 'MU',
+          name: 'Ratna Dewi',
+          gender: 'Perempuan',
+          dob: '1993-04-12',
+          blood: 'A',
+          phone: '081229988776',
+          address: 'Jl. Jend. Sudirman No. 14, Pasar Kliwon, Surakarta',
+          category: 'RIWAYAT MEDIS LAIN (HIPOTENSI)',
+          notes: 'Tensi 90/60 mmHg saat kegiatan MU Balai Kota',
+          status: 'Gagal',
+          count: 1,
+          isRekapBatch: false
+        }
+      ],
+      schedules: [
+        {
+          id: 'JDW-2001',
+          title: 'Piket Pelayanan Donor (Pagi)',
+          category: 'Pagi',
+          date: todayStr,
+          start: '08:00',
+          location: 'Unit Donor Darah',
+          pic: 'Rina Kusuma',
+          status: 'Terjadwal',
+          desc: ''
+        },
+        {
+          id: 'JDW-2002',
+          title: 'Piket Pelayanan Donor (Siang)',
+          category: 'Siang',
+          date: todayStr,
+          start: '14:00',
+          location: 'Unit Donor Darah',
+          pic: 'Andi Saputra',
+          status: 'Terjadwal',
+          desc: ''
+        },
+        {
+          id: 'JDW-2003',
+          title: 'Mobile Unit (MU) Balai Kota',
+          category: 'MU',
+          date: todayStr,
+          start: '09:00',
+          location: 'Pendopo Balai Kota Surakarta — Jl. Jend. Sudirman No. 2, Pasar Kliwon',
+          pic: 'Dita Pratama',
+          status: 'Terjadwal',
+          desc: ''
+        }
+      ],
+      rekapGender: {},
+      logs: [
+        { date: todayStr, activity: 'Sistem Bank Data PMI siap digunakan', user: 'Sistem' }
+      ]
+    };
+
+    function loadLocalDbState() {
       try {
-        const saved = localStorage.getItem('catatan_dita_category_colors');
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (parsed && typeof parsed === 'object') return parsed;
+        const raw = localStorage.getItem(LOCAL_DB_STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          if (Array.isArray(parsed.users) && parsed.users.length > 0) appData.users = parsed.users;
+          if (Array.isArray(parsed.donors)) appData.donors = parsed.donors;
+          if (Array.isArray(parsed.schedules)) appData.schedules = parsed.schedules;
+          if (parsed.rekapGender && typeof parsed.rekapGender === 'object') appData.rekapGender = parsed.rekapGender;
+          if (Array.isArray(parsed.logs)) appData.logs = parsed.logs;
         }
       } catch (e) {}
-      const initial = {};
-      DEFAULT_DONOR_CATEGORIES.forEach((cat, idx) => {
-        initial[cat] = DEFAULT_CATEGORY_PALETTE[idx % DEFAULT_CATEGORY_PALETTE.length];
-      });
-      return initial;
     }
 
-    let donorCategoryColors = loadDonorCategoryColors();
-
-    function saveDonorCategoryColors() {
+    function saveLocalDbState() {
       try {
-        localStorage.setItem('catatan_dita_category_colors', JSON.stringify(donorCategoryColors));
+        localStorage.setItem(LOCAL_DB_STORAGE_KEY, JSON.stringify(appData));
       } catch (e) {}
     }
 
-    function getDonorCategoryColor(catName, fallbackIdx = 0) {
-      if (donorCategoryColors && donorCategoryColors[catName]) {
-        return donorCategoryColors[catName];
-      }
-      const listIdx = donorCategories.indexOf(catName);
-      const idx = listIdx >= 0 ? listIdx : fallbackIdx;
-      return DEFAULT_CATEGORY_PALETTE[idx % DEFAULT_CATEGORY_PALETTE.length];
+    let calendarViewDate = new Date();
+    let selectedCalendarDate = todayStr;
+    let piketViewDate = new Date();
+    let selectedPiketDate = todayStr;
+    let piketRangeMode = '1W';
+    let rightCalendarViewDate = new Date();
+    let modalPickerViewDate = new Date();
+    let selectedMultiDatesByShift = { Pagi: [], Siang: [], Cuti: [], 'Ganti Libur': [] };
+    let isDraggingModalDates = false;
+    let modalDragMode = 'add';
+    let modalDragVisited = new Set();
+
+    function getActiveModalShift() {
+      const val = document.getElementById('sched-category')?.value || 'Pagi';
+      return PIKET_CATEGORIES.includes(val) ? val : 'Pagi';
     }
 
-    function hexToRgba(hex, alpha = 1) {
-      const clean = (hex || '#e11d48').replace('#', '').trim();
-      if (clean.length !== 6) return `rgba(225, 29, 72, ${alpha})`;
-      const r = parseInt(clean.slice(0, 2), 16);
-      const g = parseInt(clean.slice(2, 4), 16);
-      const b = parseInt(clean.slice(4, 6), 16);
-      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
-    }
-
-    function loadDonorCategories() {
-      try {
-        const saved = localStorage.getItem('catatan_dita_categories');
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-        }
-      } catch (e) {}
-      return [...DEFAULT_DONOR_CATEGORIES];
-    }
-
-    let donorCategories = loadDonorCategories();
-
-    function saveDonorCategories() {
-      try {
-        localStorage.setItem('catatan_dita_categories', JSON.stringify(donorCategories));
-      } catch (e) {}
-    }
-
-    const DEFAULT_PIKET_WORKERS = ['Dita Pratama', 'Rina Kusuma', 'Andi Saputra', 'Maya Sari'];
+    const DEFAULT_PIKET_WORKERS = ['Rina Kusuma', 'Andi Saputra', 'Maya Sari'];
 
     function loadPiketWorkers() {
       try {
@@ -3357,27 +3405,78 @@
       } catch (e) {}
     }
 
+    function getAdminNameSet() {
+      const set = new Set();
+      (appData.users || []).forEach(u => {
+        if (String(u.role || '').trim().toLowerCase() === 'admin' && u.name) {
+          set.add(u.name.trim().toLowerCase());
+        }
+      });
+      return set;
+    }
+
+    function syncStaffAccountsToPiketWorkers(syncSheet = false) {
+      const adminNames = getAdminNameSet();
+      let changed = false;
+
+      // Hapus nama akun Admin jika ada di daftar petugas piket
+      const filtered = piketWorkers.filter(name => !adminNames.has(String(name || '').trim().toLowerCase()));
+      if (filtered.length !== piketWorkers.length) {
+        piketWorkers = filtered;
+        changed = true;
+      }
+
+      // Sinkronkan akun Staff (role !== 'Admin') ke daftar petugas piket
+      (appData.users || []).forEach(u => {
+        const isStaff = String(u.role || '').trim().toLowerCase() !== 'admin';
+        const uName = String(u.name || '').trim();
+        if (!isStaff || !uName) return;
+
+        if (u.piketWorkerName && piketWorkers.includes(u.piketWorkerName)) {
+          return;
+        }
+        if (!piketWorkers.some(w => w.toLowerCase() === uName.toLowerCase())) {
+          piketWorkers.push(uName);
+          u.piketWorkerName = uName;
+          changed = true;
+          if (syncSheet) {
+            callBackendApi('savePetugasPiketToSheet', [uName, 'Aktif']);
+          }
+        } else if (!u.piketWorkerName) {
+          const matched = piketWorkers.find(w => w.toLowerCase() === uName.toLowerCase());
+          if (matched) u.piketWorkerName = matched;
+        }
+      });
+
+      if (changed) {
+        savePiketWorkers();
+      }
+    }
+
     function syncPiketWorkersUI(selectedValue = '') {
+      syncStaffAccountsToPiketWorkers(false);
+      const adminNames = getAdminNameSet();
+      const validWorkers = piketWorkers.filter(name => !adminNames.has(String(name || '').trim().toLowerCase()));
+
       const selectEl = document.getElementById('sched-pic');
       if (selectEl) {
-        const allNames = [...piketWorkers];
         selectEl.innerHTML = `<option value="">-- Pilih Petugas Piket --</option>` +
-          allNames.map(name => `<option value="${name}">${name}</option>`).join('');
-        selectEl.value = (selectedValue && allNames.includes(selectedValue)) ? selectedValue : '';
+          validWorkers.map(name => `<option value="${name.replace(/"/g, '&quot;')}">${name}</option>`).join('');
+        selectEl.value = (selectedValue && validWorkers.includes(selectedValue)) ? selectedValue : '';
         if (selectEl.dataset.gspEnhanced === '1') syncGspDisplayLabel(selectEl);
       }
 
       const filterSelectEl = document.getElementById('piket-worker-filter-select');
       if (filterSelectEl) {
-        const workerSet = new Set(piketWorkers);
+        const workerSet = new Set(validWorkers);
         appData.schedules.forEach(s => {
-          if (isPiketCategory(s.category) && s.pic) {
+          if (isPiketCategory(s.category) && s.pic && !adminNames.has(String(s.pic).trim().toLowerCase())) {
             workerSet.add(s.pic);
           }
         });
         const sortedWorkers = Array.from(workerSet);
         filterSelectEl.innerHTML = `<option value="ALL">Semua Petugas</option>` +
-          sortedWorkers.map(name => `<option value="${name}">${name}</option>`).join('');
+          sortedWorkers.map(name => `<option value="${name.replace(/"/g, '&quot;')}">${name}</option>`).join('');
         if (currentScheduleWorkerFilter !== 'ALL' && !sortedWorkers.includes(currentScheduleWorkerFilter)) {
           currentScheduleWorkerFilter = 'ALL';
         }
@@ -3388,40 +3487,189 @@
 
       const listEl = document.getElementById('settings-piket-workers-list');
       const countBadge = document.getElementById('settings-piket-count-badge');
-      if (countBadge) countBadge.textContent = piketWorkers.length;
+      if (countBadge) countBadge.textContent = validWorkers.length;
       if (listEl) {
-        if (piketWorkers.length === 0) {
-          listEl.innerHTML = `<p class="col-span-full text-slate-400 py-2">Belum ada nama pekerja piket.</p>`;
+        if (validWorkers.length === 0) {
+          listEl.innerHTML = `<p class="col-span-full text-slate-400 py-2">Belum ada nama petugas piket (akun Staff).</p>`;
         } else {
-          listEl.innerHTML = piketWorkers.map((name, idx) => `
-            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <span class="w-8 h-8 rounded-xl bg-brand-tealSoft text-brand-tealDark font-extrabold flex items-center justify-center shrink-0">
-                  ${name.charAt(0).toUpperCase()}
-                </span>
-                <span class="font-bold text-slate-800 truncate">${name}</span>
+          listEl.innerHTML = validWorkers.map((name) => {
+            const origIdx = piketWorkers.indexOf(name);
+            const linkedUser = (appData.users || []).find(u =>
+              String(u.role || '').trim().toLowerCase() !== 'admin' &&
+              ((u.piketWorkerName && u.piketWorkerName === name) || (u.name && u.name.trim().toLowerCase() === name.toLowerCase()))
+            );
+            return `
+              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-8 h-8 rounded-xl bg-brand-tealSoft text-brand-tealDark font-extrabold flex items-center justify-center shrink-0">
+                    ${name.charAt(0).toUpperCase()}
+                  </span>
+                  <div class="min-w-0">
+                    <p class="font-bold text-slate-800 truncate">${name}</p>
+                    <p class="text-[10px] font-semibold ${linkedUser ? 'text-brand-tealDark' : 'text-slate-400'} truncate">
+                      ${linkedUser ? `Akun Staff: ${linkedUser.id}` : 'Petugas Piket'}
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button type="button" onclick="editPiketWorkerFromSettings(${origIdx})" title="Edit nama petugas piket"
+                    class="px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 font-bold text-[11px] transition">
+                    Edit
+                  </button>
+                  <button type="button" onclick="removePiketWorker(${origIdx})" title="Hapus petugas piket"
+                    class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-[11px] transition">
+                    Hapus
+                  </button>
+                </div>
               </div>
-              <button type="button" onclick="removePiketWorker(${idx})" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-[11px] shrink-0">
+            `;
+          }).join('');
+        }
+      }
+    }
+
+    function editPiketWorkerFromSettings(idx) {
+      const oldName = piketWorkers[idx];
+      if (!oldName) return;
+
+      const listEl = document.getElementById('settings-piket-workers-list');
+      if (!listEl) return;
+
+      const adminNames = getAdminNameSet();
+      const validWorkers = piketWorkers.filter(name => !adminNames.has(String(name || '').trim().toLowerCase()));
+
+      listEl.innerHTML = validWorkers.map((name) => {
+        const origIdx = piketWorkers.indexOf(name);
+        const isEditing = origIdx === idx;
+        const linkedUser = (appData.users || []).find(u =>
+          String(u.role || '').trim().toLowerCase() !== 'admin' &&
+          ((u.piketWorkerName && u.piketWorkerName === name) || (u.name && u.name.trim().toLowerCase() === name.toLowerCase()))
+        );
+
+        if (isEditing) {
+          return `
+            <div class="p-3 rounded-2xl bg-sky-50/70 border-2 border-sky-400 flex items-center justify-between gap-2">
+              <input type="text" id="edit-piket-worker-input-${origIdx}" value="${name.replace(/"/g, '&quot;')}"
+                onkeydown="if(event.key==='Enter'){event.preventDefault();saveEditedPiketWorker(${origIdx});}else if(event.key==='Escape'){syncPiketWorkersUI();}"
+                class="flex-1 min-w-0 px-2.5 py-1.5 bg-white border border-sky-300 rounded-xl font-bold text-slate-800 text-xs focus:outline-none focus:border-brand-teal" />
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" onclick="saveEditedPiketWorker(${origIdx})"
+                  class="px-2.5 py-1.5 rounded-lg bg-brand-teal hover:bg-brand-tealDark text-white font-bold text-[11px] transition">
+                  Simpan
+                </button>
+                <button type="button" onclick="syncPiketWorkersUI()"
+                  class="px-2 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-[11px] transition">
+                  Batal
+                </button>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-8 h-8 rounded-xl bg-brand-tealSoft text-brand-tealDark font-extrabold flex items-center justify-center shrink-0">
+                ${name.charAt(0).toUpperCase()}
+              </span>
+              <div class="min-w-0">
+                <p class="font-bold text-slate-800 truncate">${name}</p>
+                <p class="text-[10px] font-semibold ${linkedUser ? 'text-brand-tealDark' : 'text-slate-400'} truncate">
+                  ${linkedUser ? `Akun Staff: ${linkedUser.id}` : 'Petugas Piket'}
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="editPiketWorkerFromSettings(${origIdx})"
+                class="px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 font-bold text-[11px] transition">
+                Edit
+              </button>
+              <button type="button" onclick="removePiketWorker(${origIdx})"
+                class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-[11px] transition">
                 Hapus
               </button>
             </div>
-          `).join('');
-        }
+          </div>
+        `;
+      }).join('');
+
+      const editInp = document.getElementById(`edit-piket-worker-input-${idx}`);
+      if (editInp) {
+        editInp.focus();
+        editInp.select();
       }
+    }
+
+    function saveEditedPiketWorker(idx) {
+      const oldName = piketWorkers[idx];
+      const inp = document.getElementById(`edit-piket-worker-input-${idx}`);
+      const newName = (inp?.value || '').trim();
+      if (!oldName || !newName) {
+        showToast('Nama petugas piket tidak boleh kosong', 'error');
+        return;
+      }
+      if (oldName === newName) {
+        syncPiketWorkersUI();
+        return;
+      }
+
+      const adminNames = getAdminNameSet();
+      if (adminNames.has(newName.toLowerCase())) {
+        showToast('Nama tersebut terdaftar sebagai akun Admin', 'error');
+        return;
+      }
+      if (piketWorkers.some((w, i) => i !== idx && w.toLowerCase() === newName.toLowerCase())) {
+        showToast('Nama petugas piket sudah ada', 'error');
+        return;
+      }
+
+      piketWorkers[idx] = newName;
+      savePiketWorkers();
+
+      // Hubungkan & simpan relasi ke akun Staff terkait
+      (appData.users || []).forEach(u => {
+        if (String(u.role || '').trim().toLowerCase() !== 'admin') {
+          if (u.piketWorkerName === oldName || (u.name && u.name.trim().toLowerCase() === oldName.toLowerCase())) {
+            u.piketWorkerName = newName;
+          }
+        }
+      });
+
+      // Perbarui nama petugas pada jadwal piket yang sudah tersimpan
+      const updatedSchedules = [];
+      (appData.schedules || []).forEach(s => {
+        if (isPiketCategory(s.category) && s.pic === oldName) {
+          s.pic = newName;
+          updatedSchedules.push(s);
+        }
+      });
+
+      callBackendApi('deletePetugasPiketFromSheet', [oldName], () => {
+        callBackendApi('savePetugasPiketToSheet', [newName, 'Aktif']);
+      });
+      updatedSchedules.forEach(s => callBackendApi('saveScheduleToSheet', [s]));
+
+      refreshAllViews();
+      showToast(`Nama petugas piket diubah menjadi "${newName}"`);
     }
 
     function addPiketWorkerFromSettings() {
       const inp = document.getElementById('settings-new-piket-worker');
       const val = (inp?.value || '').trim();
       if (!val) return;
-      if (!piketWorkers.includes(val)) {
+      const adminNames = getAdminNameSet();
+      if (adminNames.has(val.toLowerCase())) {
+        showToast('Akun Admin tidak dapat ditambahkan ke Petugas Piket', 'error');
+        return;
+      }
+      if (!piketWorkers.some(w => w.toLowerCase() === val.toLowerCase())) {
         piketWorkers.push(val);
         savePiketWorkers();
         syncPiketWorkersUI();
         callBackendApi('savePetugasPiketToSheet', [val, 'Aktif']);
-        showToast(`Pekerja piket "${val}" ditambahkan`);
+        showToast(`Petugas piket "${val}" ditambahkan`);
       } else {
-        showToast('Nama pekerja sudah terdaftar', 'info');
+        showToast('Nama petugas sudah terdaftar', 'info');
       }
       inp.value = '';
     }
@@ -6928,10 +7176,14 @@
       if (!currentUser) return true;
       const pic = (s.pic || '').toLowerCase().trim();
       const myName = (currentUser.name || '').toLowerCase().trim();
+      const linkedWorker = (currentUser.piketWorkerName || '').toLowerCase().trim();
       const myId = (currentUser.id || '').toLowerCase().trim();
       const firstName = myName.split(' ')[0];
       if (!pic) return false;
-      return pic.includes(myName) || (myId && pic.includes(myId)) || (firstName.length >= 3 && pic.includes(firstName));
+      return pic.includes(myName) ||
+        (linkedWorker && pic.includes(linkedWorker)) ||
+        (myId && pic.includes(myId)) ||
+        (firstName.length >= 3 && pic.includes(firstName));
     }
 
     function getUpcomingReminders() {
@@ -8873,19 +9125,42 @@
         return;
       }
 
-      const newUserObj = { id, password, name, title, role, status: 'Aktif' };
+      const isStaff = String(role).trim().toLowerCase() !== 'admin';
+      const newUserObj = {
+        id,
+        password,
+        name,
+        title,
+        role,
+        status: 'Aktif',
+        piketWorkerName: isStaff ? name : ''
+      };
       appData.users.push(newUserObj);
       callBackendApi('saveUserToSheet', [newUserObj]);
+      if (isStaff) {
+        syncStaffAccountsToPiketWorkers(true);
+      }
       closeModal('modal-add-user');
       refreshAllViews();
-      showToast(`Akun "${name}" berhasil ditambahkan`);
+      showToast(isStaff
+        ? `Akun Staff "${name}" ditambahkan & terhubung ke Petugas Piket`
+        : `Akun Admin "${name}" berhasil ditambahkan`);
     }
 
     function deleteUserAccount(idx) {
       const target = appData.users[idx];
       if (!target) return;
       openConfirmModal('Hapus Akun Pengguna', `Apakah Anda yakin ingin menghapus akun "${target.name}" (${target.id})?`, () => {
+        const linkedPiketName = target.piketWorkerName || target.name;
         appData.users.splice(idx, 1);
+        if (String(target.role || '').trim().toLowerCase() !== 'admin' && linkedPiketName) {
+          const pIdx = piketWorkers.findIndex(w => w.toLowerCase() === linkedPiketName.toLowerCase());
+          if (pIdx !== -1) {
+            piketWorkers.splice(pIdx, 1);
+            savePiketWorkers();
+            callBackendApi('deletePetugasPiketFromSheet', [linkedPiketName]);
+          }
+        }
         callBackendApi('deleteUserFromSheet', [target.id]);
         refreshAllViews();
         showToast(`Akun "${target.name}" berhasil dihapus`, 'info');
@@ -8901,9 +9176,26 @@
 
       const idx = appData.users.findIndex(u => u.id === currentUser.id);
       if (idx !== -1) {
-        appData.users[idx].name = newName || appData.users[idx].name;
+        const oldName = appData.users[idx].name;
+        const updatedName = newName || oldName;
+        appData.users[idx].name = updatedName;
         appData.users[idx].title = newTitle || appData.users[idx].title;
         if (newPass) appData.users[idx].password = newPass;
+
+        const isStaff = String(appData.users[idx].role || '').trim().toLowerCase() !== 'admin';
+        if (isStaff && updatedName !== oldName) {
+          const prevPiket = appData.users[idx].piketWorkerName || oldName;
+          const wIdx = piketWorkers.findIndex(w => w.toLowerCase() === prevPiket.toLowerCase());
+          if (wIdx !== -1) {
+            piketWorkers[wIdx] = updatedName;
+            savePiketWorkers();
+            callBackendApi('deletePetugasPiketFromSheet', [prevPiket], () => {
+              callBackendApi('savePetugasPiketToSheet', [updatedName, 'Aktif']);
+            });
+          }
+          appData.users[idx].piketWorkerName = updatedName;
+        }
+
         currentUser = { ...appData.users[idx] };
         callBackendApi('saveUserToSheet', [currentUser]);
         try { sessionStorage.setItem('catatan_dita_user', JSON.stringify(currentUser)); } catch (err) {}
@@ -9270,8 +9562,12 @@
       const monthFailedItems = failedDonors.filter(d => String(d.donorDate || '').trim().startsWith(curMonthPrefix));
       const monthFailed = monthFailedItems.reduce((s, d) => s + (Number(d.count) || 1), 0);
 
+      const isAdminUser = String(currentUser?.role || '').trim().toLowerCase() === 'admin';
       const monthSchedules = appData.schedules.filter(s => String(s.date || '').trim().startsWith(curMonthPrefix));
-      const monthPiketCount = monthSchedules.filter(s => s.category === 'Pagi' || s.category === 'Siang').length;
+      const monthPiketCount = monthSchedules.filter(s =>
+        (s.category === 'Pagi' || s.category === 'Siang') &&
+        (isAdminUser || isScheduleForCurrentUser(s))
+      ).length;
       const monthMuCount = monthSchedules.filter(s => s.category === 'MU').length;
 
       const kpiTotal = document.getElementById('kpi-total-donors');
